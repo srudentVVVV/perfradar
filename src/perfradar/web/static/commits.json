@@ -1,0 +1,963 @@
+[
+ {
+  "hash": "f83db7e6b31d7bf7675959036888e9c2ae8ae7a2",
+  "timestamp": "2026-11-01T08:00:00Z",
+  "author": "dev0",
+  "message": "tests: small change #0",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 38,
+  "lines_deleted": 13,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "a71c90bad21d15b6b5a13d9230f35496d4ae5f41",
+  "timestamp": "2026-11-01T10:00:00Z",
+  "author": "dev1",
+  "message": "tests: small change #1",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 35,
+  "lines_deleted": 15,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "4ec6bfbdb7016df9e7d458d5737a1c541dc122af",
+  "timestamp": "2026-11-01T12:00:00Z",
+  "author": "dev2",
+  "message": "tests: small change #2",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 15,
+  "lines_deleted": 1,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "29c0bf1687a555c72eb2628075266035b2172535",
+  "timestamp": "2026-11-01T14:00:00Z",
+  "author": "dev3",
+  "message": "render: small change #3",
+  "files": [
+   "src/render/page.py"
+  ],
+  "lines_added": 18,
+  "lines_deleted": 17,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "d4b6c63f53b63013dd669a3dabde0feedc6f51d2",
+  "timestamp": "2026-11-01T16:00:00Z",
+  "author": "dev0",
+  "message": "tests: small change #4",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 2,
+  "lines_deleted": 9,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "df045872383324e602f1fddde00a31816f5332ff",
+  "timestamp": "2026-11-01T18:00:00Z",
+  "author": "dev1",
+  "message": "cli: small change #5",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 9,
+  "lines_deleted": 15,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "cee52aac0bdf87bf82c652c72b1eedf23b498b1d",
+  "timestamp": "2026-11-01T20:00:00Z",
+  "author": "dev2",
+  "message": "parse: small change #6",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 29,
+  "lines_deleted": 16,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "c93eba7f11151ba553b3fdfab5fabfb4b369c1cf",
+  "timestamp": "2026-11-01T22:00:00Z",
+  "author": "dev3",
+  "message": "render: small change #7",
+  "files": [
+   "src/render/page.py"
+  ],
+  "lines_added": 21,
+  "lines_deleted": 5,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "314a1a683b2c5ddee3748c630014686aa82bf74c",
+  "timestamp": "2026-11-02T00:00:00Z",
+  "author": "dev0",
+  "message": "cli: small change #8",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 16,
+  "lines_deleted": 19,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "bce5d013646ddd19a9a9cb3efb8878bbd0c937bc",
+  "timestamp": "2026-11-02T02:00:00Z",
+  "author": "dev1",
+  "message": "sort: small change #9",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 29,
+  "lines_deleted": 10,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "9fa463ae4473dd4f7ca49dbe8ede6cc4c9f24c31",
+  "timestamp": "2026-11-02T04:00:00Z",
+  "author": "dev2",
+  "message": "docs: small change #10",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 34,
+  "lines_deleted": 10,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "8afc95abc46a29e9f777cc1804db17e96d6a551a",
+  "timestamp": "2026-11-02T06:00:00Z",
+  "author": "dev3",
+  "message": "tests: small change #11",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 48,
+  "lines_deleted": 15,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "2106e6388207ce1ef12db1871d14cf18315672b5",
+  "timestamp": "2026-11-02T08:00:00Z",
+  "author": "dev0",
+  "message": "cli: small change #12",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 38,
+  "lines_deleted": 6,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "fd432ea7cc6e88c4adc3dd76545671704f91ac73",
+  "timestamp": "2026-11-02T10:00:00Z",
+  "author": "dev1",
+  "message": "tests: small change #13",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 29,
+  "lines_deleted": 4,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "efbb47c4a17352aaedaf71a97fec97d0a058ee7e",
+  "timestamp": "2026-11-02T12:00:00Z",
+  "author": "dev2",
+  "message": "tests: small change #14",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 11,
+  "lines_deleted": 17,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "f6cdd12f00d8740358d69d80d61bc6dc84e827ce",
+  "timestamp": "2026-11-02T14:00:00Z",
+  "author": "dev3",
+  "message": "docs: small change #15",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 8,
+  "lines_deleted": 0,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "35a2d826f47d69c5381bfda5970792bcd1f51004",
+  "timestamp": "2026-11-02T16:00:00Z",
+  "author": "dev0",
+  "message": "sort: small change #16",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 4,
+  "lines_deleted": 2,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "cd893e1667c3b3d30cecca6ff46491b97a3ce932",
+  "timestamp": "2026-11-02T18:00:00Z",
+  "author": "dev1",
+  "message": "docs: small change #17",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 58,
+  "lines_deleted": 9,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "e1f3e63315ea4abb68951a55adffd9e44e4682bb",
+  "timestamp": "2026-11-02T20:00:00Z",
+  "author": "dev2",
+  "message": "cli: small change #18",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 55,
+  "lines_deleted": 16,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "dbf10f99cc02351a7b3f20aa8adc090594559a8a",
+  "timestamp": "2026-11-02T22:00:00Z",
+  "author": "dev3",
+  "message": "docs: small change #19",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 27,
+  "lines_deleted": 10,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "7d5a9a4ddadb7043293c8428337b98cf3a96482a",
+  "timestamp": "2026-11-03T00:00:00Z",
+  "author": "dev0",
+  "message": "render: small change #20",
+  "files": [
+   "src/render/page.py"
+  ],
+  "lines_added": 30,
+  "lines_deleted": 7,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "17c166a6bef215394551f59a6090bc645ccad29e",
+  "timestamp": "2026-11-03T02:00:00Z",
+  "author": "dev1",
+  "message": "render: small change #21",
+  "files": [
+   "src/render/page.py"
+  ],
+  "lines_added": 59,
+  "lines_deleted": 0,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "0901bf9a313e8bedfc25025ac6eab7fa17a0939f",
+  "timestamp": "2026-11-03T04:00:00Z",
+  "author": "dev2",
+  "message": "parse: small change #22",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 13,
+  "lines_deleted": 19,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "98a3eea483dac19690b1a307441a0e87873f741f",
+  "timestamp": "2026-11-03T06:00:00Z",
+  "author": "dev3",
+  "message": "cli: small change #23",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 53,
+  "lines_deleted": 4,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "04ef73dd47330df7c90aca64e18c12d37e5054f1",
+  "timestamp": "2026-11-03T08:00:00Z",
+  "author": "dev0",
+  "message": "cli: small change #24",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 23,
+  "lines_deleted": 9,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "a6e85630b8a0dce409e514f7254db885cdbeb365",
+  "timestamp": "2026-11-03T10:00:00Z",
+  "author": "dev1",
+  "message": "parse: small change #25",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 37,
+  "lines_deleted": 16,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "3b873076090cbe712bdd14830682aa86ee2eb7cd",
+  "timestamp": "2026-11-03T12:00:00Z",
+  "author": "dev2",
+  "message": "docs: small change #26",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 10,
+  "lines_deleted": 10,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "065118fe805309dd434e39bd4cd3e88c8ed532c1",
+  "timestamp": "2026-11-03T14:00:00Z",
+  "author": "dev3",
+  "message": "render: small change #27",
+  "files": [
+   "src/render/page.py"
+  ],
+  "lines_added": 57,
+  "lines_deleted": 17,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "a332a0176ca0d11057aa59dbcef8f42df8b4651b",
+  "timestamp": "2026-11-03T16:00:00Z",
+  "author": "dev0",
+  "message": "render: small change #28",
+  "files": [
+   "src/render/page.py"
+  ],
+  "lines_added": 31,
+  "lines_deleted": 18,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "105585423eb23a66f41ce23e2b6c246301cf868a",
+  "timestamp": "2026-11-03T18:00:00Z",
+  "author": "dev1",
+  "message": "tests: small change #29",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 43,
+  "lines_deleted": 12,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "8466c96aa9c6865fbec72bc5d94619939ee157f7",
+  "timestamp": "2026-11-03T20:00:00Z",
+  "author": "dev2",
+  "message": "parse: small change #30",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 45,
+  "lines_deleted": 9,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "46c700e631c3be1e8c8711384676dc662de0e955",
+  "timestamp": "2026-11-03T22:00:00Z",
+  "author": "dev3",
+  "message": "parse: small change #31",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 16,
+  "lines_deleted": 10,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "479b10f090d35428118896e546b116422821e166",
+  "timestamp": "2026-11-04T00:00:00Z",
+  "author": "dev0",
+  "message": "cli: small change #32",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 31,
+  "lines_deleted": 12,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "82a395e1c306abc7226c67cc274c00d3f8c1865e",
+  "timestamp": "2026-11-04T02:00:00Z",
+  "author": "dev1",
+  "message": "tests: small change #33",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 41,
+  "lines_deleted": 7,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "6a287b7ca39796eb5790468acc1df7867e48f8f0",
+  "timestamp": "2026-11-04T04:00:00Z",
+  "author": "dev2",
+  "message": "docs: small change #34",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 36,
+  "lines_deleted": 2,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "2ef36b6700129a6b05c3a169b857064af41e5459",
+  "timestamp": "2026-11-04T06:00:00Z",
+  "author": "dev3",
+  "message": "parse: small change #35",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 40,
+  "lines_deleted": 7,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "e1682a5d2cde6967aaf345f51a7d87715b702d33",
+  "timestamp": "2026-11-04T08:00:00Z",
+  "author": "dev0",
+  "message": "docs: small change #36",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 20,
+  "lines_deleted": 4,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "750a5e1f93b2403903bc700252ce317c7388c976",
+  "timestamp": "2026-11-04T10:00:00Z",
+  "author": "dev1",
+  "message": "parse: small change #37",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 24,
+  "lines_deleted": 16,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "1939fb1c1da23cd7b3a54f4433d3b047afe9fdff",
+  "timestamp": "2026-11-04T12:00:00Z",
+  "author": "dev2",
+  "message": "sort: small change #38",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 24,
+  "lines_deleted": 11,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "bd9d188623a3c0571bb7efaef6403a58f9726205",
+  "timestamp": "2026-11-04T14:00:00Z",
+  "author": "dev3",
+  "message": "tests: small change #39",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 24,
+  "lines_deleted": 11,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "7e7795f27dd85af55a90867b5b2dd97a52f0844a",
+  "timestamp": "2026-11-04T16:00:00Z",
+  "author": "dev0",
+  "message": "sort: small change #40",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 37,
+  "lines_deleted": 8,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "c865724d1310d87153f0dd39e4277c701e4d9e6f",
+  "timestamp": "2026-11-04T18:00:00Z",
+  "author": "dev1",
+  "message": "docs: small change #41",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 33,
+  "lines_deleted": 13,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "bbab74b2f76bf568b7999c13bc93c43a6054699e",
+  "timestamp": "2026-11-04T20:00:00Z",
+  "author": "dev2",
+  "message": "tests: small change #42",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 10,
+  "lines_deleted": 11,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "a42b25632f9cc6bb8e43766cbda37bea5c9c4dfc",
+  "timestamp": "2026-11-04T22:00:00Z",
+  "author": "dev3",
+  "message": "sort: small change #43",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 22,
+  "lines_deleted": 4,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "b2ae6885bff4cea52c0d027d1efb6799e4a45b59",
+  "timestamp": "2026-11-05T00:00:00Z",
+  "author": "dev0",
+  "message": "parse: small change #44",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 25,
+  "lines_deleted": 16,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "f5a499cc4fd0ee421c9180e43954df6ae220fbbe",
+  "timestamp": "2026-11-05T02:00:00Z",
+  "author": "dev1",
+  "message": "parse: small change #45",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 25,
+  "lines_deleted": 19,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "7a62a0c88f668913cad7840120001fea1170d186",
+  "timestamp": "2026-11-05T04:00:00Z",
+  "author": "dev2",
+  "message": "tests: small change #46",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 14,
+  "lines_deleted": 0,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "375d88150f81730d5537f4bfbe0783f3fd40a6fd",
+  "timestamp": "2026-11-05T06:00:00Z",
+  "author": "dev3",
+  "message": "cli: small change #47",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 2,
+  "lines_deleted": 6,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "e9a0fcd663b6b45c27c41adcdbc839fad5047250",
+  "timestamp": "2026-11-05T08:00:00Z",
+  "author": "dev0",
+  "message": "sort: small change #48",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 52,
+  "lines_deleted": 1,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "ee233ddb06af9cf47b07bfa6e6cef99e2f9ed2eb",
+  "timestamp": "2026-11-05T10:00:00Z",
+  "author": "dev1",
+  "message": "docs: small change #49",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 32,
+  "lines_deleted": 2,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "7ca53c0efa96eb9050240ad6357a40fe4871060f",
+  "timestamp": "2026-11-05T12:00:00Z",
+  "author": "dev2",
+  "message": "tests: small change #50",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 51,
+  "lines_deleted": 9,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "21d012fcd350cc747bb0121a371a90e2e0d16ada",
+  "timestamp": "2026-11-05T14:00:00Z",
+  "author": "dev3",
+  "message": "docs: rewrite guide",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 120,
+  "lines_deleted": 40,
+  "added_lines_text": "Some prose"
+ },
+ {
+  "hash": "008159a028aa230b6c285072acfb13fa5f6137b4",
+  "timestamp": "2026-11-05T16:00:00Z",
+  "author": "dev0",
+  "message": "parser: validate nested keys while tokenizing",
+  "files": [
+   "src/parser/json.py",
+   "src/parser/tokens.py"
+  ],
+  "lines_added": 34,
+  "lines_deleted": 6,
+  "added_lines_text": "for key in keys:\n    for other in keys:\n        if key == other:\n            dup.append(key)\nresult = copy(tokens)"
+ },
+ {
+  "hash": "7d4c98d080a7f95bf3497554ee9beff8c52d08d3",
+  "timestamp": "2026-11-05T18:00:00Z",
+  "author": "dev1",
+  "message": "parse: small change #53",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 34,
+  "lines_deleted": 3,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "6608de4dad53111f1ffac82b29e00b3a554ed4d3",
+  "timestamp": "2026-11-05T20:00:00Z",
+  "author": "dev2",
+  "message": "cli: small change #54",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 55,
+  "lines_deleted": 4,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "1b83754e15df3ae13542dc097244ec88b2256a74",
+  "timestamp": "2026-11-05T22:00:00Z",
+  "author": "dev3",
+  "message": "docs: small change #55",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 4,
+  "lines_deleted": 3,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "24e1379542e52ff14fbb65b48f63e226075b9de1",
+  "timestamp": "2026-11-06T00:00:00Z",
+  "author": "dev0",
+  "message": "sort: small change #56",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 53,
+  "lines_deleted": 19,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "7a2e49ab7b766525750d130d1ef00ebc38607f32",
+  "timestamp": "2026-11-06T02:00:00Z",
+  "author": "dev1",
+  "message": "docs: small change #57",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 35,
+  "lines_deleted": 11,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "f2a629a7ec6c9fd2de9c26964dcbdf7bb5385dc1",
+  "timestamp": "2026-11-06T04:00:00Z",
+  "author": "dev2",
+  "message": "parse: small change #58",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 23,
+  "lines_deleted": 19,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "173ff7c1d63ca787250b043af919f049e0f8cd00",
+  "timestamp": "2026-11-06T06:00:00Z",
+  "author": "dev3",
+  "message": "sort: small change #59",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 14,
+  "lines_deleted": 4,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "f10dc3ce91f438f198b6cf96e4a36d8012ccb3e4",
+  "timestamp": "2026-11-06T08:00:00Z",
+  "author": "dev0",
+  "message": "cli: small change #60",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 4,
+  "lines_deleted": 19,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "e42a47cc9d9f8c33c00b0d0d0ee94db192190823",
+  "timestamp": "2026-11-06T10:00:00Z",
+  "author": "dev1",
+  "message": "tests: small change #61",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 34,
+  "lines_deleted": 9,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "0a9a410c25d181e5f7d7af6b3b7e6fa3985dc8e7",
+  "timestamp": "2026-11-06T12:00:00Z",
+  "author": "dev2",
+  "message": "cli: small change #62",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 33,
+  "lines_deleted": 9,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "8bbff779e6e66772eace2e3ff12f556daa6097e3",
+  "timestamp": "2026-11-06T14:00:00Z",
+  "author": "dev3",
+  "message": "render: small change #63",
+  "files": [
+   "src/render/page.py"
+  ],
+  "lines_added": 27,
+  "lines_deleted": 15,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "55dff924c3586933701b6452a63e06268a3ef406",
+  "timestamp": "2026-11-06T16:00:00Z",
+  "author": "dev0",
+  "message": "parse: small change #64",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 3,
+  "lines_deleted": 14,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "e84c5a8cfbcd7110ae58c9d079233f84491a6de3",
+  "timestamp": "2026-11-06T18:00:00Z",
+  "author": "dev1",
+  "message": "sort: small change #65",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 48,
+  "lines_deleted": 0,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "be7d01b7c353bd180c20204d4addb8467fa197f2",
+  "timestamp": "2026-11-06T20:00:00Z",
+  "author": "dev2",
+  "message": "tests: small change #66",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 9,
+  "lines_deleted": 8,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "d98ea237c24d1fd0f066ef74dc394e4d209d6e7e",
+  "timestamp": "2026-11-06T22:00:00Z",
+  "author": "dev3",
+  "message": "tests: small change #67",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 8,
+  "lines_deleted": 13,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "5ac053dfb2a6be6990b0f3b81374e19d39c83408",
+  "timestamp": "2026-11-07T00:00:00Z",
+  "author": "dev0",
+  "message": "cli: small change #68",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 26,
+  "lines_deleted": 1,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "6ab70211c223158b3ea86380931b84a31d13a4ef",
+  "timestamp": "2026-11-07T02:00:00Z",
+  "author": "dev1",
+  "message": "docs: small change #69",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 27,
+  "lines_deleted": 17,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "b7ff984757348951f5b44f686c5d25b9f3172e1a",
+  "timestamp": "2026-11-07T04:00:00Z",
+  "author": "dev2",
+  "message": "cli: small change #70",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 21,
+  "lines_deleted": 1,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "1b524d60f5780415d5e947705d19afe6625a64a7",
+  "timestamp": "2026-11-07T06:00:00Z",
+  "author": "dev3",
+  "message": "docs: small change #71",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 18,
+  "lines_deleted": 13,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "07039d0b6c68ef3d038f95b8f2e5f05695759371",
+  "timestamp": "2026-11-07T08:00:00Z",
+  "author": "dev0",
+  "message": "tests: small change #72",
+  "files": [
+   "tests/test_parser.py"
+  ],
+  "lines_added": 22,
+  "lines_deleted": 18,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "1d7bf341367a6e66876b0fbfccf7c043382051c3",
+  "timestamp": "2026-11-07T10:00:00Z",
+  "author": "dev1",
+  "message": "docs: small change #73",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 32,
+  "lines_deleted": 15,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "d5ffe338baba5a029921fedf31256d549a45dd4a",
+  "timestamp": "2026-11-07T12:00:00Z",
+  "author": "dev2",
+  "message": "cli: small change #74",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 54,
+  "lines_deleted": 19,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "29373251684e2fbbb98db4d50375c09a88259dd0",
+  "timestamp": "2026-11-07T14:00:00Z",
+  "author": "dev3",
+  "message": "parse: small change #75",
+  "files": [
+   "src/parser/json.py"
+  ],
+  "lines_added": 25,
+  "lines_deleted": 18,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "3272112eb0220fa69eef88e262f9198b123d627f",
+  "timestamp": "2026-11-07T16:00:00Z",
+  "author": "dev0",
+  "message": "render: small change #76",
+  "files": [
+   "src/render/page.py"
+  ],
+  "lines_added": 2,
+  "lines_deleted": 11,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "62d31f8f71a4e979e529b896c5bb6c326f10b9d9",
+  "timestamp": "2026-11-07T18:00:00Z",
+  "author": "dev1",
+  "message": "cli: small change #77",
+  "files": [
+   "src/cli/main.py"
+  ],
+  "lines_added": 45,
+  "lines_deleted": 16,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "75689e2ada366ba6d1cc58040aa6024fcc5fd678",
+  "timestamp": "2026-11-07T20:00:00Z",
+  "author": "dev2",
+  "message": "docs: small change #78",
+  "files": [
+   "docs/guide.md"
+  ],
+  "lines_added": 9,
+  "lines_deleted": 16,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ },
+ {
+  "hash": "21928723642414d711d8fbe0e10b6adb29c0a2de",
+  "timestamp": "2026-11-07T22:00:00Z",
+  "author": "dev3",
+  "message": "sort: small change #79",
+  "files": [
+   "src/util/sort.py"
+  ],
+  "lines_added": 51,
+  "lines_deleted": 16,
+  "added_lines_text": "value = compute(x)\nreturn value"
+ }
+]

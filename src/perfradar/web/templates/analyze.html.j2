@@ -1,0 +1,55 @@
+{% extends "base.html.j2" %}
+{% block title %}Аналіз — PerfRadar{% endblock %}
+{% block content %}
+<h1>Аналіз вимірювань</h1>
+<p class="muted">Завантажте результати бенчмарків. Якщо додати коміти, PerfRadar також ранжує підозрілі коміти для кожної виявленої регресії.</p>
+
+{% for e in errors %}<div class="notice error" role="alert">{{ e }}</div>{% endfor %}
+
+<form class="card" method="post" action="/analyze" enctype="multipart/form-data" id="analyze-form">
+  <div class="grid grid-3">
+    <div class="field">
+      <label for="measurements">Вимірювання <span class="badge danger">обов'язково</span></label>
+      <input type="file" id="measurements" name="measurements" accept=".csv,.json,text/csv,application/json">
+      <div class="help">CSV: <code>series,revision,timestamp,value</code>, JSON або pytest-benchmark. <a href="/static/measurements.csv" download>Приклад</a></div>
+    </div>
+    <div class="field">
+      <label for="commits">Коміти <span class="badge">необов'язково</span></label>
+      <input type="file" id="commits" name="commits" accept=".json,application/json">
+      <div class="help">Масив <code>{hash, timestamp, files, …}</code>. <a href="/static/commits.json" download>Приклад</a></div>
+    </div>
+    <div class="field">
+      <label for="components">Компоненти <span class="badge">необов'язково</span></label>
+      <input type="file" id="components" name="components" accept=".yaml,.yml">
+      <div class="help">YAML «тест → префікси шляхів» для ознаки F. <a href="/static/components.yaml" download>Приклад</a></div>
+    </div>
+  </div>
+
+  <details class="params" style="margin:6px 0 16px">
+    <summary>Додаткові параметри</summary>
+    <div class="grid grid-3">
+      {% for key, label, typ in fields %}
+      <div class="field">
+        <label for="p-{{ key }}">{{ label }}</label>
+        <input type="number" step="any" id="p-{{ key }}" name="{{ key }}" value="{{ form.get(key, '') }}" placeholder="{{ defaults[key] }}">
+      </div>
+      {% endfor %}
+    </div>
+    <p class="muted small">Порожнє поле означає значення за замовчуванням із <code>config/default.yaml</code>.</p>
+  </details>
+
+  <div class="row">
+    <button class="btn btn-primary" type="submit" id="submit-btn">Аналізувати</button>
+    <button class="btn" type="submit" name="use_example" value="1" formnovalidate>Спробувати на прикладі</button>
+    <span class="muted small">Ліміт файлу: 20 МБ. Файли не зберігаються на диску, у базу записуються лише вимірювання та результати.</span>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.getElementById("analyze-form").addEventListener("submit", function () {
+    var b = document.getElementById("submit-btn");
+    setTimeout(function () { b.disabled = true; b.innerHTML = '<span class="spinner"></span> Аналізую…'; }, 0);
+  });
+</script>
+{% endblock %}

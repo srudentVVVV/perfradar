@@ -1,0 +1,4 @@
+# test -> code path prefixes (feature F)
+parse_json: ["src/parser/"]
+render_page: ["src/render/"]
+sort_items: ["src/util/sort.py"]

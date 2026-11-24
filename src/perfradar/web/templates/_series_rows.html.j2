@@ -1,0 +1,11 @@
+{% for r in rows %}
+<tr>
+  <td><a href="/series/{{ r.id | urlencode }}">{{ r.name }}</a><div class="files mono">{{ r.id }}</div></td>
+  <td><span class="badge">{{ r.source }}</span></td>
+  <td class="num">{{ r.n }}</td>
+  <td class="num">{{ r.n_ann or '—' }}</td>
+  <td>{{ r.unit or '—' }}</td>
+</tr>
+{% else %}
+<tr><td colspan="5" class="muted">Нічого не знайдено.</td></tr>
+{% endfor %}

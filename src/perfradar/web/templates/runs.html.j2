@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% block title %}Прогони — PerfRadar{% endblock %}
+{% block content %}
+<div class="row" style="margin-bottom:12px"><h1 style="margin:0">Прогони</h1><span class="spacer"></span><a class="btn btn-primary" href="/analyze">Новий аналіз</a></div>
+{% if runs %}
+<div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>Дата</th><th>Вхідний файл</th><th class="num">Рядів</th><th class="num">Точок</th><th class="num">Сповіщень</th><th>Коміти</th><th>ID</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+    <tr>
+      <td><a href="/runs/{{ r.id }}">{{ r.created_at[:16] | replace('T', ' ') }}</a></td>
+      <td>{{ r.input_name or '—' }}{% if r.params.demo %} <span class="badge accent">демо</span>{% endif %}</td>
+      <td class="num">{{ r.summary.n_series or 0 }}</td>
+      <td class="num">{{ r.summary.n_points or 0 }}</td>
+      <td class="num">{% if r.summary.n_alerts %}<span class="badge danger">{{ r.summary.n_alerts }}</span>{% else %}<span class="badge ok">0</span>{% endif %}</td>
+      <td>{{ 'так' if r.summary.has_commits else '—' }}</td>
+      <td class="mono">{{ r.id }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% else %}
+<div class="card"><p>Прогонів ще немає.</p><a class="btn btn-primary" href="/analyze">Проаналізувати дані</a> <a class="btn" href="/demo">Запустити демо</a></div>
+{% endif %}
+{% endblock %}

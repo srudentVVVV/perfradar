@@ -1,0 +1,39 @@
+{% extends "base.html.j2" %}
+{% block title %}Про метод — PerfRadar{% endblock %}
+{% block content %}
+<h1>Про метод</h1>
+<p class="muted">PerfRadar — програмне забезпечення до магістерської роботи «Інформаційна технологія раннього виявлення регресій продуктивності програмних систем» (УжНУ, 2026).</p>
+
+<div class="card">
+  <h2>1. Робастний CUSUM з адаптивним порогом</h2>
+  <p>Кожне нове значення порівнюється з медіаною <em>m</em> і масштабом <em>σ̂ = 1.4826·MAD</em> базового вікна з W «стабільних» точок:</p>
+  <div class="formula">z_t = clip(sign · (x_t − m) / σ̂, −z_clip, z_clip)<br>S_t = max(0, S_(t−1) + z_t − k)<br>h_t = h0 · (1 + λ · σ̂ / |m|)</div>
+  <p style="margin-top:12px">Коли <em>S_t &gt; h_t</em>, оцінка точки зміни дорівнює τ̂ = (остання точка з S = 0) + 1. Рішення відкладається до <em>t_a = max(t, τ̂ + n_confirm − 1)</em>. Сповіщення формується, лише якщо критерій Манна–Вітні дає p &lt; α і відносний ефект перевищує max(δ_min, δ_mult · шум). Після сповіщення базою стає новий рівень.</p>
+  <p class="muted small">Параметри за замовчуванням: W = {{ cfg.detector.window }}, k = {{ cfg.detector.k }}, h0 = {{ cfg.detector.h0 }}, λ = {{ cfg.detector.lam }}, n_confirm = {{ cfg.detector.n_confirm }}, α = {{ cfg.detector.alpha }}, δ_min = {{ cfg.detector.delta_min }}, δ_mult = {{ cfg.detector.delta_noise_mult }}.</p>
+</div>
+
+<div class="card">
+  <h2>2. Модель ризику коміту</h2>
+  <div class="formula">R(c) = w₁·T(c) + w₂·F(c) + w₃·H(c) + w₄·D(c)</div>
+  <div class="table-wrap" style="margin-top:12px"><table>
+    <thead><tr><th>Ознака</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge" style="background:var(--f-T);color:#fff">T</span> часова близькість</td><td class="mono small">exp(−|pos(c) − τ̂| / θ), θ = {{ cfg.ranker.theta }}</td></tr>
+      <tr><td><span class="badge" style="background:var(--f-F);color:#fff">F</span> структурна релевантність</td><td class="mono small">частка змінених файлів у каталогах компонента тесту; без мапінгу — {{ cfg.ranker.neutral_f }}</td></tr>
+      <tr><td><span class="badge" style="background:var(--f-H);color:#fff">H</span> історичний ризик</td><td class="mono small">max_f (reg(f) + 1) / (chg(f) + 2) — лише за даними до моменту сповіщення</td></tr>
+      <tr><td><span class="badge" style="background:var(--f-D);color:#fff">D</span> характеристики змін</td><td class="mono small">0.4·size + 0.2·spread + 0.4·patterns (цикли, алокації, синхронізація, I/O, regex/sort)</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px">Ваги за замовчуванням: {% for k, v in cfg.ranker.weights.items() %}{{ k }} = {{ v }}{{ ', ' if not loop.last }}{% endfor %}. Їх можна навчити логістичною регресією на сповіщеннях із відомим винним комітом. Від'ємні коефіцієнти обнуляються, решта нормується до суми 1.</p>
+</div>
+
+<div class="card">
+  <h2>Джерела даних</h2>
+  <ul>
+    <li><a href="https://zenodo.org/records/15465568" target="_blank" rel="noopener">Mozilla performance time series dataset</a> (Zenodo 15465568, CC BY 4.0). Стаття: <a href="https://arxiv.org/abs/2503.16332" target="_blank" rel="noopener">arXiv:2503.16332</a>.</li>
+    <li><a href="https://zenodo.org/records/20382322" target="_blank" rel="noopener">174 ряди, розмічені інженерами Mozilla</a> (Zenodo 20382322).</li>
+    <li><a href="https://github.com/mozilla/REALISE-Performance" target="_blank" rel="noopener">mozilla/REALISE-Performance</a> (MIT): відтворення методу Perfherder і TCPDBench.</li>
+    <li>Treeherder REST API і Bugzilla REST: коміти push і поле <code>regressed_by</code>.</li>
+  </ul>
+</div>
+{% endblock %}

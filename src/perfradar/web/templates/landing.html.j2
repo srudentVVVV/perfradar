@@ -1,0 +1,76 @@
+{% extends "base.html.j2" %}
+{% block title %}PerfRadar — раннє виявлення регресій продуктивності{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="badge accent">Інформаційна технологія · Python · відкриті дані</span>
+  <h1 style="margin-top:12px">PerfRadar</h1>
+  <p class="lead">Раннє виявлення регресій продуктивності та пошук комітів, що їх спричинили.</p>
+  <div class="row">
+    <a class="btn btn-primary" href="/analyze">Проаналізувати свої дані</a>
+    <a class="btn" href="/demo">Подивитися демо</a>
+  </div>
+</section>
+
+<section style="margin-top:24px">
+  <h2>Проблема</h2>
+  <div class="grid grid-3">
+    <div class="card"><h3>Шумні вимірювання</h3><p class="muted">Результати бенчмарків коливаються на кілька відсотків. Прості пороги або пропускають регресії, або засипають команду хибними сповіщеннями.</p></div>
+    <div class="card"><h3>Ручна перевірка сповіщень</h3><p class="muted">Кожне сповіщення інженер перевіряє вручну. Чим більше шуму, тим більше часу йде на хибні тривоги.</p></div>
+    <div class="card"><h3>Пошук винного коміту</h3><p class="muted">Між двома вимірюваннями можуть бути десятки комітів. Без підказок доводиться робити bisect або переглядати їх по черзі.</p></div>
+  </div>
+</section>
+
+<section style="margin-top:12px">
+  <h2>Як це працює</h2>
+  <div class="grid grid-4 steps">
+    <div class="card step"><span class="num">1</span><h3>Тести в CI</h3><p class="muted small">Бенчмарки після кожного коміту формують часовий ряд вимірювань.</p></div>
+    <div class="card step"><span class="num">2</span><h3>Робастний CUSUM</h3><p class="muted small">Відхилення від медіани базового вікна (масштаб — MAD) накопичуються. Поріг адаптується до рівня шуму ряду.</p></div>
+    <div class="card step"><span class="num">3</span><h3>Статистичне підтвердження</h3><p class="muted small">Кандидата підтверджує критерій Манна–Вітні, а ефект має перевищувати мінімальну величину.</p></div>
+    <div class="card step"><span class="num">4</span><h3>Ранжування комітів</h3><p class="muted small">Оцінка ризику R(c) = w₁T + w₂F + w₃H + w₄D з поясненням, чому коміт опинився вгорі.</p></div>
+  </div>
+</section>
+
+{% if numbers %}
+<section style="margin-top:12px">
+  <h2>Результати</h2>
+  <div class="grid grid-4">
+    {% for n in numbers %}
+    <div class="stat"><div class="value">{{ n.value }}</div><div class="label">{{ n.label }}</div><div class="hint">{{ n.hint }}</div></div>
+    {% endfor %}
+  </div>
+  <p class="muted small" style="margin-top:8px">Числа автоматично беруться з <code>experiments/results/summary.json</code>. Докладніше — на сторінці <a href="/experiments">«Експерименти»</a>.</p>
+</section>
+{% endif %}
+
+<section style="margin-top:12px">
+  <h2>Інтеграція в CI</h2>
+  <p class="muted">Крок для GitHub Actions: запустити бенчмарки, додати результат до історії й перевірити її. Якщо є регресія, збірка падає, а звіт зберігається як артефакт.</p>
+  <div class="code-wrap">
+    <button class="btn btn-sm copy" type="button" data-copy="ci-yaml">Копіювати</button>
+<pre class="code" id="ci-yaml">- name: Benchmarks
+  run: pytest benchmarks/ --benchmark-json=bench.json
+
+- name: PerfRadar
+  run: |
+    pip install "perfradar @ git+https://github.com/srudentVVVV/perfradar"
+    perfradar analyze --measurements history.csv --repo . \
+      --report report.html --fail-on-alert
+
+- uses: actions/upload-artifact@v4
+  if: always()
+  with:
+    name: perfradar-report
+    path: report.html</pre>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = document.getElementById(b.dataset.copy).innerText;
+      navigator.clipboard.writeText(t).then(function () { b.textContent = "Скопійовано"; setTimeout(function () { b.textContent = "Копіювати"; }, 1500); });
+    });
+  });
+</script>
+{% endblock %}

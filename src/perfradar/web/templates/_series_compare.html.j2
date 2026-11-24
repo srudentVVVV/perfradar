@@ -1,0 +1,14 @@
+<div class="card">
+  <div class="chart" data-chart='{{ chart }}'></div>
+  <p class="muted small" style="margin-top:8px">Вертикальні лінії — τ̂ і t_alarm робастного CUSUM. Маркери — моменти сповіщень кожного методу. Трикутники — розмітка експертів, якщо вона є.{% if d.series.source == 'mozilla' %} Для рядів Mozilla методи працюють в обидва боки, бо експерти розмічали будь-які зміни рівня.{% endif %}</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th class="num">Сповіщень</th><th>Моменти сповіщень (t_alarm)</th></tr></thead>
+    <tbody>
+    {% for m, alerts in d.methods.items() %}
+      <tr><td>{{ {'robust_cusum': 'Робастний CUSUM (запропонований)', 'threshold': 'Порогове правило', 'perfherder': 't-тест Perfherder', 'pelt_offline': 'PELT (офлайн)'}.get(m, m) }}</td>
+        <td class="num">{{ alerts | length }}</td>
+        <td class="mono small">{% for a in alerts[:25] %}{{ a.t_alarm }}{{ ', ' if not loop.last }}{% endfor %}{% if alerts | length > 25 %} …{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>

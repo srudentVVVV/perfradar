@@ -1,0 +1,85 @@
+{# Shared body of a run: used by the HTML report and the web page /runs/{id}. #}
+{% for w in vm.warnings %}<div class="notice warn">{{ w }}</div>{% endfor %}
+
+<div class="grid grid-4" style="margin-bottom:20px">
+  <div class="stat"><div class="label">Рядів</div><div class="value">{{ vm.n_series }}</div><div class="hint">{{ vm.n_points }} вимірювань</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value" style="color:{{ 'var(--danger)' if vm.n_alerts else 'var(--ok)' }}">{{ vm.n_alerts }}</div><div class="hint">{{ 'виявлено регресії' if vm.n_alerts else 'регресій не виявлено' }}</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value" style="font-size:1.1rem;padding-top:8px">{{ 'так' if vm.has_commits else 'ні' }}</div><div class="hint">{{ 'коміти передано' if vm.has_commits else 'лише виявлення' }}</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value" style="font-size:1rem;padding-top:10px;overflow-wrap:anywhere">{{ vm.input_name }}</div><div class="hint">{{ vm.created }}</div></div>
+</div>
+
+{% set alerted = vm.series | selectattr('alerts') | list %}
+{% if alerted %}
+<div class="card">
+  <h2>Сповіщення</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ряд</th><th class="num">τ̂</th><th class="num">t_alarm</th><th class="num">Затримка</th><th class="num">Ефект</th><th class="num">p-value</th><th>Ревізія τ̂</th><th>Найімовірніший коміт</th></tr></thead>
+    <tbody>
+    {% for s in alerted %}{% for a in s.alerts %}
+      <tr>
+        <td><a href="#s-{{ loop.index0 }}-{{ s.name | replace(' ', '_') }}">{{ s.name }}</a></td>
+        <td class="num">{{ a.tau }}</td><td class="num">{{ a.t_alarm }}</td><td class="num">{{ a.delay }}</td>
+        <td class="num"><span class="badge {{ 'danger' if a.effect_pct > 0 else 'ok' }}">{{ '%+.1f' % a.effect_pct }} %</span></td>
+        <td class="num">{{ a.p_value | pval }}</td>
+        <td class="mono">{{ a.revision_tau[:12] }}</td>
+        <td>{% if a.ranking %}<span class="mono">{{ a.ranking[0].short }}</span> <span class="muted small">{{ a.ranking[0].message[:60] }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+      </tr>
+    {% endfor %}{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endif %}
+
+{% for s in vm.series %}
+<section class="card" id="s-{{ loop.index0 }}-{{ s.name | replace(' ', '_') }}">
+  <div class="row" style="margin-bottom:8px">
+    <h2 style="margin:0">{{ s.name }}</h2>
+    {% if s.alerts %}<span class="badge danger">{{ s.alerts | length }} сповіщ.</span>{% else %}<span class="badge ok">без регресій</span>{% endif %}
+    <span class="badge">{{ s.n }} точок</span>
+    <span class="badge">{{ 'більше — гірше' if s.higher_is_worse else 'менше — гірше' }}</span>
+  </div>
+  <div class="chart" data-chart='{{ s.chart }}'></div>
+
+  {% for a in s.alerts %}
+  <div style="margin-top:18px">
+    <h3>Сповіщення {{ loop.index }}: {{ '%+.1f' % a.effect_pct }} % від точки {{ a.tau }} <span class="muted small">(підтверджено на {{ a.t_alarm }}, затримка {{ a.delay }}, p = {{ a.p_value | pval }})</span></h3>
+    {% if a.ranking %}
+    <p class="muted small">Кандидатів у вікні: {{ a.n_candidates }}. Показано топ-{{ a.ranking | length }} за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      {% for r in a.ranking %}
+        <tr class="{{ 'top' if r.rank == 1 else '' }}">
+          <td class="num">{{ r.rank }}</td>
+          <td class="mono">{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.short }}</a>{% else %}{{ r.short }}{% endif %}<div class="files">{{ r.timestamp }}</div></td>
+          <td class="commit-msg">{{ r.message }}
+            <div class="files">{{ r.author }} · {{ r.lines }} · {{ r.files | join(', ') }}{% if r.n_files > 4 %} … ще {{ r.n_files - 4 }}{% endif %}</div>
+            <div class="why">Чому: {{ r.why }}</div></td>
+          <td class="num"><strong>{{ r.score | fmt(3) }}</strong></td>
+          <td><div class="fbars">
+            {% for k in ['T','F','H','D'] %}<span class="k">{{ k }}</span><span class="bar"><span class="f-{{ k }}" style="width:{{ (100 * r.components[k]) | round(0) }}%"></span></span><span class="v">{{ r.components[k] | fmt(2) }}</span>{% endfor %}
+          </div></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% elif vm.has_commits %}
+    <p class="muted small">У вікні кандидатів немає комітів (перевірте відповідність ревізій).</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<details class="card params">
+  <summary>Параметри прогону</summary>
+  <div class="grid grid-2">
+    <div><h3>Детектор</h3><div class="table-wrap"><table>{% for k, v in vm.detector.items() %}<tr><td class="mono">{{ k }}</td><td class="num">{{ v }}</td></tr>{% endfor %}</table></div></div>
+    <div><h3>Ранжувальник</h3><div class="table-wrap"><table>
+      <tr><td class="mono">weights</td><td class="num">{% for k, v in (vm.ranker.weights or {}).items() %}{{ k }}={{ v | fmt(2) }} {% endfor %}</td></tr>
+      <tr><td class="mono">delta_before</td><td class="num">{{ vm.ranker.delta_before }}</td></tr>
+      <tr><td class="mono">theta</td><td class="num">{{ vm.ranker.theta }}</td></tr>
+    </table></div>
+    <p class="muted small">PerfRadar {{ vm.version }} · прогін <span class="mono">{{ vm.run_id }}</span></p></div>
+  </div>
+</details>

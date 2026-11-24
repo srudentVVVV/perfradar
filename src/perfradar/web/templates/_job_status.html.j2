@@ -1,0 +1,12 @@
+<div {% if job.status == 'running' %}hx-get="/experiments/status" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  {% if job.status == 'idle' %}
+    <span class="muted small">Фонових завдань немає.</span>
+  {% elif job.status == 'running' %}
+    <div class="notice"><span class="spinner"></span> Виконується <strong>{{ job.kind }}</strong> (з {{ job.started[11:19] }} UTC)…
+      {% if job.log %}<pre class="code" style="margin-top:8px">{{ job.log[-6:] | join('\n') }}</pre>{% endif %}</div>
+  {% elif job.status == 'done' %}
+    <div class="notice ok">Готово: <strong>{{ job.kind }}</strong>. <a href="/experiments">Оновити сторінку</a>, щоб побачити нові таблиці.</div>
+  {% elif job.status == 'error' %}
+    <div class="notice error">Помилка в <strong>{{ job.kind }}</strong>: <pre class="code">{{ job.error }}</pre></div>
+  {% endif %}
+</div>
