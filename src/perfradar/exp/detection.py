@@ -304,7 +304,7 @@ def run_e1(
         "n_train": len(train),
         "n_test": len(test),
         "margin": MARGIN,
-        "truth": "consensus of >= ceil(n/2) annotators within ±2 points; mean-level changes",
+        "truth": "точки, з якими згодні ≥ ⌈n/2⌉ анотаторів у межах ±2 (зміни рівня)",
         "train_series": [i.sid for i in train],
         "test_series": [i.sid for i in test],
         "truth_points_test": sum(len(i.truth) for i in test),

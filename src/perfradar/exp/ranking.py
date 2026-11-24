@@ -390,6 +390,12 @@ def evaluate_cases(
         "n_test": len(test),
         "n_test_with_culprit": len(test_cases),
         "component_map_size": len(comp_map or {}),
+        "median_candidates_test": statistics.median(n_cand) if n_cand else 0,
+        "mean_culprit_share_test": float(
+            np.mean([len(c.culprits) / len(c.candidates) for c in test_cases])
+        )
+        if test_cases
+        else 0.0,
     }
 
 
@@ -482,6 +488,14 @@ def table2_markdown(rows: list[dict], meta: dict) -> str:
             f"| {r['label']} | {_fmt(r['top1'])} | {_fmt(r['top3'])} | {_fmt(r['top5'])} | "
             f"{_fmt(r['mrr'])} | {_fmt(r['mean_candidates'], 1)} |"
         )
+    if meta.get("median_candidates_test") is not None:
+        lines += [
+            "",
+            f"Медіана кандидатів на сповіщення — {meta['median_candidates_test']}; у середньому "
+            f"{100 * meta.get('mean_culprit_share_test', 0):.0f} % кандидатів належать до винного "
+            "бага (зміна часто складається з кількох комітів), тому навіть випадковий порядок має "
+            "високий Top-3. Порівнювати слід насамперед Top-1 і MRR.",
+        ]
     fitted = next((r for r in rows if r["method"] == "risk_fitted"), None)
     if fitted:
         w = fitted["weights"]

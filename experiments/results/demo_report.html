@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PerfRadar — звіт 3cea78eafb53</title>
+<style>/* PerfRadar — single stylesheet for the web UI and the HTML report. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --text: #16191f;
+  --muted: #5d6573;
+  --border: #dde1e7;
+  --accent: #2f5bd3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6ecfb;
+  --danger: #c2362b;
+  --danger-soft: #fbe9e7;
+  --ok: #1f7a4d;
+  --ok-soft: #e3f3ea;
+  --warn: #9a6400;
+  --warn-soft: #fdf1d8;
+  --f-T: #2f5bd3;
+  --f-F: #8a3ffc;
+  --f-H: #d0620b;
+  --f-D: #12857a;
+  --chart-value: #6b7280;
+  --chart-median: #2f5bd3;
+  --chart-tau: #d0620b;
+  --chart-alarm: #c2362b;
+  --chart-s: #2f5bd3;
+  --chart-h: #c2362b;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-2: #1e222b;
+    --text: #e7e9ee;
+    --muted: #9aa3b2;
+    --border: #2b313c;
+    --accent: #7c9cff;
+    --accent-ink: #0f1115;
+    --accent-soft: #1d2640;
+    --danger: #ff7b6e;
+    --danger-soft: #3a1d1a;
+    --ok: #5fd39a;
+    --ok-soft: #173225;
+    --warn: #f2b84b;
+    --warn-soft: #362a12;
+    --f-T: #7c9cff;
+    --f-F: #b58cff;
+    --f-H: #ff9f5a;
+    --f-D: #4fd1c1;
+    --chart-value: #9aa3b2;
+    --chart-median: #7c9cff;
+    --chart-tau: #ff9f5a;
+    --chart-alarm: #ff7b6e;
+    --chart-s: #7c9cff;
+    --chart-h: #ff7b6e;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-2: #1e222b;
+  --text: #e7e9ee;
+  --muted: #9aa3b2;
+  --border: #2b313c;
+  --accent: #7c9cff;
+  --accent-ink: #0f1115;
+  --accent-soft: #1d2640;
+  --danger: #ff7b6e;
+  --danger-soft: #3a1d1a;
+  --ok: #5fd39a;
+  --ok-soft: #173225;
+  --warn: #f2b84b;
+  --warn-soft: #362a12;
+  --f-T: #7c9cff;
+  --f-F: #b58cff;
+  --f-H: #ff9f5a;
+  --f-D: #4fd1c1;
+  --chart-value: #9aa3b2;
+  --chart-median: #7c9cff;
+  --chart-tau: #ff9f5a;
+  --chart-alarm: #ff7b6e;
+  --chart-s: #7c9cff;
+  --chart-h: #ff7b6e;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 var(--sans);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5em; }
+h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.35rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 1em; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* header */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.site-header .container { display: flex; align-items: center; gap: 16px; min-height: 56px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 26px; height: 26px; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+.nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; font-size: 0.95rem; }
+.nav a:hover, .nav a.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
+.theme-toggle {
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  border-radius: 8px; padding: 5px 9px; cursor: pointer; font: inherit; font-size: 0.9rem;
+}
+
+main { padding: 28px 0 56px; }
+.site-footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.875rem; }
+
+/* cards & layout */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 20px; margin-bottom: 20px; min-width: 0;
+}
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.stat .label { color: var(--muted); font-size: 0.85rem; }
+.stat .value { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat .hint { color: var(--muted); font-size: 0.8rem; }
+
+/* buttons & forms */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  padding: 9px 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer;
+  text-decoration: none; min-height: 40px;
+}
+.btn:hover { text-decoration: none; background: var(--surface-2); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+.btn-sm { padding: 5px 10px; min-height: 32px; font-size: 0.875rem; }
+.btn[disabled] { opacity: 0.55; cursor: progress; }
+
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field { margin-bottom: 14px; min-width: 0; }
+.field .help { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+input[type="text"], input[type="number"], input[type="search"], select, input[type="file"] {
+  width: 100%; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; min-height: 40px;
+}
+input[type="file"] { padding: 6px; }
+input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+details > summary { cursor: pointer; font-weight: 600; }
+details.params { border: 1px dashed var(--border); border-radius: 8px; padding: 10px 14px; }
+details.params[open] summary { margin-bottom: 12px; }
+
+/* tables */
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: none; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.top td { background: var(--accent-soft); }
+
+/* badges & alerts */
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+  background: var(--surface-2); color: var(--muted); white-space: nowrap;
+}
+.badge.danger { background: var(--danger-soft); color: var(--danger); }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.accent { background: var(--accent-soft); color: var(--accent); }
+.notice { border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; border: 1px solid var(--border); }
+.notice.error { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+.notice.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.notice.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+
+/* feature bars */
+.fbars { display: grid; grid-template-columns: 14px 1fr 34px; gap: 2px 6px; align-items: center; min-width: 150px; font-size: 0.75rem; }
+.fbars .k { color: var(--muted); font-weight: 600; }
+.fbars .bar { height: 7px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.fbars .bar span { display: block; height: 100%; border-radius: 4px; }
+.fbars .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.f-T { background: var(--f-T); } .f-F { background: var(--f-F); } .f-H { background: var(--f-H); } .f-D { background: var(--f-D); }
+
+.chart { width: 100%; min-height: 380px; }
+.commit-msg { max-width: 420px; overflow-wrap: anywhere; }
+.files { color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+.why { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+/* landing */
+.hero { padding: 40px 0 24px; }
+.hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 640px; }
+.steps { counter-reset: step; }
+.step { position: relative; padding-top: 6px; }
+.step .num {
+  display: inline-flex; width: 32px; height: 32px; border-radius: 50%; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+pre.code {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+  overflow-x: auto; font: 0.85rem/1.5 var(--mono); margin: 0; white-space: pre;
+}
+.code-wrap { position: relative; }
+.code-wrap .copy { position: absolute; top: 8px; right: 8px; }
+.formula { font-family: var(--mono); background: var(--surface-2); padding: 10px 12px; border-radius: 8px; overflow-x: auto; }
+
+.htmx-indicator { display: none; }
+.htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: inline-block; }
+.spinner {
+  width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .card { padding: 14px; }
+  .nav { margin-left: 0; width: 100%; }
+  .chart { min-height: 320px; }
+  th, td { padding: 6px 6px; }
+}
+@media print {
+  .site-header, .theme-toggle, .no-print { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <span class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M16 16 L27 9" stroke="#c2362b" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/></svg>
+    PerfRadar
+  </span>
+  <span class="muted small">Звіт про регресії продуктивності · 2026-11-24 20:17 UTC</span>
+</div></header>
+<main><div class="container">
+  <h1>Звіт аналізу</h1>
+  
+
+
+<div class="grid grid-4" style="margin-bottom:20px">
+  <div class="stat"><div class="label">Рядів</div><div class="value">4</div><div class="hint">184 вимірювань</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value" style="color:var(--danger)">3</div><div class="hint">виявлено регресії</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value" style="font-size:1.1rem;padding-top:8px">так</div><div class="hint">коміти передано</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value" style="font-size:1rem;padding-top:10px;overflow-wrap:anywhere">history.csv</div><div class="hint">2026-11-24 20:17 UTC</div></div>
+</div>
+
+
+
+<div class="card">
+  <h2>Сповіщення</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ряд</th><th class="num">τ̂</th><th class="num">t_alarm</th><th class="num">Затримка</th><th class="num">Ефект</th><th class="num">p-value</th><th>Ревізія τ̂</th><th>Найімовірніший коміт</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><a href="#s-0-test_dedupe">test_dedupe</a></td>
+        <td class="num">32</td><td class="num">35</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+7517.0 %</span></td>
+        <td class="num">1.70e-05</td>
+        <td class="mono">125f54fd2dba</td>
+        <td><span class="mono">125f54fd2d</span> <span class="muted small">dedupe: simplify implementation, drop helper set</span></td>
+      </tr>
+    
+      <tr>
+        <td><a href="#s-0-test_sort_records">test_sort_records</a></td>
+        <td class="num">40</td><td class="num">43</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+61.5 %</span></td>
+        <td class="num">7.18e-04</td>
+        <td class="mono">1421f61edbac</td>
+        <td><span class="mono">bef5a6bf3e</span> <span class="muted small">records: defensive copy of input records</span></td>
+      </tr>
+    
+      <tr>
+        <td><a href="#s-0-test_tokenize">test_tokenize</a></td>
+        <td class="num">24</td><td class="num">27</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+213.9 %</span></td>
+        <td class="num">9.07e-04</td>
+        <td class="mono">fc03b92d7446</td>
+        <td><span class="mono">fc03b92d74</span> <span class="muted small">tokenize: validate tokens against the allowed alphabet</span></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+
+
+<section class="card" id="s-0-test_dedupe">
+  <div class="row" style="margin-bottom:8px">
+    <h2 style="margin:0">test_dedupe</h2>
+    <span class="badge danger">1 сповіщ.</span>
+    <span class="badge">46 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{&#34;values&#34;:[81.4065,85.818,54.832,54.317,54.445,54.19,54.023,55.12,53.197,53.694,53.291,52.613,53.7825,53.3715,52.232,53.0495,52.623,53.025,53.8335,53.0605,53.843,53.696,53.3765,53.238,53.064,52.326,53.884,52.396,53.7895,53.32,53.456,52.463,4077.845,4066.734,4066.939,4070.527,4010.3275,4055.186,4063.978,4037.5895,4070.561,4071.777,4085.0805,4047.523,4023.8195,4075.745],&#34;revisions&#34;:[&#34;bba14a4fa3ac&#34;,&#34;0128b66d6c5f&#34;,&#34;01756e8e15c6&#34;,&#34;64caa7c80b37&#34;,&#34;6b1220663931&#34;,&#34;be81b94d1164&#34;,&#34;ff964ee07491&#34;,&#34;e640dced9f4f&#34;,&#34;ed9052d12383&#34;,&#34;bbedfee66c36&#34;,&#34;c0eb3a648468&#34;,&#34;b2a87134338d&#34;,&#34;fda8ae96d58e&#34;,&#34;a3b4b23aa97e&#34;,&#34;765d891f39ba&#34;,&#34;4e46a7c1893e&#34;,&#34;d54c246dd3a9&#34;,&#34;18d66c3a2828&#34;,&#34;9b3cb87b0b96&#34;,&#34;9f8ec809ddd0&#34;,&#34;0f7e8ce29384&#34;,&#34;b1130876003c&#34;,&#34;5b29438d99c9&#34;,&#34;b94a3ef2f12b&#34;,&#34;fc03b92d7446&#34;,&#34;ac5808746cd5&#34;,&#34;e84d09a9d556&#34;,&#34;661d391cfa5d&#34;,&#34;b5875b38ef3c&#34;,&#34;5f4f09cb11f1&#34;,&#34;226f11b423a2&#34;,&#34;afa2cc0c8b80&#34;,&#34;125f54fd2dba&#34;,&#34;1ab08fc9d8a9&#34;,&#34;1faf1f7cafbd&#34;,&#34;eee9e1741361&#34;,&#34;f957c6d74681&#34;,&#34;5e2705f65bd4&#34;,&#34;8e6f151f34db&#34;,&#34;bef5a6bf3e30&#34;,&#34;1421f61edbac&#34;,&#34;2f397725cb0e&#34;,&#34;0f4a14cb09c7&#34;,&#34;f62e1da78061&#34;,&#34;4141371ef4a7&#34;,&#34;3abccbef2b34&#34;],&#34;median&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,53.73825,53.7825,53.73925,53.696,53.695,53.694,53.53525,53.694,53.53525,53.694,53.53525,53.456,53.41625,null,null,null,null,null,null,null,null,null,null,null,null,null],&#34;s&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.5,null,null,null,null,null,null,null,null,null,null,null,null,null],&#34;h&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5.50803,5.461029,5.386612,5.371714,5.236996,5.376183,5.078401,5.376183,5.078401,5.376183,5.064,4.901941,4.937029,null,null,null,null,null,null,null,null,null,null,null,null,null],&#34;alerts&#34;:[{&#34;tau&#34;:32,&#34;t_alarm&#34;:35}],&#34;y_title&#34;:&#34;Значення, us&#34;}'></div>
+
+  
+  <div style="margin-top:18px">
+    <h3>Сповіщення 1: +7517.0 % від точки 32 <span class="muted small">(підтверджено на 35, затримка 3, p = 1.70e-05)</span></h3>
+    
+    <p class="muted small">Кандидатів у вікні: 5. Показано топ-5 за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      
+        <tr class="top">
+          <td class="num">1</td>
+          <td class="mono">125f54fd2d<div class="files">2026-10-09 09:00</div></td>
+          <td class="commit-msg">dedupe: simplify implementation, drop helper set
+            <div class="files">Olena Koval · +1 / −3 · textkit/dedupe.py</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням; зачіпає код компонента тесту</div></td>
+          <td class="num"><strong>0.699</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:20.0%"></span></span><span class="v">0.20</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">2</td>
+          <td class="mono">1ab08fc9d8<div class="files">2026-10-09 15:00</div></td>
+          <td class="commit-msg">docs: usage section 8
+            <div class="files">Taras Melnyk · +4 / −0 · docs/usage.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.277</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:10.0%"></span></span><span class="v">0.10</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">3</td>
+          <td class="mono">afa2cc0c8b<div class="files">2026-10-09 03:00</div></td>
+          <td class="commit-msg">changelog update
+            <div class="files">Petro Hnatyk · +1 / −0 · CHANGELOG.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.271</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:12.0%"></span></span><span class="v">0.12</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:5.0%"></span></span><span class="v">0.05</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">4</td>
+          <td class="mono">1faf1f7caf<div class="files">2026-10-09 21:00</div></td>
+          <td class="commit-msg">tests: case 7
+            <div class="files">Iryna Bondar · +5 / −0 · tests/test_basic.py</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.183</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:37.0%"></span></span><span class="v">0.37</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:10.0%"></span></span><span class="v">0.10</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:10.0%"></span></span><span class="v">0.10</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">5</td>
+          <td class="mono">eee9e17413<div class="files">2026-10-10 03:00</div></td>
+          <td class="commit-msg">changelog update
+            <div class="files">Petro Hnatyk · +1 / −0 · CHANGELOG.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.117</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:22.0%"></span></span><span class="v">0.22</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:12.0%"></span></span><span class="v">0.12</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:5.0%"></span></span><span class="v">0.05</span>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </div>
+  
+</section>
+
+<section class="card" id="s-1-test_sort_records">
+  <div class="row" style="margin-bottom:8px">
+    <h2 style="margin:0">test_sort_records</h2>
+    <span class="badge danger">1 сповіщ.</span>
+    <span class="badge">46 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{&#34;values&#34;:[459.9975,466.8365,317.022,572.904,314.452,579.041,313.414,313.9915,310.5765,302.0365,301.1115,296.6095,295.992,299.073,295.533,296.304,295.565,296.381,298.239,296.469,296.758,304.681,296.842,298.014,296.286,299.083,296.678,296.0655,296.376,296.722,298.489,303.065,297.763,296.843,302.948,304.283,297.217,302.296,296.4575,487.854,481.714,471.627,496.328,481.079,477.762,493.083],&#34;revisions&#34;:[&#34;bba14a4fa3ac&#34;,&#34;0128b66d6c5f&#34;,&#34;01756e8e15c6&#34;,&#34;64caa7c80b37&#34;,&#34;6b1220663931&#34;,&#34;be81b94d1164&#34;,&#34;ff964ee07491&#34;,&#34;e640dced9f4f&#34;,&#34;ed9052d12383&#34;,&#34;bbedfee66c36&#34;,&#34;c0eb3a648468&#34;,&#34;b2a87134338d&#34;,&#34;fda8ae96d58e&#34;,&#34;a3b4b23aa97e&#34;,&#34;765d891f39ba&#34;,&#34;4e46a7c1893e&#34;,&#34;d54c246dd3a9&#34;,&#34;18d66c3a2828&#34;,&#34;9b3cb87b0b96&#34;,&#34;9f8ec809ddd0&#34;,&#34;0f7e8ce29384&#34;,&#34;b1130876003c&#34;,&#34;5b29438d99c9&#34;,&#34;b94a3ef2f12b&#34;,&#34;fc03b92d7446&#34;,&#34;ac5808746cd5&#34;,&#34;e84d09a9d556&#34;,&#34;661d391cfa5d&#34;,&#34;b5875b38ef3c&#34;,&#34;5f4f09cb11f1&#34;,&#34;226f11b423a2&#34;,&#34;afa2cc0c8b80&#34;,&#34;125f54fd2dba&#34;,&#34;1ab08fc9d8a9&#34;,&#34;1faf1f7cafbd&#34;,&#34;eee9e1741361&#34;,&#34;f957c6d74681&#34;,&#34;5e2705f65bd4&#34;,&#34;8e6f151f34db&#34;,&#34;bef5a6bf3e30&#34;,&#34;1421f61edbac&#34;,&#34;2f397725cb0e&#34;,&#34;0f4a14cb09c7&#34;,&#34;f62e1da78061&#34;,&#34;4141371ef4a7&#34;,&#34;3abccbef2b34&#34;],&#34;median&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,301.574,301.1115,301.574,301.1115,300.09225,299.073,299.078,299.073,298.656,298.239,298.1265,298.239,298.239,298.239,298.1265,298.1265,298.1265,298.1265,298.1265,298.1265,298.1265,null,null,null,null,null],&#34;s&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.997627,0.349912,0.0,1.16708,2.79575,1.981282,2.922927,1.845854,7.345854,5.5,null,null,null,null,null],&#34;h&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,6.369611,6.18477,6.27935,6.016574,5.70496,5.22188,5.19856,5.175281,5.043384,4.893619,4.834578,4.864389,4.864389,4.864389,4.776095,4.776095,4.776095,4.776095,4.776095,4.776095,4.776095,null,null,null,null,null],&#34;alerts&#34;:[{&#34;tau&#34;:40,&#34;t_alarm&#34;:43}],&#34;y_title&#34;:&#34;Значення, us&#34;}'></div>
+
+  
+  <div style="margin-top:18px">
+    <h3>Сповіщення 1: +61.5 % від точки 40 <span class="muted small">(підтверджено на 43, затримка 3, p = 7.18e-04)</span></h3>
+    
+    <p class="muted small">Кандидатів у вікні: 5. Показано топ-5 за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      
+        <tr class="top">
+          <td class="num">1</td>
+          <td class="mono">bef5a6bf3e<div class="files">2026-10-11 03:00</div></td>
+          <td class="commit-msg">records: defensive copy of input records
+            <div class="files">Petro Hnatyk · +5 / −1 · textkit/records.py</div>
+            <div class="why">Чому: зачіпає код компонента тесту; змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.588</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:17.0%"></span></span><span class="v">0.17</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:35.0%"></span></span><span class="v">0.35</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">2</td>
+          <td class="mono">1421f61edb<div class="files">2026-10-11 09:00</div></td>
+          <td class="commit-msg">docs: usage section 10
+            <div class="files">Olena Koval · +4 / −0 · docs/usage.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.431</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:8.0%"></span></span><span class="v">0.08</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">3</td>
+          <td class="mono">2f397725cb<div class="files">2026-10-11 15:00</div></td>
+          <td class="commit-msg">tests: case 9
+            <div class="files">Taras Melnyk · +5 / −0 · tests/test_basic.py</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.276</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:8.0%"></span></span><span class="v">0.08</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:10.0%"></span></span><span class="v">0.10</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">4</td>
+          <td class="mono">0f4a14cb09<div class="files">2026-10-11 21:00</div></td>
+          <td class="commit-msg">changelog update
+            <div class="files">Iryna Bondar · +1 / −0 · CHANGELOG.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.170</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:37.0%"></span></span><span class="v">0.37</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:9.0%"></span></span><span class="v">0.09</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:5.0%"></span></span><span class="v">0.05</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">5</td>
+          <td class="mono">f62e1da780<div class="files">2026-10-12 03:00</div></td>
+          <td class="commit-msg">docs: usage section 11
+            <div class="files">Petro Hnatyk · +4 / −0 · docs/usage.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.121</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:22.0%"></span></span><span class="v">0.22</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:8.0%"></span></span><span class="v">0.08</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </div>
+  
+</section>
+
+<section class="card" id="s-2-test_tokenize">
+  <div class="row" style="margin-bottom:8px">
+    <h2 style="margin:0">test_tokenize</h2>
+    <span class="badge danger">1 сповіщ.</span>
+    <span class="badge">46 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{&#34;values&#34;:[248.9825,388.932,254.787,253.456,254.6345,255.027,254.6625,251.541,249.903,251.2275,252.141,248.922,248.8345,248.9635,248.785,249.101,249.363,248.338,249.1745,247.904,248.608,248.0765,248.785,249.604,788.983,780.583,780.874,783.971,788.133,786.31,788.73,779.521,786.881,783.105,792.935,787.086,786.684,799.427,789.4595,797.7645,784.274,812.054,818.493,798.9035,784.31,809.867],&#34;revisions&#34;:[&#34;bba14a4fa3ac&#34;,&#34;0128b66d6c5f&#34;,&#34;01756e8e15c6&#34;,&#34;64caa7c80b37&#34;,&#34;6b1220663931&#34;,&#34;be81b94d1164&#34;,&#34;ff964ee07491&#34;,&#34;e640dced9f4f&#34;,&#34;ed9052d12383&#34;,&#34;bbedfee66c36&#34;,&#34;c0eb3a648468&#34;,&#34;b2a87134338d&#34;,&#34;fda8ae96d58e&#34;,&#34;a3b4b23aa97e&#34;,&#34;765d891f39ba&#34;,&#34;4e46a7c1893e&#34;,&#34;d54c246dd3a9&#34;,&#34;18d66c3a2828&#34;,&#34;9b3cb87b0b96&#34;,&#34;9f8ec809ddd0&#34;,&#34;0f7e8ce29384&#34;,&#34;b1130876003c&#34;,&#34;5b29438d99c9&#34;,&#34;b94a3ef2f12b&#34;,&#34;fc03b92d7446&#34;,&#34;ac5808746cd5&#34;,&#34;e84d09a9d556&#34;,&#34;661d391cfa5d&#34;,&#34;b5875b38ef3c&#34;,&#34;5f4f09cb11f1&#34;,&#34;226f11b423a2&#34;,&#34;afa2cc0c8b80&#34;,&#34;125f54fd2dba&#34;,&#34;1ab08fc9d8a9&#34;,&#34;1faf1f7cafbd&#34;,&#34;eee9e1741361&#34;,&#34;f957c6d74681&#34;,&#34;5e2705f65bd4&#34;,&#34;8e6f151f34db&#34;,&#34;bef5a6bf3e30&#34;,&#34;1421f61edbac&#34;,&#34;2f397725cb0e&#34;,&#34;0f4a14cb09c7&#34;,&#34;f62e1da78061&#34;,&#34;4141371ef4a7&#34;,&#34;3abccbef2b34&#34;],&#34;median&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,249.633,249.363,249.26875,249.1745,249.26875,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,787.6095,787.086],&#34;s&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,5.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,4.432769],&#34;h&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.686443,4.487535,4.505087,4.398177,4.378637,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.613137,4.469407],&#34;alerts&#34;:[{&#34;tau&#34;:24,&#34;t_alarm&#34;:27}],&#34;y_title&#34;:&#34;Значення, us&#34;}'></div>
+
+  
+  <div style="margin-top:18px">
+    <h3>Сповіщення 1: +213.9 % від точки 24 <span class="muted small">(підтверджено на 27, затримка 3, p = 9.07e-04)</span></h3>
+    
+    <p class="muted small">Кандидатів у вікні: 5. Показано топ-5 за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      
+        <tr class="top">
+          <td class="num">1</td>
+          <td class="mono">fc03b92d74<div class="files">2026-10-07 09:00</div></td>
+          <td class="commit-msg">tokenize: validate tokens against the allowed alphabet
+            <div class="files">Olena Koval · +6 / −1 · textkit/tokenize.py</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням; зачіпає код компонента тесту</div></td>
+          <td class="num"><strong>0.752</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:20.0%"></span></span><span class="v">0.20</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:36.0%"></span></span><span class="v">0.36</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">2</td>
+          <td class="mono">b94a3ef2f1<div class="files">2026-10-07 03:00</div></td>
+          <td class="commit-msg">tokenize: clarify docstring
+            <div class="files">Petro Hnatyk · +1 / −1 · textkit/tokenize.py</div>
+            <div class="why">Чому: зачіпає код компонента тесту; змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.536</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:20.0%"></span></span><span class="v">0.20</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:7.0%"></span></span><span class="v">0.07</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">3</td>
+          <td class="mono">ac5808746c<div class="files">2026-10-07 15:00</div></td>
+          <td class="commit-msg">docs: usage section 6
+            <div class="files">Taras Melnyk · +4 / −0 · docs/usage.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.280</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:12.0%"></span></span><span class="v">0.12</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">4</td>
+          <td class="mono">e84d09a9d5<div class="files">2026-10-07 21:00</div></td>
+          <td class="commit-msg">changelog update
+            <div class="files">Iryna Bondar · +1 / −0 · CHANGELOG.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.178</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:37.0%"></span></span><span class="v">0.37</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:14.0%"></span></span><span class="v">0.14</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:5.0%"></span></span><span class="v">0.05</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">5</td>
+          <td class="mono">661d391cfa<div class="files">2026-10-08 03:00</div></td>
+          <td class="commit-msg">tests: case 5
+            <div class="files">Petro Hnatyk · +5 / −0 · tests/test_basic.py</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.132</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:22.0%"></span></span><span class="v">0.22</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:14.0%"></span></span><span class="v">0.14</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:10.0%"></span></span><span class="v">0.10</span>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </div>
+  
+</section>
+
+<section class="card" id="s-3-test_top_words">
+  <div class="row" style="margin-bottom:8px">
+    <h2 style="margin:0">test_top_words</h2>
+    <span class="badge ok">без регресій</span>
+    <span class="badge">46 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{&#34;values&#34;:[96.823,61.896,64.9715,62.2445,61.769,62.208,60.986,61.807,61.018,60.587,61.174,60.207,60.845,60.789,59.77,60.421,59.775,60.333,61.122,60.216,60.446,59.97,60.462,60.7,60.62,61.228,61.115,59.916,61.085,60.97,61.815,60.425,60.662,61.628,60.323,59.909,60.042,60.411,61.069,61.082,61.925,60.838,60.141,60.417,60.9405,60.86],&#34;revisions&#34;:[&#34;bba14a4fa3ac&#34;,&#34;0128b66d6c5f&#34;,&#34;01756e8e15c6&#34;,&#34;64caa7c80b37&#34;,&#34;6b1220663931&#34;,&#34;be81b94d1164&#34;,&#34;ff964ee07491&#34;,&#34;e640dced9f4f&#34;,&#34;ed9052d12383&#34;,&#34;bbedfee66c36&#34;,&#34;c0eb3a648468&#34;,&#34;b2a87134338d&#34;,&#34;fda8ae96d58e&#34;,&#34;a3b4b23aa97e&#34;,&#34;765d891f39ba&#34;,&#34;4e46a7c1893e&#34;,&#34;d54c246dd3a9&#34;,&#34;18d66c3a2828&#34;,&#34;9b3cb87b0b96&#34;,&#34;9f8ec809ddd0&#34;,&#34;0f7e8ce29384&#34;,&#34;b1130876003c&#34;,&#34;5b29438d99c9&#34;,&#34;b94a3ef2f12b&#34;,&#34;fc03b92d7446&#34;,&#34;ac5808746cd5&#34;,&#34;e84d09a9d556&#34;,&#34;661d391cfa5d&#34;,&#34;b5875b38ef3c&#34;,&#34;5f4f09cb11f1&#34;,&#34;226f11b423a2&#34;,&#34;afa2cc0c8b80&#34;,&#34;125f54fd2dba&#34;,&#34;1ab08fc9d8a9&#34;,&#34;1faf1f7cafbd&#34;,&#34;eee9e1741361&#34;,&#34;f957c6d74681&#34;,&#34;5e2705f65bd4&#34;,&#34;8e6f151f34db&#34;,&#34;bef5a6bf3e30&#34;,&#34;1421f61edbac&#34;,&#34;2f397725cb0e&#34;,&#34;0f4a14cb09c7&#34;,&#34;f62e1da78061&#34;,&#34;4141371ef4a7&#34;,&#34;3abccbef2b34&#34;],&#34;median&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,61.002,60.986,60.9155,60.845,60.817,60.789,60.789,60.789,60.817,60.845,60.9075,60.9075,60.9075,60.845,60.845,60.845,60.817,60.789,60.7445,60.7445,60.7445,60.7445,60.7445,60.7445,60.681,60.681],&#34;s&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.149345,0.131547,0.0,0.0,0.0,0.791351,0.0,0.0,0.757443,0.0,0.0,0.0,0.0,0.014388,0.049384,1.42068,1.068893,0.0,0.0,0.0,0.0],&#34;h&#34;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5.509772,5.497527,5.370752,5.226139,5.058007,4.889721,4.889721,4.889721,4.872734,4.826523,4.923042,4.923042,4.943489,4.818726,4.818726,4.826523,4.872734,4.889721,4.830819,4.830819,4.830819,4.830819,4.830819,4.77029,4.786733,4.771096],&#34;alerts&#34;:[],&#34;y_title&#34;:&#34;Значення, us&#34;}'></div>
+
+  
+</section>
+
+
+<details class="card params">
+  <summary>Параметри прогону</summary>
+  <div class="grid grid-2">
+    <div><h3>Детектор</h3><div class="table-wrap"><table><tr><td class="mono">window</td><td class="num">40</td></tr><tr><td class="mono">min_history</td><td class="num">20</td></tr><tr><td class="mono">k</td><td class="num">0.5</td></tr><tr><td class="mono">h0</td><td class="num">4.0</td></tr><tr><td class="mono">lam</td><td class="num">20.0</td></tr><tr><td class="mono">z_clip</td><td class="num">6.0</td></tr><tr><td class="mono">n_confirm</td><td class="num">4</td></tr><tr><td class="mono">alpha</td><td class="num">0.05</td></tr><tr><td class="mono">delta_min</td><td class="num">0.02</td></tr><tr><td class="mono">delta_noise_mult</td><td class="num">3.0</td></tr><tr><td class="mono">two_sided</td><td class="num">False</td></tr><tr><td class="mono">adaptive</td><td class="num">True</td></tr></table></div></div>
+    <div><h3>Ранжувальник</h3><div class="table-wrap"><table>
+      <tr><td class="mono">weights</td><td class="num">T=0.40 F=0.25 H=0.15 D=0.20 </td></tr>
+      <tr><td class="mono">delta_before</td><td class="num">2</td></tr>
+      <tr><td class="mono">theta</td><td class="num">2.0</td></tr>
+    </table></div>
+    <p class="muted small">PerfRadar 0.1.0 · прогін <span class="mono">3cea78eafb53</span></p></div>
+  </div>
+</details>
+</div></main>
+<footer class="site-footer"><div class="container">Згенеровано PerfRadar 0.1.0. Графіки інтерактивні (Plotly).</div></footer>
+<script>/* PerfRadar charts (Plotly). Shared by the web UI and the self-contained HTML report.
+   A chart container: <div class="chart" data-chart='{...spec...}'></div> */
+(function () {
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888";
+  }
+
+  function layoutBase(spec) {
+    var text = cssVar("--text"), muted = cssVar("--muted"), grid = cssVar("--border");
+    return {
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      font: { color: text, size: 12 },
+      margin: { l: 56, r: 12, t: 12, b: 40 },
+      legend: { orientation: "h", y: -0.16, font: { color: muted } },
+      hovermode: "x unified",
+      xaxis: { gridcolor: grid, zerolinecolor: grid, title: { text: spec.x_title || "Індекс вимірювання" } },
+      yaxis: { gridcolor: grid, zerolinecolor: grid, title: { text: spec.y_title || "Значення" } },
+    };
+  }
+
+  function seriesChart(el, spec) {
+    var x = spec.values.map(function (_, i) { return i; });
+    var hover = spec.revisions
+      ? spec.values.map(function (v, i) { return "ревізія " + (spec.revisions[i] || "—"); })
+      : null;
+    var traces = [
+      { x: x, y: spec.values, name: "Значення", mode: "lines+markers", type: "scatter",
+        line: { color: cssVar("--chart-value"), width: 1.2 }, marker: { size: 3 },
+        text: hover, hovertemplate: "%{y:.4g}<br>%{text}<extra></extra>", xaxis: "x", yaxis: "y" },
+    ];
+    if (spec.median) {
+      traces.push({ x: x, y: spec.median, name: "Медіана базового вікна", mode: "lines",
+        line: { color: cssVar("--chart-median"), width: 2, dash: "dot" }, connectgaps: false,
+        hovertemplate: "%{y:.4g}<extra>медіана</extra>", xaxis: "x", yaxis: "y" });
+    }
+    var shapes = [], annotations = [];
+    (spec.alerts || []).forEach(function (a, k) {
+      [["tau", "--chart-tau", "τ̂"], ["t_alarm", "--chart-alarm", "t_alarm"]].forEach(function (d) {
+        shapes.push({ type: "line", xref: "x", yref: "paper", x0: a[d[0]], x1: a[d[0]], y0: 0, y1: 1,
+          line: { color: cssVar(d[1]), width: 1.5, dash: d[0] === "tau" ? "dash" : "solid" } });
+      });
+      annotations.push({ x: a.tau, y: 1, xref: "x", yref: "paper", yanchor: "bottom", showarrow: false,
+        text: "τ̂" + (spec.alerts.length > 1 ? (k + 1) : ""), font: { color: cssVar("--chart-tau"), size: 11 } });
+    });
+    (spec.marks || []).forEach(function (m) {
+      traces.push({ x: m.x, y: m.x.map(function (i) { return spec.values[i]; }), name: m.name,
+        mode: "markers", marker: { symbol: m.symbol || "x", size: 9, color: m.color || cssVar("--accent") },
+        xaxis: "x", yaxis: "y", hovertemplate: m.name + " @ %{x}<extra></extra>" });
+    });
+    var layout = layoutBase(spec);
+    layout.shapes = shapes;
+    layout.annotations = annotations;
+    if (spec.s) {
+      traces.push({ x: x, y: spec.s, name: "S_t (CUSUM)", mode: "lines",
+        line: { color: cssVar("--chart-s"), width: 1.5 }, xaxis: "x", yaxis: "y2",
+        hovertemplate: "S=%{y:.2f}<extra></extra>" });
+      traces.push({ x: x, y: spec.h, name: "h_t (поріг)", mode: "lines",
+        line: { color: cssVar("--chart-h"), width: 1.2, dash: "dash" }, xaxis: "x", yaxis: "y2",
+        hovertemplate: "h=%{y:.2f}<extra></extra>" });
+      layout.yaxis.domain = [0.38, 1];
+      layout.xaxis.anchor = "y2";
+      layout.yaxis2 = { domain: [0, 0.28], gridcolor: cssVar("--border"), title: { text: "S_t, h_t" }, rangemode: "tozero" };
+      layout.margin.b = 48;
+    }
+    Plotly.newPlot(el, traces, layout, { responsive: true, displaylogo: false,
+      modeBarButtonsToRemove: ["lasso2d", "select2d"] });
+  }
+
+  function barChart(el, spec) {
+    var traces = spec.series.map(function (s, i) {
+      return { x: s.x, y: s.y, name: s.name, type: spec.type || "scatter", mode: "lines+markers" };
+    });
+    var layout = layoutBase(spec);
+    if (spec.y_range) layout.yaxis.range = spec.y_range;
+    Plotly.newPlot(el, traces, layout, { responsive: true, displaylogo: false });
+  }
+
+  function render(root) {
+    if (typeof Plotly === "undefined") return;
+    (root || document).querySelectorAll("[data-chart]").forEach(function (el) {
+      try {
+        var spec = JSON.parse(el.getAttribute("data-chart"));
+        if (spec.kind === "lines") barChart(el, spec); else seriesChart(el, spec);
+      } catch (e) { el.textContent = "Не вдалося побудувати графік: " + e; }
+    });
+  }
+
+  window.PerfRadarCharts = { render: render };
+  document.addEventListener("DOMContentLoaded", function () { render(document); });
+  document.addEventListener("htmx:afterSwap", function (ev) { render(ev.target); });
+  window.addEventListener("perfradar:theme", function () { render(document); });
+})();
+</script>
+</body>
+</html>

@@ -55,7 +55,7 @@
 {% if e4 %}
 <div class="card">
   <h2>Таблиця 2. Ранжування комітів ({{ title }})</h2>
-  <p class="muted small">Хронологічне розбиття. Навчання: {{ e4.meta.n_train_with_culprit }} сповіщень, тест: {{ e4.meta.n_test_with_culprit }} сповіщень із відомим винним комітом у вікні кандидатів.</p>
+  <p class="muted small">{% if e4.meta.n_train_with_culprit %}Хронологічне розбиття. Навчання: {{ e4.meta.n_train_with_culprit }} сповіщень, тест: {{ e4.meta.n_test_with_culprit }} сповіщень із відомим винним комітом у вікні кандидатів. Медіана кандидатів: {{ e4.meta.median_candidates_test }}, частка комітів винного бага серед кандидатів: {{ (100 * e4.meta.mean_culprit_share_test) | round | int }} %.{% else %}Без навчання (ваги за замовчуванням), {{ e4.meta.n_test_with_culprit }} сповіщень — ілюстрація, а не статистична оцінка.{% endif %}</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Метод</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">Top-5</th><th class="num">MRR</th><th class="num">Кандидатів</th></tr></thead>
     <tbody>{% for r in e4.rows %}<tr class="{{ 'top' if r.method == 'risk_fitted' }}"><td>{{ r.label }}</td><td class="num">{{ r.top1 | fmt }}</td><td class="num">{{ r.top3 | fmt }}</td><td class="num">{{ r.top5 | fmt }}</td><td class="num">{{ r.mrr | fmt }}</td><td class="num">{{ r.mean_candidates | fmt(1) }}</td></tr>{% endfor %}</tbody>

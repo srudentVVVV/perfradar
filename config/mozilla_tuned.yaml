@@ -1,0 +1,12 @@
+# Detector parameters tuned for the annotated Mozilla series (E1, training half only, seed 42,
+# micro-F1, two-sided). Use: perfradar analyze --config config/mozilla_tuned.yaml ...
+detector:
+  window: 40
+  min_history: 20
+  h0: 8.0
+  lam: 5.0
+  delta_noise_mult: 2.0
+  k: 1.0
+  n_confirm: 6
+  adaptive: true
+  two_sided: true

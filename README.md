@@ -4,18 +4,15 @@
 
 PerfRadar аналізує часові ряди результатів тестів продуктивності (бенчмарків), якомога раніше виявляє регресію (стійке погіршення) і ранжує коміти, які найімовірніше її спричинили.
 
-> Статус: **у розробці.** Нижче описано цільову функціональність згідно з технічним планом ([`PerfRadar_TECH_PLAN.md`](PerfRadar_TECH_PLAN.md)). Розділ «Результати» буде заповнено після завершення експериментів.
-
-Проєкт виконується в межах магістерської роботи (Ужгородський національний університет, 2026).
+Програмне забезпечення до магістерської роботи (Ужгородський національний університет, 2026). Технічне завдання — [`PerfRadar_TECH_PLAN.md`](PerfRadar_TECH_PLAN.md), відхилення від нього з причинами — [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Можливості
 
-- **Робастний CUSUM-детектор.** Порівнює нові вимірювання з медіаною та MAD базового вікна. Поріг адаптується до рівня шуму ряду. Кожну знайдену зміну підтверджує критерій Манна–Вітні та мінімальна величина ефекту.
-- **Ранжування комітів-кандидатів** за моделлю ризику
-  `R(c) = w₁·T + w₂·F + w₃·H + w₄·D`, де T — часова близькість, F — структурна релевантність (зачеплені компоненти), H — історичний ризик файлів, D — характеристики змін (розмір, розкид, ризиковані патерни). Для кожного коміту показується внесок кожної ознаки.
-- **Порівняння з базовими методами:** порогове правило, t-тест у стилі Perfherder, PELT, E-Divisive.
-- **Три інтерфейси над одним ядром:** CLI, вебінтерфейс із REST API та крок для GitHub Actions.
-- **Самодостатній HTML-звіт** з інтерактивними графіками (Plotly).
+- **Робастний CUSUM-детектор.** Нові вимірювання порівнюються з медіаною та MAD базового вікна, відхилення накопичуються в односторонньому CUSUM. Поріг адаптується до шуму: `h_t = h0·(1 + λ·σ̂/|m|)`. Кандидата підтверджують критерій Манна–Вітні та мінімальна величина ефекту. Пакетний і потоковий режими дають однакові результати.
+- **Ранжування комітів-кандидатів:** `R(c) = w₁·T + w₂·F + w₃·H + w₄·D` (часова близькість, зачеплені компоненти тесту, історичний ризик файлів, розмір і ризиковані патерни змін). Для кожного коміту показано розклад за ознаками й пояснення. Ваги можна навчити логістичною регресією.
+- **Базові методи для порівняння:** порогове правило, t-тест Perfherder (порт коду Mozilla), PELT, E-Divisive. Базові методи ранжування: останній коміт, лише T, лише розмір, випадковий порядок.
+- **Три інтерфейси над одним ядром:** CLI, вебінтерфейс із REST API (`/docs`) і крок для GitHub Actions.
+- **Самодостатній HTML-звіт** з інтерактивними графіками (Plotly), однаковий для CLI і вебу.
 
 ## Встановлення
 
@@ -24,96 +21,111 @@ PerfRadar аналізує часові ряди результатів тест
 ```bash
 git clone https://github.com/srudentVVVV/perfradar.git
 cd perfradar
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
+# необов'язково, для E-Divisive (пакет формально вимагає numpy<2, але працює з numpy 2):
+pip install --no-deps signal-processing-algorithms==2.1.5 more-itertools structlog
 perfradar init-db
 ```
 
+Точні версії залежностей зафіксовано в `requirements.lock`.
+
 ## Швидкий старт
 
-### CLI
-
 ```bash
-# Аналіз власних даних із ранжуванням комітів
+# приклад: 3 ряди, одна регресія +12 % і винний коміт серед 80
 perfradar analyze --measurements examples/measurements.csv \
                   --commits examples/commits.json \
+                  --components examples/components.yaml \
                   --report report.html
 
-# Коміти з локального git-репозиторію
+# коміти з локального git-репозиторію (revision у вимірюваннях — хеші комітів)
 perfradar analyze --measurements bench.csv --repo ../my-project --report report.html
 
-# Для CI: код виходу 1, якщо виявлено регресію
-perfradar analyze --measurements bench.csv --fail-on-alert
-```
+# для CI: код виходу 1, якщо є сповіщення
+perfradar analyze --measurements bench.csv --repo . --fail-on-alert
 
-Решта команд:
-
-```bash
-perfradar ingest csv       --measurements FILE [--commits FILE | --repo PATH] [--components FILE]
-perfradar ingest mozilla   --annotated DIR | --alerts FILE --bugs FILE --timeseries ZIP [--limit N]
-perfradar ingest synthetic --n-series 200 --seed 42
-perfradar experiment detection [--split 0.5 --seed 42] [--methods all]
-perfradar experiment ranking   [--ablation]
-perfradar report RUN_ID --out report.html
-perfradar serve            [--host 127.0.0.1 --port 8000]
-```
-
-### Вебінтерфейс
-
-```bash
+# вебінтерфейс: http://127.0.0.1:8000 (документація API — /docs)
 perfradar serve
 ```
 
-Відкрийте http://127.0.0.1:8000. Сторінка `/analyze` приймає файли та запускає аналіз. На `/runs` зібрано попередні прогони. Документація REST API доступна на `/docs`.
+Інші команди:
+
+```bash
+perfradar ingest csv       --measurements FILE [--commits FILE]
+perfradar ingest mozilla   --annotated DIR | --alerts FILE --timeseries ZIP [--limit N]
+perfradar ingest synthetic --n-series 200 --seed 42
+perfradar experiment detection [--split 0.5 --seed 42] [--methods all]
+perfradar experiment ranking   [--dataset mozilla|demo]
+perfradar report RUN_ID --out report.html
+```
+
+Параметри детектора за замовчуванням задано в `config/default.yaml`. Для рядів, схожих на дані Mozilla, є `config/mozilla_tuned.yaml` (підібрано на навчальній частині E1).
 
 ## Формати вхідних даних
 
-**Вимірювання** (`measurements.csv`, обов'язковий):
+**Вимірювання** (обов'язкові): CSV `series,revision,timestamp,value` (необов'язково ще `unit`, `higher_is_worse`), JSON-масив із тими самими полями або JSON від `pytest-benchmark` (один файл чи масив файлів).
 
 ```csv
 series,revision,timestamp,value
 parse_json,a1b2c3d,2026-11-01T10:00:00Z,123.4
-parse_json,e4f5g6h,2026-11-01T12:00:00Z,121.9
 ```
 
-В одному файлі може бути кілька тестів (`series`). Також підтримуються JSON-масив із тими самими полями та JSON-вивід `pytest-benchmark`.
+**Коміти** (необов'язкові): `commits.json` — масив `{hash, timestamp, files, lines_added, lines_deleted, message, author, added_lines_text}` (мінімум `hash`, `timestamp`, `files`). Інший варіант — `--repo <шлях>`, тоді коміти видобуваються через PyDriller.
 
-**Коміти** (необов'язкові; без них виконується лише виявлення):
-- `commits.json` — масив об'єктів, мінімум `hash`, `timestamp`, `files`;
-- або `--repo <шлях>` — коміти видобуваються з локального репозиторію.
-
-**Мапінг компонентів** (`components.yaml`, необов'язковий; використовується для ознаки F):
-
-```yaml
-parse_json: ["src/parser/", "src/json/"]
-render_page: ["src/render/"]
-```
-
-Параметри детектора та ранжувальника за замовчуванням задано в `config/default.yaml`.
+**Компоненти** (необов'язкові, для ознаки F): `components.yaml` у форматі `назва_тесту: [префікси шляхів]`.
 
 ## Інтеграція з GitHub Actions
 
-Шаблон workflow лежить у `.github/workflows/perf-demo.yml`. Він запускає бенчмарки, додає результати до історії, викликає `perfradar analyze --fail-on-alert --report report.html` і публікує звіт як артефакт.
+`.github/workflows/perf-demo.yml` — демонстрація й шаблон кроку:
+
+1. запустити бенчмарки й додати результат до історії;
+2. `perfradar analyze --measurements history.csv --repo . --fail-on-alert --report report.html`;
+3. завантажити звіт як артефакт.
+
+Демо-репозиторій із навмисними регресіями описано в [`demo/README.md`](demo/README.md).
+
+## Експерименти
+
+Скрипти лежать у `experiments/`, результати (CSV, Markdown-таблиці, PNG, `summary.json`) — у [`experiments/results/`](experiments/results/).
+
+```bash
+perfradar ingest mozilla --annotated data/annotated      # 174 розмічені ряди
+python experiments/run_detection.py                      # E1–E3
+python experiments/run_ranking.py                        # E4–E5 (Mozilla; потрібна мережа, відповіді кешуються)
+python demo/make_history.py && python demo/run_history.py && python experiments/run_ranking.py --dataset demo
+```
+
+| № | Що | Файл |
+|---|---|---|
+| E1 | Виявлення на 174 розмічених рядах Mozilla проти базових методів | `table1_detection.md` |
+| E2 | Чутливість до величини регресії та шуму (синтетика) | `e2_sensitivity.md`, `e2_sensitivity.png` |
+| E3 | Адаптивний поріг проти фіксованого | `e3_adaptive.md` |
+| E4 | Ранжування комітів (Mozilla, демо) | `table2_ranking_*.md` |
+| E5 | Абляція R(c) | `table3_ablation_*.md` |
+| E6 | Демо в CI | `e6_demo.md`, `screenshots/` |
+
+Ключові результати (докладно — у файлах вище):
+
+- **E1** (87 тестових рядів Mozilla, M = 5): робастний CUSUM має F1 = 0,363 (затримка 5 точок, 3,5 FP/1000). Це краще за порогове правило (0,079) й онлайн-PELT (0,181), але гірше за t-тест Perfherder (0,534), E-Divisive (0,516, офлайн) і PELT (0,484, офлайн). Адаптивний поріг на цих даних не перевершив фіксований (E3: 0,363 проти 0,391).
+- **E2**: зсуви ≥ 5 % при шумі 1 % виявляються з F1 ≈ 0,94–0,97 і затримкою 3 точки. Зсуви, менші за ~3·шум, свідомо не сповіщаються.
+- **E4/E5** (93 тестові сповіщення Mozilla autoland, хронологічне розбиття): R(c) має Top-1 = 0,935 і MRR = 0,954 проти 0,806/0,872 в «останнього коміту» та 0,892/0,928 у «лише T». Задача легка (медіана — 3 кандидати), найбільший внесок дає ознака T.
+- **E6** (демо в CI): виявлено всі 3 регресії із затримкою 3–4 коміти, і винний коміт щоразу на 1-му місці.
+
+Правила: параметри підбираються лише на навчальній частині, seed фіксований, конфігурація кожного прогону зберігається. Якщо метод не кращий за базовий, результат так і звітується.
 
 ## Розробка
 
 ```bash
-pytest                                            # тести (без доступу до мережі)
-pytest --cov=perfradar --cov-report=term-missing  # покриття
-ruff check . && ruff format .                     # лінтер і форматування
+pytest                                            # тести (без мережі)
+pytest --cov=perfradar --cov-report=term-missing
+ruff check . && ruff format .
 ```
 
-Експерименти для розділу 3 роботи лежать у `experiments/`, а їхні результати зберігаються в `experiments/results/`.
+## Дані та ліцензії
 
-## Дані
+- Mozilla Performance Dataset: [Zenodo 15465568](https://zenodo.org/records/15465568), CC BY 4.0. Стаття: [arXiv:2503.16332](https://arxiv.org/abs/2503.16332).
+- Ряди, розмічені інженерами Mozilla: [Zenodo 20382322](https://zenodo.org/records/20382322).
+- Метод Perfherder відтворено за кодом [mozilla/REALISE-Performance](https://github.com/mozilla/REALISE-Performance) (MIT).
 
-- Mozilla Performance Dataset: [Zenodo 15465568](https://zenodo.org/records/15465568), ліцензія CC BY 4.0. Опис — [arXiv:2503.16332](https://arxiv.org/abs/2503.16332).
-- Вручну розмічені ряди (174): [Zenodo 20382322](https://zenodo.org/records/20382322).
-- Відтворення методу Mozilla: [mozilla/REALISE-Performance](https://github.com/mozilla/REALISE-Performance).
-
-Завантажені дані та база `data/perfradar.db` до репозиторію не додаються.
-
-## Ліцензія
-
-Код поширюється за ліцензією MIT. Дані Mozilla — за ліцензією CC BY 4.0.
+Завантажені дані та база `data/perfradar.db` до репозиторію не додаються. Код поширюється за ліцензією MIT (див. `LICENSE`).
