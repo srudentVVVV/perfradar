@@ -22,16 +22,16 @@ def default_db_path() -> Path:
 
 
 class DetectorConfig(BaseModel):
-    window: int = Field(20, ge=3)
-    min_history: int = Field(10, ge=3)
+    window: int = Field(40, ge=3)
+    min_history: int = Field(20, ge=3)
     k: float = Field(0.5, ge=0)
     h0: float = Field(4.0, gt=0)
-    lam: float = Field(10.0, ge=0)
+    lam: float = Field(20.0, ge=0)
     z_clip: float = Field(6.0, gt=0)
     n_confirm: int = Field(4, ge=1)
     alpha: float = Field(0.05, gt=0, lt=1)
     delta_min: float = Field(0.02, ge=0)
-    delta_noise_mult: float = Field(2.0, ge=0)
+    delta_noise_mult: float = Field(3.0, ge=0)
     two_sided: bool = False
     adaptive: bool = True
 
