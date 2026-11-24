@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PerfRadar
+data/
+*.db
+*.db-journal
+report.html
+/demo/workdir/

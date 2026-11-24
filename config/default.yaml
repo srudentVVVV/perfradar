@@ -1,0 +1,31 @@
+# PerfRadar default parameters (plan §4).
+# Values tuned on the training split only must be recorded here with a comment.
+
+detector:
+  window: 20            # W, baseline window size
+  min_history: 10       # minimum points before analysis starts
+  k: 0.5                # CUSUM slack, in units of sigma
+  h0: 4.0               # base CUSUM threshold
+  lam: 10.0             # influence of relative noise on threshold
+  z_clip: 6.0           # clip of standardized deviation
+  n_confirm: 4          # points after tau needed for confirmation
+  alpha: 0.05           # Mann-Whitney significance level
+  delta_min: 0.02       # minimal relative effect
+  delta_noise_mult: 2.0 # effect must be >= mult * noise
+  two_sided: false
+  adaptive: true        # false -> fixed threshold h0 (experiment E3)
+
+ranker:
+  weights: {T: 0.40, F: 0.25, H: 0.15, D: 0.20}
+  delta_before: 2       # revisions before tau included in candidate window
+  theta: 2.0            # temporal decay for T
+  neutral_f: 0.5        # F when no component mapping is known
+  risky_patterns:
+    loops: ['\bfor\b', '\bwhile\b', '\.forEach\b', '\bmap\(']
+    alloc: ['\bnew\s', '\bmalloc\b', '\bcopy\b', '\bclone\b', '\bappend\b', '\bpush_back\b', '\bconcat\b']
+    sync: ['\block\b', '\bmutex\b', '\bsynchronized\b', '\bawait\b', '\bsleep\b']
+    io: ['\bopen\(', '\bread\b', '\bwrite\b', '\bfetch\b', '\bquery\b']
+    regex_sort: ['re\.compile', '\bsort']
+
+metrics:
+  margin: 5             # M, alert t_alarm must be within [c, c+M]
