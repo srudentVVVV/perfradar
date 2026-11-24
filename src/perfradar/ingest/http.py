@@ -31,7 +31,8 @@ class CachedClient:
         self.min_interval = min_interval
         self.retries = retries
         self._last = 0.0
-        self._lock = threading.Lock()
+        self._lock = threading.Lock()  # rate limiting
+        self._db_lock = threading.Lock()  # one sqlite connection shared by threads
         self.client = httpx.Client(
             headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
             timeout=timeout,
@@ -41,7 +42,8 @@ class CachedClient:
 
     def get_text(self, url: str, use_cache: bool = True) -> tuple[int, str]:
         if use_cache:
-            hit = repo.cache_get(self.conn, url)
+            with self._db_lock:
+                hit = repo.cache_get(self.conn, url)
             if hit is not None:
                 return hit
         status, body = 0, ""
@@ -62,7 +64,8 @@ class CachedClient:
                 continue
             break
         if status and status < 500 and status != 429:
-            repo.cache_put(self.conn, url, status, body)
+            with self._db_lock:
+                repo.cache_put(self.conn, url, status, body)
         return status, body
 
     def get_json(self, url: str, use_cache: bool = True) -> Any | None:

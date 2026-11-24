@@ -59,6 +59,7 @@
         line: { color: cssVar("--chart-h"), width: 1.2, dash: "dash" }, xaxis: "x", yaxis: "y2",
         hovertemplate: "h=%{y:.2f}<extra></extra>" });
       layout.yaxis.domain = [0.38, 1];
+      layout.xaxis.anchor = "y2";
       layout.yaxis2 = { domain: [0, 0.28], gridcolor: cssVar("--border"), title: { text: "S_t, h_t" }, rangemode: "tozero" };
       layout.margin.b = 48;
     }

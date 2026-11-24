@@ -2,57 +2,54 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project status
+## Project
 
-PerfRadar is a master's-thesis project (UzhNU, 2026): early detection of performance regressions in benchmark time series + ranking of the commits most likely to have caused them. The repo currently contains only the spec — **`PerfRadar_TECH_PLAN.md` is the source of truth** (written in Ukrainian). Read the relevant section before implementing anything; this file only summarizes what you need to orient yourself.
+PerfRadar is a master's-thesis project (UzhNU, 2026): early detection of performance regressions in benchmark time series + ranking of the commits most likely to have caused them. **`PerfRadar_TECH_PLAN.md` (Ukrainian) is the spec**; every deliberate deviation from it is recorded in `DEVIATIONS.md` — keep that file up to date when you change behaviour. Milestones M0–M8 (plan §12); deadlines 2026-12-03 (software) / 2026-12-04 (results).
 
-Work proceeds strictly by milestones M0 → M8 (plan §12). After each milestone: run tests and give a short report (done / not done / decisions made). Hard deadlines: working version by 2026-12-03, experiment results by 2026-12-04. If time runs short, cut in this order: E-Divisive → ranking on Mozilla data (keep demo) → `/experiments` re-run button → `/series`. Never cut: detector, experiment E1, `perfradar analyze`, landing + `/analyze` + `/runs/{id}`, CI demo.
+## Commands
 
-## Commands (planned toolchain — Python 3.11+, `pyproject.toml`)
-
-System Python is externally managed (PEP 668) — always use the project venv `.venv/` (Python 3.12): `source .venv/bin/activate` or call `.venv/bin/python` / `.venv/bin/pytest` directly.
+System Python is externally managed (PEP 668) — always use the project venv `.venv/` (Python 3.12): `source .venv/bin/activate` or call `.venv/bin/...` directly.
 
 ```bash
-pip install -e ".[dev]"             # install package + dev deps (inside .venv)
-pytest                               # all tests (must run without network)
-pytest tests/test_detector.py::test_name   # single test
-pytest --cov=perfradar --cov-report=term-missing   # core coverage target ≥ 80 %
-ruff check . && ruff format .        # lint + format
-perfradar init-db                    # create SQLite schema in data/perfradar.db
-perfradar analyze --measurements examples/measurements.csv --commits examples/commits.json --report report.html
-perfradar serve                      # FastAPI UI on 127.0.0.1:8000, API docs at /docs
+pip install -e ".[dev]"                     # install (+ optional: pip install --no-deps signal-processing-algorithms  for E-Divisive)
+pytest                                      # all tests (no network; HTTP is mocked)
+pytest tests/test_detector.py::test_batch_equals_streaming   # single test
+pytest --cov=perfradar --cov-report=term-missing
+ruff check . && ruff format .               # *.md, data/, demo/workdir are excluded on purpose
+perfradar init-db                           # SQLite at data/perfradar.db (override: --db or PERFRADAR_DB)
+perfradar analyze --measurements examples/measurements.csv --commits examples/commits.json \
+    --components examples/components.yaml --report report.html --fail-on-alert
+perfradar serve --port 8000                 # web UI + /docs
+perfradar ingest mozilla --annotated data/annotated      # 174 annotated series (E1)
+python experiments/run_detection.py [--only e1|e2] [--methods robust_cusum,perfherder]   # E1-E3
+python experiments/run_ranking.py [--dataset demo]       # E4-E5 (Mozilla build is network-heavy, cached)
+python demo/make_history.py && python demo/run_history.py   # CI demo repo + benchmark history (E6)
+python experiments/screenshots.py --base http://127.0.0.1:8765   # needs playwright + chromium
 ```
 
-Full CLI surface is in plan §7 (`ingest csv|mozilla|synthetic`, `analyze`, `experiment detection|ranking`, `report`, `serve`). `analyze --fail-on-alert` must exit with code 1 when any alert fires (used by CI).
+Do not `pkill -f <pattern>` from a Bash command whose own text contains the pattern — it kills the calling shell.
 
 ## Architecture
 
-**One core, three thin wrappers.** All logic lives in `src/perfradar/core/` (algorithms) and `src/perfradar/service.py` (the single use-case layer: `analyze()`, `ingest_*()`, `run_experiment()`). `cli.py` (typer), `web/app.py` (FastAPI pages + `/api`) and the GitHub Actions step only call `service` functions and contain no business logic. Anything doable in the CLI must be doable on the web and vice versa. The HTML report (`report/`, Jinja2) is the same artifact for CLI and web.
+**One core, three thin wrappers.** Algorithms live in `src/perfradar/core/`; `src/perfradar/service.py` is the only use-case layer (`analyze`/`analyze_files`, `get_result`, `ingest_*`, `detect_series`, `run_experiment`). `cli.py` (typer), `web/app.py` (FastAPI pages + `/api`) and `.github/workflows/perf-demo.yml` contain no business logic. The HTML report (`report/render.py`, template `_run_body.html.j2`) is shared by the CLI report and the web page `/runs/{id}`; charts are drawn client-side by `web/static/charts.js` (Plotly from jsDelivr, pinned) from a JSON spec in `data-chart`.
 
-Data flow for `analyze`: load measurements (CSV/JSON/pytest-benchmark) → `RobustCusumDetector` per series → if commits are available (commits.json or `--repo` via PyDriller) build candidate window and rank with `RiskRanker` → persist run/alerts/rankings to SQLite (`storage/`) → render report.
+`analyze` flow: `ingest/csv_json.py` parses files → `RobustCusumDetector` per series (with trace) → `commit_positions` maps commits to measurement indices (by revision hash, else by time) → `candidates_for` = commits with position in `(tau - delta_before, t_alarm]` → `RiskRanker` → persisted (`runs`, `run_series`, `alerts`, `rankings`, `commits`). `get_result` rebuilds the result from the DB and recomputes traces (the detector is deterministic).
 
-### Scientific core — implement exactly per plan §4; do not change formulas without explicit approval
+### Scientific core — formulas per plan §4; do not change without explicit approval
 
-- **`core/detector.py` — `RobustCusumDetector`**: one-sided CUSUM on z-scores standardized by median / 1.4826·MAD of a rolling baseline window; threshold adapts to noise `h_t = h0·(1 + lam·noise)`; candidate confirmed by Mann–Whitney U (`alternative="greater"`) plus minimum effect `max(delta_min, delta_noise_mult·noise)`. Requirements that are easy to break:
-  - batch `detect(values)` must produce results **identical** to sequential `update(value)` calls — keep all state in one place shared by both paths;
-  - `detect(..., return_trace=True)` returns `S_t` and `h_t` for report plots;
-  - `higher_is_worse` flips the sign; `two_sided=False` by default;
-  - fully deterministic, O(n·W) is fine.
-- **`core/features.py` + `core/ranker.py` — `RiskRanker`**: `R(c) = w1·T + w2·F + w3·H + w4·D`, each feature in [0, 1]. **H (historical risk) must use only data from before the alert time** — no future leakage; a test guards this. Weights learned via `LogisticRegression(class_weight="balanced")`, negative coefs zeroed, normalized to sum 1. Output includes per-feature breakdown for "why is this commit on top".
-- **`core/metrics.py`**: alert is TP if `c ≤ t_alarm ≤ c + M` (M=5), greedy matching in time order; ranking metrics Top-1/3/5 and MRR.
-- **`core/baselines/`** and `core/rank_baselines.py`: comparison methods only (plan §5). Offline methods (PELT, E-Divisive) are evaluated online by running on prefixes.
+- `core/detector.py`: batch `detect` is implemented by feeding `update`, so batch == streaming by construction — keep it that way. Baseline update uses the "hold back points of an unresolved excursion" rule (DEVIATIONS #1); defaults in `config/default.yaml` were calibrated on synthetic data (DEVIATIONS #2).
+- `core/features.py` + `core/ranker.py`: T/F/H/D in [0,1]; `FileHistory` answers `chg/reg` strictly *before* `as_of` — H must never see the future (tested). `RiskRanker.fit` = balanced LogisticRegression, negative coefs → 0, normalised.
+- `core/metrics.py`: TP iff `c <= t_alarm <= c + M` (M=5), greedy; consensus truth; TCPDBench-style F1.
+- Baselines: `core/baselines/` (threshold, Perfherder port from REALISE, PELT with own vectorised L2 = ruptures output, E-Divisive via MongoDB package) and `core/rank_baselines.py`.
 
-Default parameters live in `config/default.yaml` (validated by pydantic in `config.py`). If defaults perform poorly, tune **only on the training split** and record the result there.
+### Experiments (`src/perfradar/exp/`, outputs committed in `experiments/results/`)
 
-## Rules specific to this project
+`detection.py` (E1–E3: 50/50 split by series seed 42, every method tuned on train only, parallel over config×series; `--methods` merges into existing results), `ranking.py` (E4/E5 on Mozilla: dataset cached in `data/mozilla_ranking.json`, chronological split), `demo_ranking.py` (E6 + demo E4). `summary.json` feeds the landing page and `/experiments`; the UI must never show numbers not in `experiments/results/`.
 
-- **⚠ ПЕРЕВІРИТИ items in the plan**: verify against real data/docs (Mozilla Zenodo READMEs and CSV headers, `mozilla/REALISE-Performance` code for Perfherder t-test params, PyPI availability of E-Divisive packages, Bugzilla `regressed_by` coverage). Never invent column names, Perfherder parameters, or package names; if verification is impossible, stop and describe options. `ingest/mozilla.py` is written only after inspecting the actual files; stream the ~543 MB zip.
-- Treeherder alert-summary endpoint silently ignores `?revision=` / `?push_id=` — filter by `?id=` only.
-- All HTTP responses are cached in the `http_cache` SQLite table; ≤ ~2 req/s; generic User-Agent `perfradar-research/0.1` (no personal data). Tests mock HTTP — no network in tests.
-- Experiment honesty: fixed seeds, 50/50 split by series (seed 42), save config of every run, report results even when the proposed method loses. Outputs go to `experiments/results/` (CSV/PNG/MD/`summary.json`, committed to git).
-- The UI must never show numbers that aren't in `experiments/results/` (landing "Results" block is hidden if `summary.json` is absent).
-- UI text is Ukrainian; code, identifiers and comments are English.
-- Frontend: Jinja2 + HTMX + Plotly.js from CDN with pinned version, one CSS file with light/dark theme. No React/Vue/Node build, no cloud DBs, Docker optional only. Web binds `127.0.0.1`, no auth, ~20 MB upload limit; experiments run in a background thread with HTMX status polling, single-file analysis is synchronous.
-- The CI demo (`perfradar-demo`, plan §6.4) lives in `demo/` inside this repo (not a separate GitHub repo): a generator builds a throwaway local git history with known culprits in `ground_truth.json`.
-- `data/` and `perfradar.db` must stay out of git — the current `.gitignore` does not cover them yet; add them during M0.
-- At the end deliver: run instructions, Tables 1–3 in Markdown, screenshots, and a list of deviations from the plan with reasons (plan §14.7).
+## Data and network rules
+
+- Real Mozilla data lives in `data/` (git-ignored): `zenodo_15465568/` (alerts, bugs, `timeseries-data/*.zip` nested zips), `annotated/` (Zenodo 20382322), `realise/` (clone of mozilla/REALISE-Performance). Never invent column names — inspect the files (see docstring of `ingest/mozilla.py`).
+- All HTTP goes through `ingest/http.CachedClient` (SQLite `http_cache`, ≤ ~2 req/s, generic UA `perfradar-research/0.1`, no personal data). hg.mozilla.org is slow (~5 s/request) — use `Treeherder.prefetch`.
+- Treeherder alert-summary endpoint ignores `?revision=`/`?push_id=`; filter by `?id=`. The push endpoint honours `id__gt`/`id__lte`.
+- UI text Ukrainian; code/identifiers/comments English. Frontend: Jinja2 + HTMX + Plotly via CDN, one CSS (`web/static/style.css`, light/dark tokens). No Node build, no auth, bind 127.0.0.1.
+- Git: commit after each milestone with green tests; never push (the user pushes).

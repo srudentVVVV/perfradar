@@ -66,9 +66,19 @@ class Treeherder:
             return None
         return parse_raw_rev(text, rev, repo)
 
+    def prefetch(self, repo: str, revs: list[str], workers: int = 4) -> None:
+        """Fetch hg raw-revs concurrently into the cache (the client keeps <= ~2 req/s)."""
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(workers) as ex:
+            list(ex.map(lambda r: self.commit_details(repo, r), revs))
+
     def push_commits(self, repo: str, push: dict, details: bool = True) -> list[Commit]:
         ts = datetime.fromtimestamp(push["push_timestamp"], tz=UTC)
         commits = []
+        revs = [r["revision"] for r in push.get("revisions") or []]
+        if details and len(revs) > 1:
+            self.prefetch(repo, revs)
         # Treeherder lists the newest revision first; keep chronological order
         for r in reversed(push.get("revisions") or []):
             c = self.commit_details(repo, r["revision"]) if details else None

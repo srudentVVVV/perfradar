@@ -65,8 +65,10 @@ def online_by_prefix(
                 continue
             if any(abs(cp - r) <= tol for r in reported):
                 continue
-            reported.append(cp)
             eff = _effect(prefix, cp, higher_is_worse)
+            # only an emitted alert blocks nearby points: a transient boundary point with no
+            # effect yet must not hide the real change found on a longer prefix
             if eff > 0 or two_sided:
+                reported.append(cp)
                 out.append(Alert(series_id, cp, t, eff, float("nan"), method))
     return out

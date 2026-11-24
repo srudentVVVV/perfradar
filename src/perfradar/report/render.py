@@ -13,7 +13,7 @@ from perfradar.service import AnalysisResult, SeriesResult
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE.parent / "web" / "static"
-PLOTLY_CDN = "https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"
+PLOTLY_CDN = "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"
 TOP_N = 10
 
 

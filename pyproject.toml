@@ -29,6 +29,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.4", "pytest-benchmark>=4"]
+screenshots = ["playwright>=1.40"]
 
 [project.scripts]
 perfradar = "perfradar.cli:app"

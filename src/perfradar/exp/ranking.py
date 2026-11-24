@@ -62,6 +62,7 @@ class RankCase:
     culprits: set[str]
     suite: str | None = None
     meta: dict[str, Any] = field(default_factory=dict)
+    prefixes: list[str] | None = None  # known component mapping (demo); else learned map
 
 
 # ------------------------------------------------------------------ Mozilla dataset
@@ -150,6 +151,7 @@ def build_mozilla_cases(
         if n_commits == 0 or n_commits > MAX_CANDIDATES:
             stats["window_empty_or_huge"] += 1
             continue
+        th.prefetch("autoland", [r["revision"] for p in plist for r in p.get("revisions") or []])
         commits: list[Commit] = []
         positions: dict[str, int] = {}
         for p in plist:
@@ -270,7 +272,7 @@ def build_history(cases: list[RankCase]) -> FileHistory:
 def make_context(
     case: RankCase, history: FileHistory, comp_map: dict[str, list[str]] | None
 ) -> RankingContext:
-    prefixes = (comp_map or {}).get(case.suite or "") if comp_map is not None else None
+    prefixes = comp_map.get(case.suite or "") if comp_map is not None else case.prefixes
     return RankingContext(
         tau=case.tau,
         candidates=case.candidates,
@@ -415,8 +417,13 @@ def run_e4(
             from perfradar.exp.demo_ranking import demo_cases
 
             cases = demo_cases()
-    train, test = chrono_split(cases, ratio)
-    res = evaluate_cases(train, test)
+    if dataset == "demo":
+        # a handful of alerts: no training, evaluate default weights on all of them
+        train, test = [], cases
+        res = evaluate_cases(train, test, use_component_map=False)
+    else:
+        train, test = chrono_split(cases, ratio)
+        res = evaluate_cases(train, test)
     stats_path = data_dir() / "mozilla_ranking.json"
     meta = {
         "experiment": "E4/E5",

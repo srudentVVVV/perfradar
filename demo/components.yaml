@@ -1,0 +1,5 @@
+# benchmark -> code paths (feature F)
+test_tokenize: ["textkit/tokenize.py"]
+test_dedupe: ["textkit/dedupe.py"]
+test_sort_records: ["textkit/records.py"]
+test_top_words: ["textkit/stats.py"]

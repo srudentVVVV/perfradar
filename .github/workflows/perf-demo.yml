@@ -1,0 +1,70 @@
+# PerfRadar CI demo (experiment E6) and a template step for other projects.
+#
+# The demo builds the `perfradar-demo` repository (demo/make_history.py: ~45 commits with three
+# deliberate performance regressions), runs its pytest-benchmark suite on every commit,
+# and analyzes the history. With `upto` < 25 the history ends before the first regression and the
+# job is green; with the full history PerfRadar raises alerts and the job FAILS on purpose.
+# The HTML report (with the ranked culprit commits) is always uploaded as an artifact.
+#
+# To use PerfRadar in your own project, keep the last three steps:
+#   1) append the benchmark results of the current commit to a history CSV
+#      (series,revision,timestamp,value), e.g. stored on a `perf-history` branch or as an artifact;
+#   2) perfradar analyze --measurements history.csv --repo . --fail-on-alert --report report.html
+#   3) upload report.html.
+
+name: perf-demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      upto:
+        description: "Analyze only the first N commits (empty = whole history, contains regressions)"
+        required: false
+        default: ""
+
+jobs:
+  perf-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install PerfRadar
+        run: pip install -e ".[dev]"
+
+      - name: Build demo repository with scripted history
+        run: |
+          git config --global user.name "perfradar-demo"
+          git config --global user.email "demo@example.org"
+          python demo/make_history.py
+
+      - name: Run benchmarks on every commit
+        run: |
+          ARGS="--rounds 15"
+          if [ -n "${{ inputs.upto }}" ]; then ARGS="$ARGS --upto ${{ inputs.upto }}"; fi
+          python demo/run_history.py $ARGS
+
+      - name: PerfRadar analyze
+        run: |
+          perfradar analyze \
+            --measurements demo/workdir/history.csv \
+            --repo demo/workdir/perfradar-demo \
+            --components demo/components.yaml \
+            --source ci \
+            --report report.html --json report.json \
+            --fail-on-alert
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perfradar-report
+          path: |
+            report.html
+            report.json
+            demo/workdir/history.csv
+            demo/workdir/ground_truth.json

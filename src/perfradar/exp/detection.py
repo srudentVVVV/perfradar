@@ -66,10 +66,11 @@ def _grid(d: dict[str, list]) -> list[dict[str, Any]]:
 
 def _cusum_grid(adaptive: bool) -> list[dict[str, Any]]:
     out = []
-    h0s = [3.0, 4.0, 6.0, 8.0] if adaptive else [4.0, 6.0, 8.0, 12.0, 16.0, 24.0]
-    lams = [10.0, 20.0, 40.0] if adaptive else [0.0]
-    for w, h0, lam, dm, k in itertools.product(
-        [20, 40, 60], h0s, lams, [2.0, 3.0, 4.0], [0.5, 1.0]
+    # same h0 range for both variants; with lam > 0 the effective threshold is h0*(1+lam*noise)
+    h0s = [3.0, 4.0, 6.0, 8.0, 12.0, 16.0] if adaptive else [4.0, 6.0, 8.0, 12.0, 16.0, 24.0]
+    lams = [2.5, 5.0, 10.0, 20.0] if adaptive else [0.0]
+    for w, h0, lam, dm, k, nc in itertools.product(
+        [20, 40, 60], h0s, lams, [2.0, 3.0, 4.0], [0.5, 1.0], [4, 6]
     ):
         out.append(
             dict(
@@ -79,6 +80,7 @@ def _cusum_grid(adaptive: bool) -> list[dict[str, Any]]:
                 lam=lam,
                 delta_noise_mult=dm,
                 k=k,
+                n_confirm=nc,
                 adaptive=adaptive,
                 two_sided=True,
             )
@@ -277,6 +279,23 @@ def run_e1(
         tuned[name] = best
         rows.append({"method": name, "label": m.label, "mode": m.mode, **res, "params": best})
         log.info("%s done in %.0fs: test F1=%.3f", name, time.perf_counter() - t0, res["f1"])
+    prev_path = out_dir / "e1_detection.json"
+    if method_names and prev_path.exists():
+        prev = json.loads(prev_path.read_text())
+        same_split = (
+            prev.get("meta", {}).get("seed") == seed and prev.get("meta", {}).get("split") == ratio
+        )
+        if same_split:
+            done = {r["method"] for r in rows}
+            order = list(all_m)
+            rows = [r for r in prev["rows"] if r["method"] not in done] + rows
+            rows.sort(key=lambda r: order.index(r["method"]) if r["method"] in order else 99)
+            prev_tuned = (
+                json.loads((out_dir / "tuned_params.json").read_text())
+                if (out_dir / "tuned_params.json").exists()
+                else {}
+            )
+            tuned = {**prev_tuned, **tuned}
     meta = {
         "experiment": "E1",
         "created_at": datetime.now(UTC).isoformat(),
