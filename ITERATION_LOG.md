@@ -265,3 +265,21 @@ The V4 formula is safe on its own; the false alarms come from the aggressive Moz
 **E2 with the improved mode**: F1 at 3 % noise / 10 % shift 0.75 → 0.88; at 5 % / 10 % 0.18 → 0.38; delay 3 → 2 points at 1 % noise.
 
 **E6 (CI demo) with the improved mode**: all 3 regressions detected, two of them 1 commit earlier. But for `sort_records` the change-point estimate is 41 instead of 39 (the larger slack `k = 1.5` delays it), so the culprit falls outside the candidate window and is not in the top 3. This is a real trade-off between early detection and accurate change-point estimation (τ̂), which ranking depends on.
+
+---
+
+## Iteration 10 — R1: ranking with wider candidate windows (2026-11-26)
+
+**Implemented**: Mozilla ranking datasets with `delta_before` = 5 and 10 (cached separately; ~2 extra hours of hg requests), and `run_r1`, which compares windows on the **same 185 alerts** (those whose culprit lies inside the narrowest window).
+
+| Window | Median candidates | R(c) fitted Top-1 / MRR | T only | Last commit | Size only | Random |
+|---|---|---|---|---|---|---|
+| 2 | 3 | **0.935** / 0.954 | 0.892 | 0.806 | 0.634 | 0.518 |
+| 5 | 8 | **0.935** / 0.951 | 0.892 | 0.742 | 0.344 | 0.263 |
+| 10 | 17 | **0.925** / 0.946 | 0.892 | 0.699 | 0.269 | 0.138 |
+
+Fitted weights shift away from T as the window grows: T = 0.73 → 0.66 → 0.64, F = 0.15 → 0.19 → 0.25, D = 0.00 → 0.05 → 0.06.
+
+**Interpretation**: R(c) stays almost constant while the baselines degrade sharply. With more candidates, the structural (F) and change (D) features start to carry weight.
+
+**Caveat**: restricting to alerts whose culprit is inside the narrowest window guarantees the culprit is close to τ̂. This favours T, so "T only" is constant by construction. On alerts whose culprit lies farther away (16–24 per window, excluded here), ranking would be harder.
