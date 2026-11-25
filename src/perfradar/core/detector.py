@@ -80,6 +80,8 @@ class RobustCusumDetector:
         self.series_id = series_id
         self.sign = 1.0 if higher_is_worse else -1.0
         self.method = "robust_cusum" if cfg.adaptive else "cusum_fixed"
+        if cfg.variant != "plan":
+            self.method += f"_{cfg.variant}"
         self.reset()
 
     # ------------------------------------------------------------------ state
@@ -93,6 +95,8 @@ class RobustCusumDetector:
         self.S = {1: 0.0, -1: 0.0}
         self.last_zero = {1: -1, -1: -1}
         self.hold: list[float] = []  # points of an unresolved CUSUM excursion
+        self.noise_floor = 0.0  # V5: pre-alert noise kept while the new base is short
+        self.warm_target = self.cfg.min_history  # points needed before monitoring (V5)
         self.trace = DetectionTrace()
         self.alerts: list[Alert] = []
 
@@ -101,10 +105,30 @@ class RobustCusumDetector:
     def _baseline_stats(self) -> tuple[float, float, float]:
         b = np.fromiter(self.base, dtype=float)
         m = float(np.median(b))
-        mad = float(np.median(np.abs(b - m)))
-        s = max(MAD_SCALE * mad, 1e-3 * abs(m), 1e-12)
+        if self.cfg.noise_est == "mad_diff" and len(b) > 2:
+            # V4: scale from first differences — insensitive to slow drift / level mixtures
+            d = np.diff(b)
+            s = MAD_SCALE * float(np.median(np.abs(d - np.median(d)))) / np.sqrt(2.0)
+        else:
+            s = MAD_SCALE * float(np.median(np.abs(b - m)))
+        s = max(s, 1e-3 * abs(m), 1e-12)
         noise = s / max(abs(m), 1e-12)
+        if self.noise_floor > noise:
+            # V5: until the new base is full, do not trust a smaller noise estimate
+            if len(self.base) >= self.cfg.window:
+                self.noise_floor = 0.0
+            else:
+                noise = self.noise_floor
+                s = noise * max(abs(m), 1e-12)
         return m, s, noise
+
+    def _n_confirm(self, noise: float) -> int:
+        """V3: n_confirm * (1 + mult * noise), capped; equals n_confirm when mult = 0."""
+        cfg = self.cfg
+        if cfg.confirm_noise_mult <= 0:
+            return cfg.n_confirm
+        n = int(round(cfg.n_confirm * (1.0 + cfg.confirm_noise_mult * noise)))
+        return max(cfg.n_confirm, min(n, max(cfg.n_confirm_max, cfg.n_confirm)))
 
     def _threshold(self, noise: float) -> float:
         if not self.cfg.adaptive:
@@ -152,7 +176,7 @@ class RobustCusumDetector:
         cfg = self.cfg
         xt = self.x[t]
         self.trace._ensure(t + 1)
-        if len(self.base) < cfg.min_history:
+        if len(self.base) < self.warm_target:
             self.base.append(xt)
             self.hold.clear()
             for d in (1, -1):
@@ -179,7 +203,7 @@ class RobustCusumDetector:
 
         if crossed is not None:
             tau = self.last_zero[crossed] + 1
-            t_a = max(t, tau + cfg.n_confirm - 1)
+            t_a = max(t, tau + self._n_confirm(noise) - 1)
             self.pending = _Pending(t=t, tau=tau, t_a=t_a, direction=crossed)
             self.hold.clear()
             return
@@ -222,6 +246,9 @@ class RobustCusumDetector:
                 method=self.method,
             )
             self.alerts.append(alert)
+            if cfg.noise_carry:
+                self.noise_floor = max(self.noise_floor, noise)
+            self.warm_target = min(cfg.window, max(cfg.min_history, cfg.rearm_min))
             self.base = deque(after.tolist()[-cfg.window :], maxlen=cfg.window)
             for d in (1, -1):
                 self.last_zero[d] = p.t_a

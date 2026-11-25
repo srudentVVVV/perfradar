@@ -200,3 +200,68 @@ Fitted weights: T = 0.73, F = 0.16, H = 0.11, D = 0.00 (the D coefficient was ne
 | CI demo (E6) | 3/3 detected, culprit #1 each time | Works as designed (synthetic illustration) |
 
 **Open decision**: keep the current detector and report the negative detection result honestly, or try to improve the method (e.g. a longer confirmation window, a different noise estimate, a CUSUM + t-test hybrid). The second option changes the method's formulas and needs the author's approval (spec §14.3).
+
+---
+
+## Iteration 9 — Detector improvements (2026-11-25, `IMPROVEMENT_PLAN.md`)
+
+**Diagnosis (training half only)**: the plan detector has as many correct alerts as Perfherder (221 vs 228) but 2.2× more false ones (423 vs 189). False alerts are mostly transient: the new level persists in only 39 % of them, versus 87 % of true alerts. 40 % of false alerts come from 10 noisy series, and 17 % are cascades right after a previous alert.
+
+**Approved by the author**: V3, V4 and V5 (formula changes). V1, V8 and R1 need no approval. V2, V6 and V7 were rejected. The improved detector is a separate mode; the plan method stays the default.
+
+**Implemented**
+- Detector options, all off by default: `noise_est=mad_diff` (V4), `rearm_min`/`noise_carry` (V5), `confirm_noise_mult`/`n_confirm_max` (V3). Batch == streaming still holds (tested).
+- `exp/improve.py`:
+  - random search with common random numbers across variants;
+  - inner CV of 2 repeats × 2 folds on the E1 training half (pick the config on fold A, score it on fold B);
+  - V8 vote ensemble (CUSUM alert confirmed by a Perfherder alert within `tol` points);
+  - a single final test with 2000-resample bootstrap CIs and paired differences;
+  - a synthetic acceptance check (plan §11).
+- `config/variant_improved.yaml`, E2 for the improved mode, and new sections on the `/experiments` page.
+
+**Inner CV (training half only, 87 series)**
+
+| Variant | Run 1 (200 configs) | Run 2 (400 configs) |
+|---|---|---|
+| Plan detector (E1 grid, 864 configs) | 0.335 ± 0.028 | 0.335 ± 0.028 |
+| Perfherder (REALISE grid) | 0.495 ± 0.008 | 0.495 ± 0.008 |
+| V1 random search (no formula change) | 0.404 | 0.405 |
+| V4 MAD of differences | 0.421 | **0.418** |
+| V5 anti-cascade | 0.414 | 0.398 |
+| V3 noise-adaptive confirmation | **0.426** | 0.409 |
+| V4 + V5 | 0.407 | 0.410 |
+| V3 + V4 | — | 0.412 |
+| V3 + V4 + V5 | 0.369 | 0.418 |
+| V8 vote with Perfherder | 0.498 | 0.491 |
+
+Run 1 left out the combination of the two best single variants (V3 + V4), and its combinations were under-sampled. Run 2 was declared before it was executed: V3 + V4 added, 400 configs for every variant. Both runs are kept (`improve_cv_run1_200cfg.*`, `improve_cv.*`).
+
+**Interpretation**: most of the gain (0.335 → ~0.41) comes from a wider parameter search (V1: lower `n_confirm`, `alpha` and `z_clip` are now searched). The formula changes add ≤ ~0.015, which is within 1–2 SD — not distinguishable from noise. The pre-declared rule (highest CV F1) selected **V4**.
+
+**Final test (frozen E1 test half, run once)**
+
+| Method | F1 [95 % CI] | F1 at M = 3 | F1 at M = 10 | FP/1000 | Delay | ΔF1 vs plan | ΔF1 vs Perfherder |
+|---|---|---|---|---|---|---|---|
+| Plan detector | 0.363 [0.317, 0.410] | 0.044 | 0.472 | 3.47 | 5 | — | −0.171 [−0.217, −0.122] |
+| **V4 (improved mode)** | **0.439** [0.393, 0.486] | **0.355** | 0.499 | 3.77 | **2** | **+0.076 [+0.033, +0.116]** | −0.095 [−0.143, −0.050] |
+| Perfherder | 0.534 [0.488, 0.583] | 0.012 | 0.581 | 1.45 | 5 | +0.171 | — |
+| **V8 vote** | **0.546** [0.487, 0.605] | 0.012 | 0.597 | **0.65** | 5 | +0.183 | +0.012 [−0.028, +0.049] |
+
+- The improved mode is **significantly better than the plan detector** (+0.076, CI excludes 0) and alerts sooner: median delay 2 points instead of 5. Its recall is 0.674.
+- It is still **significantly worse than Perfherder** at M = 5. With a strict margin (M = 3, i.e. early detection), however, it scores 0.355 against Perfherder's 0.012, because Perfherder needs future points by construction.
+- V8 matches Perfherder's F1 (difference not significant) with **55 % fewer false alarms** (0.65 vs 1.45 per 1000 points) and the highest precision (0.661).
+
+**Synthetic checks (X4, one-sided)**
+
+| Config | False-alarm series (≤ 5 % required) | +10 % at 2 % noise found within 5 | Single ×3 outlier alarms |
+|---|---|---|---|
+| Plan defaults | 2 % | 100 % | 4 % |
+| V4 formula + plan defaults | 1 % | 99 % | 2 % |
+| Improved mode (Mozilla-tuned V4) | **14 %** ✗ | 100 % | 8 % |
+| V8 vote | 2 % | 93 % ✗ (needs 95 %) | — |
+
+The V4 formula is safe on its own; the false alarms come from the aggressive Mozilla-tuned parameters (W = 20, `n_confirm` = 3, α = 0.1). The improved mode is therefore documented as intended for noisy, Mozilla-like series, while `config/default.yaml` remains the choice for quiet benchmarks.
+
+**E2 with the improved mode**: F1 at 3 % noise / 10 % shift 0.75 → 0.88; at 5 % / 10 % 0.18 → 0.38; delay 3 → 2 points at 1 % noise.
+
+**E6 (CI demo) with the improved mode**: all 3 regressions detected, two of them 1 commit earlier. But for `sort_records` the change-point estimate is 41 instead of 39 (the larger slack `k = 1.5` delays it), so the culprit falls outside the candidate window and is not in the top 3. This is a real trade-off between early detection and accurate change-point estimation (τ̂), which ranking depends on.

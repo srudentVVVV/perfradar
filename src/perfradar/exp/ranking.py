@@ -91,6 +91,11 @@ def _load_push_series(zpath: Path, name: str) -> list[tuple[int, datetime, float
     ]
 
 
+def cache_path(delta_before: int = 2) -> Path:
+    name = "mozilla_ranking.json" if delta_before == 2 else f"mozilla_ranking_db{delta_before}.json"
+    return data_dir() / name
+
+
 def build_mozilla_cases(
     conn: sqlite3.Connection,
     root: Path | None = None,
@@ -101,7 +106,7 @@ def build_mozilla_cases(
     import pandas as pd
 
     root = root or data_dir() / "zenodo_15465568"
-    cache = data_dir() / "mozilla_ranking.json"
+    cache = cache_path(delta_before)
     if cache.exists():
         return load_cases(cache)
     alerts = pd.read_csv(root / "alerts_data.csv", low_memory=False)
@@ -414,11 +419,12 @@ def run_e4(
     out_dir: Path = RESULTS_DIR,
     progress: Callable[[str], None] | None = None,
     cases: list[RankCase] | None = None,
+    delta_before: int = 2,
 ) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     if cases is None:
         if dataset == "mozilla":
-            cases = build_mozilla_cases(conn, progress=progress)
+            cases = build_mozilla_cases(conn, delta_before=delta_before, progress=progress)
         else:
             from perfradar.exp.demo_ranking import demo_cases
 
@@ -430,13 +436,14 @@ def run_e4(
     else:
         train, test = chrono_split(cases, ratio)
         res = evaluate_cases(train, test)
-    stats_path = data_dir() / "mozilla_ranking.json"
+    stats_path = cache_path(delta_before)
     meta = {
         "experiment": "E4/E5",
         "dataset": dataset,
         "created_at": datetime.now(UTC).isoformat(),
         "split": "chronological",
         "ratio": ratio,
+        "delta_before": delta_before,
         "n_cases": len(cases),
         "n_with_culprit": sum(1 for c in cases if c.culprits),
         "build_stats": dataset_stats(stats_path)
@@ -447,7 +454,7 @@ def run_e4(
         else 0,
         **{k: v for k, v in res.items() if k not in ("rows", "ablation")},
     }
-    tag = dataset
+    tag = dataset if delta_before == 2 or dataset != "mozilla" else f"{dataset}_db{delta_before}"
     (out_dir / f"e4_ranking_{tag}.json").write_text(
         json.dumps({"meta": meta, **res}, indent=1, default=_json_default)
     )
@@ -521,3 +528,77 @@ def table3_markdown(rows: list[dict], meta: dict) -> str:
             f"{_fmt(r['mrr'])} |"
         )
     return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ R1: wider candidate windows
+
+
+def run_r1(windows: tuple[int, ...] = (2, 5, 10), out_dir: Path = RESULTS_DIR) -> dict[str, Any]:
+    """Compare R(c) and baselines on the SAME alerts with wider candidate windows.
+
+    Only alerts that exist in every window's dataset and whose culprit lies in the narrowest
+    window are used, so differences come from the number of candidates only."""
+    sets = {
+        w: {c.id: c for c in load_cases(cache_path(w))} for w in windows if cache_path(w).exists()
+    }
+    if len(sets) < 2:
+        raise RuntimeError("build the datasets first: run_ranking.py --delta-before N")
+    base_w = min(sets)
+    common = [
+        i for i, c in sets[base_w].items() if c.culprits and all(i in s for s in sets.values())
+    ]
+    rows = []
+    keep = ("risk_fitted", "risk_default", "only_t", "last_commit", "only_size", "random")
+    for w, s in sorted(sets.items()):
+        cases = [s[i] for i in common]
+        train, test = chrono_split(cases)
+        res = evaluate_cases(train, test)
+        med = statistics.median([len(c.candidates) for c in test if c.culprits])
+        for r in res["rows"]:
+            if r["method"] in keep:
+                rows.append(
+                    {
+                        "delta_before": w,
+                        "method": r["method"],
+                        "label": r["label"],
+                        "median_candidates": med,
+                        "top1": r["top1"],
+                        "top3": r["top3"],
+                        "top5": r["top5"],
+                        "mrr": r["mrr"],
+                        "n_test": r["n"],
+                        "weights": r.get("weights"),
+                    }
+                )
+    meta = {
+        "experiment": "R1",
+        "created_at": datetime.now(UTC).isoformat(),
+        "n_common_alerts": len(common),
+        "note": f"Ті самі {len(common)} сповіщень Mozilla (винний коміт у вікні delta_before = "
+        f"{base_w}); хронологічне розбиття 50/50; ширше вікно додає лише кандидатів.",
+    }
+    lines = [
+        "**R1.** Ранжування при ширшому вікні кандидатів. " + meta["note"],
+        "",
+        "| delta_before | Метод | Кандидатів (медіана) | Top-1 | Top-3 | Top-5 | MRR |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        lines.append(
+            f"| {r['delta_before']} | {r['label']} | {r['median_candidates']} | {_fmt(r['top1'])} "
+            f"| {_fmt(r['top3'])} | {_fmt(r['top5'])} | {_fmt(r['mrr'])} |"
+        )
+    fitted = [r for r in rows if r["method"] == "risk_fitted" and r["weights"]]
+    if fitted:
+        lines += ["", "Навчені ваги:"] + [
+            f"- delta_before = {r['delta_before']}: "
+            + ", ".join(f"{k} = {v:.2f}" for k, v in r["weights"].items())
+            for r in fitted
+        ]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "r1_windows.md").write_text("\n".join(lines) + "\n")
+    _write_csv(
+        out_dir / "r1_windows.csv", [{k: v for k, v in r.items() if k != "weights"} for r in rows]
+    )
+    _update_summary(out_dir, {"r1": {"meta": meta, "rows": rows}})
+    return {"meta": meta, "rows": rows}

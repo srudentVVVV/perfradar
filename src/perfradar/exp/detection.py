@@ -216,24 +216,31 @@ def _score(items: list[Item], alerts: list[list[tuple[int, int]]], seconds: floa
     return out
 
 
-def run_grid(
+def collect_alerts(
     method: Method, grid: list[dict], items: list[Item], workers: int | None = None
-) -> list[dict]:
-    """Evaluate every config of ``grid`` on ``items``; parallel over (config, series) pairs."""
+) -> tuple[list[list[list[tuple[int, int]]]], float]:
+    """(tau, t_alarm) per config per series; parallel over (config, series) pairs."""
     workers = workers or max(1, (os.cpu_count() or 2) - 2)
     jobs = [(method.name, pi, p, ii) for pi, p in enumerate(grid) for ii in range(len(items))]
-    found: dict[int, list] = {pi: [None] * len(items) for pi in range(len(grid))}
+    found: list[list] = [[None] * len(items) for _ in range(len(grid))]
     t0 = time.perf_counter()
     if workers == 1 or len(jobs) < 4:
         _init_worker(items)
-        results = map(_alerts_job, jobs)
-        for pi, ii, al in results:
+        for pi, ii, al in map(_alerts_job, jobs):
             found[pi][ii] = al
     else:
         with ProcessPoolExecutor(workers, initializer=_init_worker, initargs=(items,)) as ex:
             for pi, ii, al in ex.map(_alerts_job, jobs, chunksize=4):
                 found[pi][ii] = al
     per_cfg = (time.perf_counter() - t0) * workers / max(1, len(grid))
+    return found, per_cfg
+
+
+def run_grid(
+    method: Method, grid: list[dict], items: list[Item], workers: int | None = None
+) -> list[dict]:
+    """Evaluate every config of ``grid`` on ``items``."""
+    found, per_cfg = collect_alerts(method, grid, items, workers)
     return [_score(items, found[pi], per_cfg) for pi in range(len(grid))]
 
 
@@ -335,6 +342,7 @@ def run_e2(
     reps: int = 50,
     config: DetectorConfig | None = None,
     out_dir: Path = RESULTS_DIR,
+    tag: str = "",
 ) -> list[dict[str, Any]]:
     """Synthetic sensitivity: F1 and delay vs regression size for noise 1/3/5 %."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -372,14 +380,15 @@ def run_e2(
                 "n": len(cs),
             }
         )
-    _write_csv(out_dir / "e2_sensitivity.csv", rows)
-    _plot_e2(rows, out_dir)
-    (out_dir / "e2_sensitivity.md").write_text(e2_markdown(rows, cfg))
-    _update_summary(out_dir, {"e2": {"rows": rows, "params": cfg.model_dump()}})
+    name = f"e2_sensitivity{tag}"
+    _write_csv(out_dir / f"{name}.csv", rows)
+    _plot_e2(rows, out_dir, tag)
+    (out_dir / f"{name}.md").write_text(e2_markdown(rows, cfg))
+    _update_summary(out_dir, {f"e2{tag}": {"rows": rows, "params": cfg.model_dump()}})
     return rows
 
 
-def _plot_e2(rows: list[dict], out_dir: Path) -> None:
+def _plot_e2(rows: list[dict], out_dir: Path, tag: str = "") -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -405,7 +414,7 @@ def _plot_e2(rows: list[dict], out_dir: Path) -> None:
         ax.grid(alpha=0.3)
         ax.legend()
     fig.tight_layout()
-    fig.savefig(out_dir / "e2_sensitivity.png", dpi=150)
+    fig.savefig(out_dir / f"e2_sensitivity{tag}.png", dpi=150)
     plt.close(fig)
 
 

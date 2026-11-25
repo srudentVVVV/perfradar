@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, Field, field_validator
@@ -34,6 +34,13 @@ class DetectorConfig(BaseModel):
     delta_noise_mult: float = Field(3.0, ge=0)
     two_sided: bool = False
     adaptive: bool = True
+    # --- improvements (IMPROVEMENT_PLAN.md); defaults = method of the plan -----------------
+    variant: str = "plan"  # label only: "plan" | "improved"
+    noise_est: Literal["mad", "mad_diff"] = "mad"  # V4: MAD of levels or of first differences
+    rearm_min: int = Field(0, ge=0)  # V5: after an alert resume only with >= this many base pts
+    noise_carry: bool = False  # V5: keep the pre-alert noise as a floor until the base is full
+    confirm_noise_mult: float = Field(0.0, ge=0)  # V3: n_confirm grows with relative noise
+    n_confirm_max: int = Field(12, ge=1)  # V3: cap for the noise-adaptive n_confirm
 
     @field_validator("min_history")
     @classmethod

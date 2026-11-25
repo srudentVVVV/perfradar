@@ -18,9 +18,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", choices=["mozilla", "demo"], default="mozilla")
     ap.add_argument("--db", default=None)
+    ap.add_argument("--delta-before", type=int, default=2, help="candidate window (R1)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    res = ranking.run_e4(db.connect(a.db), dataset=a.dataset, progress=print)
+    res = ranking.run_e4(
+        db.connect(a.db), dataset=a.dataset, progress=print, delta_before=a.delta_before
+    )
     m = res["meta"]
     print(f"cases={m['n_cases']} with culprit={m['n_with_culprit']}")
     print(f"test cases with culprit={m['n_test_with_culprit']}")
