@@ -107,6 +107,20 @@
 </div>
 {% endif %}
 
+{% for key, title in [('mongodb_transfer', 'MongoDB: перенесення параметрів з Mozilla без підгонки'), ('mongodb_within', 'MongoDB: підгонка на MongoDB проти перенесення')] %}
+{% set mg = summary.get(key) %}
+{% if mg %}
+<div class="card">
+  <h2>{{ title }}</h2>
+  <p class="muted small">Зовнішня валідація на наборі MongoDB (Zenodo 5138516). Еталон — точки зміни, які інженери MongoDB розмітили як справжні. Сповіщення біля нерозмічених точок не рахуються. M = 5.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th>{% if key == 'mongodb_within' %}<th>Параметри</th>{% endif %}<th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">95 % CI</th><th class="num">FP / 1000</th><th class="num">Затримка</th></tr></thead>
+    <tbody>{% for r in mg.rows %}<tr><td>{{ r.label }}</td>{% if key == 'mongodb_within' %}<td>{{ 'підібрано на MongoDB' if r.setting.startswith('tuned') else 'з Mozilla' }}</td>{% endif %}<td class="num">{{ r.precision | fmt }}</td><td class="num">{{ r.recall | fmt }}</td><td class="num"><strong>{{ r.f1 | fmt }}</strong></td><td class="num">[{{ r.f1_lo | fmt }}, {{ r.f1_hi | fmt }}]</td><td class="num">{{ r.fp_per_1000 | fmt(2) }}</td><td class="num">{{ r.delay_median | fmt(1) }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+{% endfor %}
+
 {% if not summary %}
 <div class="card"><p>Результатів експериментів ще немає. Запустіть їх кнопками вище або командою <code>perfradar experiment detection</code>.</p></div>
 {% endif %}

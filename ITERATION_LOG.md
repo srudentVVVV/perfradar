@@ -283,3 +283,46 @@ Fitted weights shift away from T as the window grows: T = 0.73 → 0.66 → 0.64
 **Interpretation**: R(c) stays almost constant while the baselines degrade sharply. With more candidates, the structural (F) and change (D) features start to carry weight.
 
 **Caveat**: restricting to alerts whose culprit is inside the narrowest window guarantees the culprit is close to τ̂. This favours T, so "T only" is constant by construction. On alerts whose culprit lies farther away (16–24 per window, excluded here), ranking would be harder.
+
+---
+
+## Iteration 11 — External validation on MongoDB (2026-11-28, `MONGODB_PLAN.md`)
+
+**Data**: MongoDB Performance Test Result Dataset ([Zenodo 5138516](https://zenodo.org/records/5138516), CC BY 4.0; 3 GB of BSON from MongoDB's CI, `expanded_metrics`). The schema was taken from the README inside the archive.
+- 287,663 E-Divisive change points: 7,054 triaged `true_positive`, 8,742 `false_positive`, and 271k never triaged.
+- Selection: 4,050 series (≥ 60 points, not in `suspect_points.json`). 2,364 have true changes (3,300 truth points) and 1,686 have only false positives. Median length is 155 points.
+
+**Pre-declared rules** (written into the plan before any run): truth = `true_positive` change points. The main "lenient" metric ignores alarms within ±5 of untriaged E-Divisive points; the "strict" metric counts every unmatched alarm as a false positive. Detection is two-sided, M = 5. Ranking is not evaluated: the data has no confirmed culprit commit, only the commit the algorithm itself flagged.
+
+**Implemented**: `ingest/mongodb.py` (streaming BSON reader, selection, label → index mapping, cache), `exp/mongodb.py` (lenient/strict metrics, M4/M5, bootstrap CIs, paired differences), `experiments/run_mongodb.py`, and tests.
+
+**M4 — transfer of Mozilla-chosen parameters, no tuning on MongoDB** (4,050 series)
+
+| Method | F1 [95 % CI] | Strict F1 | FP/1000 | Delay |
+|---|---|---|---|---|
+| Plan CUSUM | 0.299 [0.288, 0.310] | 0.260 | 6.58 | 5 |
+| Improved V4 | **0.180** [0.171, 0.189] | 0.151 | **18.81** | 2 |
+| CUSUM, fixed threshold | **0.360** [0.348, 0.372] | 0.312 | 5.11 | 5 |
+| Threshold rule | 0.250 | 0.236 | 2.82 | 0 |
+| Perfherder | 0.336 [0.322, 0.349] | 0.278 | 9.51 | 5 |
+| PELT (offline) | 0.526 | 0.410 | 4.20 | 0 |
+| E-Divisive (offline, 500-series subsample; generated the truth candidates) | 0.587 | 0.341 | 3.37 | 0 |
+| V8 vote (V4 + Perfherder) | 0.334 | 0.280 | 5.99 | 5 |
+
+- The gap between the plan CUSUM and Perfherder shrinks from 0.17 (Mozilla) to 0.036. The fixed-threshold CUSUM is significantly *better* than Perfherder (+0.025 [+0.013, +0.035]).
+- **The improved V4 mode does not transfer.** Its aggressive Mozilla parameters produce 18.8 FP/1000 on MongoDB micro-benchmarks (`performance`, F1 0.137), while on system benchmarks (`sys-perf`) it beats the plan detector (0.406 vs 0.312).
+- Offline methods see the whole series and have zero delay. E-Divisive is additionally favoured because the truth is its own triaged output.
+
+**M5 — tuning on MongoDB vs transfer** (1,000-series sample, seed 42; 500 train / 500 test, one test run)
+
+| Method | Mozilla parameters | Tuned on MongoDB |
+|---|---|---|
+| Plan CUSUM | 0.294 | **0.495** [0.454, 0.533] |
+| Improved V4 | 0.182 | 0.336 [0.299, 0.372] |
+| Perfherder | 0.333 | **0.582** [0.535, 0.624] |
+
+**Conclusions**
+1. **Parameters do not transfer between products, for every method.** In-domain tuning adds +0.20 for CUSUM and +0.25 for Perfherder. In practice, PerfRadar needs a calibration step on a project's own history (e.g. its first months of CI data).
+2. With in-domain tuning, the method ordering matches Mozilla: Perfherder > plan CUSUM, a gap of 0.087 (Mozilla after improvements: 0.095).
+3. The V4 noise estimator (MAD of differences) is worse than the plan's MAD on MongoDB even after tuning (0.336 vs 0.495). The Mozilla improvement is dataset-specific and should be presented as such.
+4. A fixed threshold transferred better than the adaptive one, which agrees with E3 on Mozilla.
