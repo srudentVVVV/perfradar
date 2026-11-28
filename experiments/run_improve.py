@@ -1,4 +1,4 @@
-"""Detector improvements (IMPROVEMENT_PLAN.md).
+"""Detector improvements (DOCS.md §5.7).
 
 Usage:
   python experiments/run_improve.py cv       # X1-X3: inner CV on the E1 training half only

@@ -1,4 +1,4 @@
-"""Typer CLI — thin wrapper over perfradar.service (plan §7)."""
+"""Typer CLI — thin wrapper over perfradar.service (DOCS.md)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Take screenshots of the web UI and the HTML report (plan §14.7c) with Playwright.
+"""Take screenshots of the web UI and the HTML report with Playwright.
 
 Usage: perfradar serve --port 8765 &   python experiments/screenshots.py [--base http://127.0.0.1:8765]
 Requires: pip install playwright && python -m playwright install chromium

@@ -1,6 +1,6 @@
-"""Robust CUSUM detector with noise-adaptive threshold and statistical confirmation (plan §4.1).
+"""Robust CUSUM detector with noise-adaptive threshold and statistical confirmation (DOCS.md).
 
-Implementation notes (interpretations of the plan, documented as deviations):
+Implementation notes (see DOCS.md §2.1):
 
 * Batch ``detect`` is implemented by feeding ``update`` point by point, so both modes are
   identical by construction.
@@ -10,8 +10,8 @@ Implementation notes (interpretations of the plan, documented as deviations):
   confirmed at ``t_a = max(t, tau + n_confirm - 1)``. In streaming mode ``update`` returns
   ``None`` until ``t_a`` arrives.
 * Rejected candidate: CUSUM is reset and points ``t+1..t_a`` (already received) are re-processed
-  normally, exactly as the sequential pseudo-code in the plan would do.
-* Baseline update: the plan adds x[t] to the baseline only when "S == 0 or z < k", which in
+  normally, exactly as the sequential pseudo-code would do.
+* Baseline update: the naive rule adds x[t] to the baseline only when "S == 0 or z < k", which in
   practice admits only values below m + k*sigma and biases median/MAD downwards (many false
   alarms). Instead, points of an ongoing excursion (S > 0) are held back and released into the
   baseline once S returns to 0 without an alarm; they are discarded if a candidate is raised.

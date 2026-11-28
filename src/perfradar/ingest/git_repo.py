@@ -1,4 +1,4 @@
-"""Commits from a local git repository via PyDriller (plan §3.3, option 2)."""
+"""Commits from a local git repository via PyDriller (DOCS.md §3)."""
 
 from __future__ import annotations
 

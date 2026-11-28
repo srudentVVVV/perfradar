@@ -1,4 +1,4 @@
-"""Detection experiments E1-E3 (plan §10).
+"""Detection experiments E1-E3 (DOCS.md).
 
 E1: proposed method vs baselines on the 174 annotated Mozilla series; 50/50 split by series
     (seed 42); every method's parameters are tuned on the training half only (micro-F1), then

@@ -1,4 +1,4 @@
-"""THE use-case layer. CLI, web and CI call only these functions (plan §2, §14.4)."""
+"""THE use-case layer. CLI, web and CI call only these functions (DOCS.md)."""
 
 from __future__ import annotations
 

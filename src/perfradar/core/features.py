@@ -1,4 +1,4 @@
-"""Commit risk features T, F, H, D (plan §4.2). All features are in [0, 1]."""
+"""Commit risk features T, F, H, D (DOCS.md). All features are in [0, 1]."""
 
 from __future__ import annotations
 

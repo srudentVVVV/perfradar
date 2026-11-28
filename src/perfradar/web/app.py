@@ -1,4 +1,4 @@
-"""FastAPI app: pages (Jinja2 + HTMX + Plotly) and REST API. No business logic here (plan §8)."""
+"""FastAPI app: pages (Jinja2 + HTMX + Plotly) and REST API. No business logic here (DOCS.md)."""
 
 from __future__ import annotations
 

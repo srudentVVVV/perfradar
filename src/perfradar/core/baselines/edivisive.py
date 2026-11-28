@@ -1,4 +1,4 @@
-"""E-Divisive baseline (plan §5.1, §5.3).
+"""E-Divisive baseline (DOCS.md).
 
 Uses MongoDB's ``signal-processing-algorithms`` (same implementation REALISE-Performance runs in
 ``cpdbench_mongodb.py``). The package pins numpy<2 but works with numpy 2 at runtime, so it is an

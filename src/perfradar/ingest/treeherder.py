@@ -1,4 +1,4 @@
-"""Treeherder REST + hg.mozilla.org clients (plan §6.3). All responses are cached in SQLite.
+"""Treeherder REST + hg.mozilla.org clients (DOCS.md). All responses are cached in SQLite.
 
 Known pitfall: the alert-summary endpoint silently ignores ``?revision=`` / ``?push_id=``
 filters; filter by ``?id=`` only. The push endpoint does honour ``id__gt`` / ``id__lte``.

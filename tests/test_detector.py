@@ -1,4 +1,4 @@
-"""Detector acceptance tests from plan §11."""
+"""Detector acceptance tests (DOCS.md §6)."""
 
 import numpy as np
 import pytest

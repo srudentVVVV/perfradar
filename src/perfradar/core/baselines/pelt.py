@@ -1,4 +1,4 @@
-"""PELT baseline (plan §5.1). Penalty is tuned on the training split.
+"""PELT baseline (DOCS.md). Penalty is tuned on the training split.
 
 ``ruptures`` is pure Python and needs 1-2 s per 2000-point series, which makes the prefix-based
 online evaluation (hundreds of runs per series) infeasible. For the L2 cost we therefore use an

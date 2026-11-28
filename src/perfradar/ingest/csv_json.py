@@ -1,4 +1,4 @@
-"""Loading user files (plan §3.3): measurements CSV/JSON/pytest-benchmark, commits, components.
+"""Loading user files (DOCS.md): measurements CSV/JSON/pytest-benchmark, commits, components.
 
 Validation messages are in Ukrainian because they are shown in the UI as-is.
 """

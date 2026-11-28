@@ -1,4 +1,4 @@
-"""E4-E5: commit ranking vs baselines + ablation (plan §10). Results -> experiments/results/.
+"""E4-E5: commit ranking vs baselines + ablation (DOCS.md). Results -> experiments/results/.
 
 Usage:
   python experiments/run_ranking.py                 # Mozilla (cached in data/)

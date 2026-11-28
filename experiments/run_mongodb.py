@@ -1,4 +1,4 @@
-"""External validation on MongoDB (MONGODB_PLAN.md).
+"""External validation on MongoDB (DOCS.md §5.9).
 
 Usage:
   python experiments/run_mongodb.py transfer   # M4: Mozilla parameters, no tuning

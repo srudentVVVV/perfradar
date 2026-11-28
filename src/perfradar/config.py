@@ -34,7 +34,7 @@ class DetectorConfig(BaseModel):
     delta_noise_mult: float = Field(3.0, ge=0)
     two_sided: bool = False
     adaptive: bool = True
-    # --- improvements (IMPROVEMENT_PLAN.md); defaults = method of the plan -----------------
+    # --- improvements (DOCS.md §5.7); defaults = baseline mode -----------------
     variant: str = "plan"  # label only: "plan" | "improved"
     noise_est: Literal["mad", "mad_diff"] = "mad"  # V4: MAD of levels or of first differences
     rearm_min: int = Field(0, ge=0)  # V5: after an alert resume only with >= this many base pts

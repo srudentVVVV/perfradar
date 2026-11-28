@@ -1,10 +1,10 @@
-# PerfRadar default parameters (plan §4).
+# PerfRadar default parameters (DOCS.md).
 # Values tuned on the training split only must be recorded here with a comment.
 
-# detector: plan defaults were W=20, min_history=10, lam=10, delta_noise_mult=2.
-# Calibrated on synthetic data only (seeds 1-3, not used in E1/E2 evaluation): with the plan
+# detector: original defaults were W=20, min_history=10, lam=10, delta_noise_mult=2.
+# Calibrated on synthetic data only (seeds 1-3, not used in E1/E2 evaluation): with the original
 # defaults the stationary false-alarm rate was ~60-70 % of series (MAD from 20 points is too
-# noisy); W=40, min_history=20, lam=20, delta_noise_mult=3 give ~2 % (see DEVIATIONS.md).
+# noisy); W=40, min_history=20, lam=20, delta_noise_mult=3 give ~2 % (see DOCS.md §2.1).
 detector:
   window: 40            # W, baseline window size
   min_history: 20       # minimum points before analysis starts

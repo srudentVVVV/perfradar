@@ -49,7 +49,7 @@ def online_by_prefix(
     tol: int = 5,
     series_id: str = "",
 ) -> list[Alert]:
-    """Plan §5.1: run the offline method on prefixes x[0..t] every ``step`` points; a change
+    """Run the offline method on prefixes x[0..t] every ``step`` points; a change
     point that appears for the first time (not within ``tol`` of an already reported one)
     becomes an alert with t_alarm = t."""
     reported: list[int] = []

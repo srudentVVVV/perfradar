@@ -1,4 +1,4 @@
-"""Ranking experiments E4 (R(c) vs baselines) and E5 (ablation) — plan §10.
+"""Ranking experiments E4 (R(c) vs baselines) and E5 (ablation) (DOCS.md).
 
 Mozilla ranking dataset (built once, cached in ``data/mozilla_ranking.json``):
   * regression alerts on ``autoland`` with a bug number, summary status not

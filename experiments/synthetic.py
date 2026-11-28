@@ -1,4 +1,4 @@
-"""Generate synthetic series and dump them to CSV (plan §6.1).
+"""Generate synthetic series and dump them to CSV (DOCS.md).
 
 Usage: python experiments/synthetic.py --n-series 200 --seed 42 --out data/synthetic.csv
 """

@@ -1,4 +1,4 @@
-"""Naive threshold rule (plan §5.1): new value vs median of the last W values, alert on > 5 %."""
+"""Naive threshold rule (DOCS.md): new value vs median of the last W values, alert on > 5 %."""
 
 from __future__ import annotations
 

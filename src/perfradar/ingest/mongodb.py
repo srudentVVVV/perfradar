@@ -112,7 +112,7 @@ def build(
     root: Path,
     min_points: int = 60,
 ) -> tuple[list[MongoSeries], dict[str, int]]:
-    """Select series per MONGODB_PLAN.md §6 and attach labels as point indices."""
+    """Select series per DOCS.md §4.3 and attach labels as point indices."""
     cps = read_change_points(root)
     suspects = read_suspects(root)
     stats: dict[str, int] = defaultdict(int)

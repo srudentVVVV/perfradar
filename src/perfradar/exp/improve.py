@@ -1,15 +1,15 @@
-"""Detector-improvement experiments (IMPROVEMENT_PLAN.md, steps X0-X5).
+"""Detector-improvement experiments (DOCS.md §5.7).
 
 Protocol:
   * only the E1 *training* half (87 series) is used for development;
   * every variant is assessed by inner cross-validation: 2 repeats x 2 folds over training
     series — choose the best config on fold A (micro-F1, ties -> fewer FP), score it on fold B;
   * the E1 *test* half is used once, at the end (``run_final``), for the pre-declared methods:
-    the best single-detector variant, the V8 vote ensemble, the plan detector and Perfherder;
+    the best single-detector variant, the V8 vote, the baseline-mode detector and Perfherder;
     95 % bootstrap CIs over series and paired differences are reported.
 
 Variants (approved: V3, V4, V5; V1/V8 need no formula change):
-  V1  random search over the plan detector's parameters
+  V1  random search over the baseline-mode detector's parameters
   V4  noise scale from MAD of first differences
   V5  anti-cascade: resume after an alert only with >= rearm_min base points, noise floor
   V3  n_confirm grows with relative noise
@@ -87,7 +87,7 @@ VARIANT_SPACE: dict[str, dict[str, list]] = {
 }
 
 LABELS = {
-    "plan": "Робастний CUSUM (метод плану, сітка E1)",
+    "plan": "Робастний CUSUM (базовий режим, сітка E1)",
     "V1": "V1: випадковий пошук параметрів",
     "V4": "V4: шум за MAD різниць",
     "V5": "V5: захист від каскаду",
@@ -243,7 +243,7 @@ def run_cv(
                 f"({time.perf_counter() - t0:.0f}s)"
             )
 
-    # reference points: the plan detector with its E1 grid, Perfherder with the REALISE grid
+    # reference points: baseline-mode detector (E1 grid), Perfherder (REALISE grid)
     run("plan", "robust_cusum", m["robust_cusum"].grid)
     run("perfherder", "perfherder", m["perfherder"].grid)
     for v in variants or list(VARIANT_SPACE):
@@ -449,7 +449,7 @@ def final_markdown(rows: list[dict], meta: dict) -> str:
         "рядами).",
         "",
         "| Метод | Precision | Recall | F1 [95 % CI] | F1 (M=3) | F1 (M=10) | FP / 1000 | "
-        "Затримка | Δ F1 vs план [CI] | Δ F1 vs Perfherder [CI] |",
+        "Затримка | Δ F1 vs базовий [CI] | Δ F1 vs Perfherder [CI] |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
 
@@ -477,7 +477,7 @@ def final_markdown(rows: list[dict], meta: dict) -> str:
 
 
 def synthetic_check(params: dict, seed: int = 1) -> dict[str, float]:
-    """Plan §11 acceptance checks for a detector config (one-sided, as in production use)."""
+    """Acceptance checks (DOCS.md §6) for a detector config (one-sided, as in production use)."""
     from perfradar.config import DetectorConfig
     from perfradar.core.detector import RobustCusumDetector
     from perfradar.ingest.synthetic import make_series

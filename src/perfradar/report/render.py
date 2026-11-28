@@ -1,4 +1,4 @@
-"""HTML/JSON report (plan §9). The same view model is used by the web page /runs/{id}."""
+"""HTML/JSON report (DOCS.md). The same view model is used by the web page /runs/{id}."""
 
 from __future__ import annotations
 

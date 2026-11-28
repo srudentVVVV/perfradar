@@ -1,8 +1,8 @@
-# Improved detector mode (IMPROVEMENT_PLAN.md): variant V4 (noise from MAD of first differences)
+# Improved detector mode (DOCS.md §5.7): variant V4 (noise from MAD of first differences)
 # with parameters chosen by inner CV on the E1 training half (Mozilla data). Final E1 test:
-# F1 0.439 vs 0.363 for the plan method (+0.076, 95 % CI [+0.033, +0.116]), median delay 2.
+# F1 0.439 vs 0.363 for the baseline mode (+0.076, 95 % CI [+0.033, +0.116]), median delay 2.
 # Tuned for Mozilla-like noisy series: on synthetic stationary noise it raises false alarms on
-# 14 % of series (plan §11 limit is 5 %) — use config/default.yaml for quiet benchmarks.
+# 14 % of series (acceptance limit is 5 %) — use config/default.yaml for quiet benchmarks.
 # Usage: perfradar analyze --config config/variant_improved.yaml ...
 detector:
   window: 20

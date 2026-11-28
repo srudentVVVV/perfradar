@@ -1,4 +1,4 @@
-"""E1-E3: detection experiments (plan §10). Results go to experiments/results/.
+"""E1-E3: detection experiments (DOCS.md). Results go to experiments/results/.
 
 Usage:
   python experiments/run_detection.py               # E1 (+E3) and E2

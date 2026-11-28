@@ -1,4 +1,4 @@
-"""External validation on the MongoDB dataset (MONGODB_PLAN.md).
+"""External validation on the MongoDB dataset (DOCS.md §5.9).
 
 M4 "transfer": parameters chosen on Mozilla (E1 / improvement study), NO tuning on MongoDB.
 M5 "within": random subsample, 50/50 split by series, tuning on the training half only,
@@ -127,7 +127,7 @@ def transfer_configs() -> dict[str, tuple[str, dict]]:
 
 
 LABELS = {
-    "robust_cusum": "Робастний CUSUM (метод плану)",
+    "robust_cusum": "Робастний CUSUM (базовий режим)",
     "improved_v4": "Покращений режим V4",
     "cusum_fixed": "CUSUM з фіксованим порогом",
     "threshold": "Порогове правило",
@@ -304,7 +304,7 @@ def markdown(name: str, meta: dict, rows: list[dict]) -> str:
             "підібрано на Mozilla й не змінювались. Основна метрика — поблажлива (сповіщення біля "
             "нерозмічених точок E-Divisive не рахуються); M = 5; 95 % бутстреп-CI за рядами."
         )
-        cols = "| Метод | Рядів | Precision | Recall | F1 [95 % CI] | F1 суворий | FP / 1000 | Затримка | Δ vs план | Δ vs Perfherder |\n|---|---|---|---|---|---|---|---|---|---|"
+        cols = "| Метод | Рядів | Precision | Recall | F1 [95 % CI] | F1 суворий | FP / 1000 | Затримка | Δ vs базовий | Δ vs Perfherder |\n|---|---|---|---|---|---|---|---|---|---|"
         lines = [head, "", cols]
         for r in rows:
             lines.append(

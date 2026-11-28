@@ -1,4 +1,4 @@
-"""Bugzilla REST client (plan §6.3): ``regressed_by`` gives the bug that caused a regression."""
+"""Bugzilla REST client (DOCS.md): ``regressed_by`` gives the bug that caused a regression."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""RiskRanker: R(c) = w1*T + w2*F + w3*H + w4*D (plan §4.2)."""
+"""RiskRanker: R(c) = w1*T + w2*F + w3*H + w4*D (DOCS.md)."""
 
 from __future__ import annotations
 

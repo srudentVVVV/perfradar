@@ -1,4 +1,4 @@
-"""Baseline orderings of candidate commits (plan §5.2). Each returns hashes, best first."""
+"""Baseline orderings of candidate commits (DOCS.md). Each returns hashes, best first."""
 
 from __future__ import annotations
 

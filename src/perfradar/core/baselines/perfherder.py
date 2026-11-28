@@ -1,4 +1,4 @@
-"""Perfherder-style t-test detector (plan §5.1).
+"""Perfherder-style t-test detector (DOCS.md).
 
 Ported from mozilla/REALISE-Performance
 ``prediction_generation/execs/python/cpdbench_mozilla_rep.py`` (MIT), which reproduces

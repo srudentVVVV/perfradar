@@ -1,4 +1,4 @@
-"""Create the perfradar-demo git repository with a scripted history (plan §6.4).
+"""Create the perfradar-demo git repository with a scripted history (DOCS.md).
 
 ~45 commits: ordinary changes plus three deliberate performance regressions in different
 benchmarks. The culprit commits are written to ``ground_truth.json``.

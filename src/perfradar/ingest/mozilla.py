@@ -1,4 +1,4 @@
-"""Mozilla data adapters (plan §6.2), written after inspecting the real files.
+"""Mozilla data adapters (DOCS.md), written after inspecting the real files.
 
 Annotated set (Zenodo 20382322, ``dataset.zip`` -> ``<id>/``):
   * ``timeseries.zip`` -> ``timeseries/<signature_id>.json`` in TCPDBench format:
@@ -32,7 +32,7 @@ from perfradar.storage import repo
 
 log = logging.getLogger(__name__)
 
-MEAN_KINDS = {"mean", "mean_variance"}  # variance-only annotations are excluded (plan §4.3)
+MEAN_KINDS = {"mean", "mean_variance"}  # variance-only annotations are excluded (DOCS.md)
 
 
 def _find_annotated_root(path: Path) -> Path:

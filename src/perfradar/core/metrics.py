@@ -1,4 +1,4 @@
-"""Evaluation metrics for detection and ranking (plan §4.3)."""
+"""Evaluation metrics for detection and ranking (DOCS.md)."""
 
 from __future__ import annotations
 

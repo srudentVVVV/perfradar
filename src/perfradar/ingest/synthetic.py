@@ -1,4 +1,4 @@
-"""Synthetic benchmark series with known regressions (plan §6.1).
+"""Synthetic benchmark series with known regressions (DOCS.md).
 
 Lives inside the package (not only in experiments/) so that ``perfradar ingest synthetic``
 and the web UI can use it; ``experiments/synthetic.py`` is a thin script around it.
