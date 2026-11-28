@@ -88,3 +88,14 @@ def test_series_pages(tmp_path):
     r = c.get("/series/syn-1-0000/detect")
     assert r.status_code == 200 and "Робастний CUSUM" in r.text
     assert c.get("/series/nope").status_code == 404
+
+
+def test_ci_page(client):
+    r = client.get("/ci")
+    assert r.status_code == 200
+    html = r.text
+    assert 'href="/ci"' in html and "CI/CD: проби" in html
+    # numbers come from experiments/results/ci_markdown_it.json
+    assert "Навмисна регресія" in html and "data-chart" in html
+    assert "aab307a4" in html and "винуватець" in html
+    assert client.get("/results/ci_markdown_it_history.csv").status_code == 200

@@ -1,0 +1,231 @@
+{
+ "run_id": "0271f997342e",
+ "created_at": "2026-11-28T19:00:50.633956+00:00",
+ "input_name": "history.csv",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": false,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 200,
+  "components": {},
+  "series_filter": null
+ },
+ "n_series": 1,
+ "n_alerts": 1,
+ "has_commits": true,
+ "warnings": [],
+ "series": [
+  {
+   "id": "0271f997342e/test_spec",
+   "name": "test_spec",
+   "n_points": 200,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "0271f997342e/test_spec",
+     "tau": 55,
+     "t_alarm": 58,
+     "effect": 0.03717491398765031,
+     "p_value": 1.4732856479878602e-05,
+     "method": "robust_cusum",
+     "revision_tau": "6649229ed39e711d8ba9d8a29a1081897d0d864f",
+     "revision_alarm": "145a484a94e3f1860f4feecf3a3fb706273dc50d",
+     "n_candidates": 5,
+     "ranking": [
+      {
+       "rank": 1,
+       "score": 0.6776874396408459,
+       "components": {
+        "T": 1.0,
+        "F": 0.5,
+        "H": 0.125,
+        "D": 0.6696871982042294
+       },
+       "commit": {
+        "hash": "6649229ed39e711d8ba9d8a29a1081897d0d864f",
+        "timestamp": "2022-04-15T02:07:57+02:00",
+        "revision": "6649229ed39e711d8ba9d8a29a1081897d0d864f",
+        "author": "Chris Sewell",
+        "message": "♻️ REFACTOR: Move `Token` to `dataclass` (#212)\n\nIn order to remove `attrs` dependency.",
+        "files": [
+         "markdown_it/token.py",
+         "pyproject.toml"
+        ],
+        "lines_added": 67,
+        "lines_deleted": 47,
+        "repo": ""
+       }
+      },
+      {
+       "rank": 2,
+       "score": 0.4385082325065541,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 0.5,
+        "H": 0.125,
+        "D": 0.2607298431075035
+       },
+       "commit": {
+        "hash": "cbca541359b26a302c83862b32a027c1651736eb",
+        "timestamp": "2022-04-15T01:01:47+02:00",
+        "revision": "cbca541359b26a302c83862b32a027c1651736eb",
+        "author": "Chris Sewell",
+        "message": "‼️ Remove deorecated `NestedTokens` and `nest_tokens`\n\nAlready replaced by `SyntaxTreeNode`",
+        "files": [
+         "markdown_it/token.py",
+         "tests/test_api/test_token.py"
+        ],
+        "lines_added": 1,
+        "lines_deleted": 95,
+        "repo": ""
+       }
+      },
+      {
+       "rank": 3,
+       "score": 0.39784113700059914,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 0.5,
+        "H": 0.1111111111111111,
+        "D": 0.06781103224439555
+       },
+       "commit": {
+        "hash": "8928b0e7e9752aa5687e7ea7acac5d6423585c36",
+        "timestamp": "2022-04-15T02:11:15+02:00",
+        "revision": "8928b0e7e9752aa5687e7ea7acac5d6423585c36",
+        "author": "Thibaud Colas",
+        "message": "📚 DOCS: Update usage guide to use PyPI package name (#202)\n\nCo-authored-by: Chris Sewell <chrisj_sewell@hotmail.com>",
+        "files": [
+         "docs/using.md"
+        ],
+        "lines_added": 1,
+        "lines_deleted": 1,
+        "repo": ""
+       }
+      },
+      {
+       "rank": 4,
+       "score": 0.32978335044367657,
+       "components": {
+        "T": 0.22313016014842982,
+        "F": 0.5,
+        "H": 0.5,
+        "D": 0.20265643192152322
+       },
+       "commit": {
+        "hash": "145a484a94e3f1860f4feecf3a3fb706273dc50d",
+        "timestamp": "2022-04-16T15:48:02+02:00",
+        "revision": "145a484a94e3f1860f4feecf3a3fb706273dc50d",
+        "author": "Taneli Hukkinen",
+        "message": "♻️ REFACTOR: __slots__ for dataclasses (#214)",
+        "files": [
+         "markdown_it/_compat.py",
+         "markdown_it/ruler.py",
+         "markdown_it/rules_inline/state_inline.py",
+         "markdown_it/token.py"
+        ],
+        "lines_added": 18,
+        "lines_deleted": 3,
+        "repo": ""
+       }
+      },
+      {
+       "rank": 5,
+       "score": 0.3264747594515779,
+       "components": {
+        "T": 0.36787944117144233,
+        "F": 0.5,
+        "H": 0.09090909090909091,
+        "D": 0.20343309673318669
+       },
+       "commit": {
+        "hash": "2a67873c5d3d45dd78682e9384d964b4f8d528f9",
+        "timestamp": "2022-04-15T02:21:01+02:00",
+        "revision": "2a67873c5d3d45dd78682e9384d964b4f8d528f9",
+        "author": "Taneli Hukkinen",
+        "message": "🐛 FIX: Combination of blockquotes, list and newlines causes IndexError (#207)",
+        "files": [
+         "markdown_it/rules_block/blockquote.py",
+         "markdown_it/rules_block/state_block.py",
+         "tests/test_port/fixtures/commonmark_extras.md"
+        ],
+        "lines_added": 22,
+        "lines_deleted": 4,
+        "repo": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -97,6 +97,17 @@ def load_summary() -> dict[str, Any]:
         return {}
 
 
+def load_ci_trials() -> dict[str, Any]:
+    """CI/CD trials on the markdown-it-py fork (experiments/ci_trials.py)."""
+    p = RESULTS / "ci_markdown_it.json"
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text())
+    except json.JSONDecodeError:
+        return {}
+
+
 def landing_numbers(summary: dict) -> list[dict[str, str]]:
     """Key numbers for the landing page — only values that exist in experiments/results."""
     out = []
@@ -350,6 +361,13 @@ def create_app(db_path: str | None = None) -> FastAPI:
             job=jobs.state,
             e2_png=(RESULTS / "e2_sensitivity.png").exists(),
         )
+
+    @app.get("/ci", response_class=HTMLResponse, include_in_schema=False)
+    def ci_page(request: Request):
+        ci = load_ci_trials()
+        known_runs = {r["id"] for r in service.list_runs(conn())}
+        chart = json.dumps(ci["final"]["chart"]) if ci else None
+        return page(request, "ci.html.j2", ci=ci, chart=chart, known_runs=known_runs, active="ci")
 
     @app.get("/experiments/status", response_class=HTMLResponse, include_in_schema=False)
     def experiments_status(request: Request):

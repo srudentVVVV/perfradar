@@ -1,0 +1,90 @@
+{% extends "base.html.j2" %}
+{% block title %}CI/CD — PerfRadar{% endblock %}
+{% block head %}<script src="{{ plotly_cdn }}" charset="utf-8"></script>{% endblock %}
+{% macro status(s) -%}
+{% if s == 'success' %}<span class="badge ok">зелений</span>{% else %}<span class="badge danger">червоний</span>{% endif %}
+{%- endmacro %}
+{% macro short(h) %}<a href="{{ ci.meta.fork }}/commit/{{ h }}" target="_blank" rel="noopener"><code>{{ h[:8] }}</code></a>{% endmacro %}
+{% block content %}
+<h1>CI/CD: проби на реальному проєкті</h1>
+{% if not ci %}
+<div class="notice">Результатів проб ще немає. Зберіть їх командою <code>python experiments/ci_trials.py --artifacts &lt;тека з артефактами&gt;</code>.</div>
+{% else %}
+{% set m = ci.meta %}{% set f = ci.final %}{% set d = f.deliberate %}
+<p class="muted">PerfRadar працює як крок GitHub Actions у форку
+  <a href="{{ m.fork }}" target="_blank" rel="noopener">markdown-it-py</a>
+  (оригінал — <a href="{{ m.upstream }}" target="_blank" rel="noopener">executablebooks/markdown-it-py</a>).
+  Бенчмарк: <code>{{ m.benchmark }}</code>. Вимірювання: {{ m.runner }}. Workflow: <code>{{ m.workflow }}</code>.
+  Усі числа на сторінці взято з <code>experiments/results/ci_markdown_it.json</code>.</p>
+
+<div class="grid grid-4" style="margin-bottom:16px">
+  <div class="stat"><div class="label">ревізій в історії</div><div class="value">{{ f.n_points }}</div><div class="hint">{{ f.first_timestamp[:4] }}–{{ f.last_timestamp[:4] }}, по одній точці на коміт</div></div>
+  <div class="stat"><div class="label">проб (запусків workflow)</div><div class="value">{{ ci.trials | length }}</div><div class="hint">backfill і push у master</div></div>
+  <div class="stat"><div class="label">навмисне сповільнення</div><div class="value">×{{ '%.2f' % d.slowdown }}</div><div class="hint">медіана {{ '%.1f' % d.median_before }} → {{ '%.1f' % d.median_during }} {{ f.unit }}</div></div>
+  <div class="stat"><div class="label">винуватець на 1-му місці</div><div class="value">{{ f.alerts | selectattr('culprit_rank', 'equalto', 1) | list | length }} / {{ f.alerts | length }}</div><div class="hint">регресій, де відомий винуватець має найвищий ризик R</div></div>
+</div>
+
+<div class="card">
+  <h2>Проби</h2>
+  <p class="muted small">«Статус GitHub» — фактичний результат запуску. Перші запуски падали за будь-якої тривоги в усій історії (<code>--fail-on-alert</code>), тож уже відомі регресії робили червоним і запуск після revert. Останній запуск використовує правило «лише нові регресії»: червоний статус, лише якщо тривогу підтверджено на коміті, проміряному в цьому ж запуску. Колонка праворуч показує, що це правило дало б для кожної проби.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Проба</th><th>Подія</th><th class="num">Проміряно</th><th class="num">Ревізій</th><th class="num">Тривог (нових)</th><th>Статус GitHub</th><th>За правилом «нові»</th><th>Посилання</th></tr></thead>
+    <tbody>{% for t in ci.trials %}
+      <tr class="{{ 'top' if t.n_new }}">
+        <td class="num">{{ loop.index0 }}</td>
+        <td><strong>{{ t.title }}</strong><div class="why">{{ t.what }}</div></td>
+        <td><code>{{ t.event }}</code></td>
+        <td class="num">{{ t.measured }}</td>
+        <td class="num">{{ t.n_revisions }}</td>
+        <td class="num">{% if not t.analyzed %}<span class="muted" title="менше {{ m.min_history }} ревізій — аналіз пропущено">—</span>{% else %}{{ t.n_alerts }} ({{ t.n_new }}){% endif %}</td>
+        <td>{{ status(t.conclusion) }}</td>
+        <td>{{ status(t.status_new_rule) }}</td>
+        <td class="small" style="white-space:nowrap"><a href="{{ t.gh_url }}" target="_blank" rel="noopener">GitHub Actions</a>{% if t.run_id and t.run_id in known_runs %}<br><a href="/runs/{{ t.run_id }}">прогін {{ t.run_id[:6] }}</a>{% endif %}</td>
+      </tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+
+<div class="card">
+  <h2>Історія вимірювань після останньої проби</h2>
+  <p class="muted small">Ряд <code>{{ f.series }}</code>, {{ f.n_points }} ревізій master у хронологічному порядку. Вертикальні лінії: τ̂ — оцінка точки зміни, t_alarm — момент сповіщення. Детектор односторонній: прискорення (зокрема revert) не є регресіями.</p>
+  <div class="chart" data-chart='{{ chart }}'></div>
+  <p class="small"><a href="/results/ci_markdown_it_report.html">HTML-звіт PerfRadar</a> · <a href="/results/ci_markdown_it_history.csv">history.csv</a> · <a href="/results/ci_markdown_it.json">ci_markdown_it.json</a></p>
+</div>
+
+<div class="card">
+  <h2>Виявлені регресії й підозрілі коміти</h2>
+  {% for a in f.alerts %}
+  <h3 style="margin-top:{{ '0' if loop.first else '18px' }}">
+    {{ a.culprit_label or 'Регресія' }}:
+    <span class="badge danger">{{ '%+.1f' % (100 * a.effect) }} %</span>
+    <span class="muted small">τ̂ = {{ a.tau }} → t_alarm = {{ a.t_alarm }}, p = {{ a.p_value | pval }}, кандидатів {{ a.n_candidates }}</span>
+  </h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th class="num">Ранг</th><th>Коміт</th><th>Повідомлення</th><th class="num">R</th><th class="num">T</th><th class="num">F</th><th class="num">H</th><th class="num">D</th></tr></thead>
+    <tbody>{% for r in a.ranking[:3] %}
+      <tr class="{{ 'top' if r.hash == a.culprit }}"><td class="num">{{ r.rank }}</td><td>{{ short(r.hash) }}{% if r.hash == a.culprit %} <span class="badge accent">винуватець</span>{% endif %}</td><td class="commit-msg">{{ r.message }}<div class="files">{{ r.author }}, {{ (r.timestamp or '')[:10] }}</div></td>
+        <td class="num"><strong>{{ r.score | fmt(2) }}</strong></td><td class="num">{{ r.components.T | fmt(2) }}</td><td class="num">{{ r.components.F | fmt(2) }}</td><td class="num">{{ r.components.H | fmt(2) }}</td><td class="num">{{ r.components.D | fmt(2) }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% if a.culprit == d.commit %}
+  <p class="why">Ефект рахується відносно медіани базового вікна ({{ m.window }} точок). Перед навмисною регресією це вікно ще містило значення до недавнього прискорення проєкту, тому ефект нижчий за фактичне сповільнення ×{{ '%.2f' % d.slowdown }}. Після revert ({{ short(d.revert) }}) час повернувся до {{ '%.1f' % d.after_revert[0] }} {{ f.unit }}.</p>
+  {% else %}
+  <p class="why">Справжній епізод з історії markdown-it-py: перехід <code>Token</code> на <code>dataclass</code> сповільнив рендеринг, а наступний коміт із <code>__slots__</code> повернув швидкість.</p>
+  {% endif %}
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>Як це працює</h2>
+  <ol class="small">
+    <li>На кожен push у master self-hosted runner міряє кожен новий коміт (<code>git worktree</code>, pytest-benchmark) і дописує медіани в <code>history.csv</code> у гілці <code>perf-history</code>.</li>
+    <li>Ручний запуск із параметром <code>backfill = N</code> міряє N останніх комітів і так накопичує початкову історію. Детектору потрібно щонайменше {{ m.min_history }} точок.</li>
+    <li><code>perfradar analyze --repo .</code> аналізує всю історію: детектор ({{ 'базовий режим' if m.detector == 'plan' else 'покращений режим' }}, вікно {{ m.window }}) і ранжування комітів за T, F, H, D.</li>
+    <li>Summary запуску ділить тривоги на нові й відомі. Запуск стає червоним лише через нові. Звіт зберігається як артефакт <code>perfradar-report</code>, а прогін записується в БД PerfRadar (розділ «Прогони», бейдж CI/CD).</li>
+  </ol>
+  <p class="muted small">Обмеження. Тривогу підтверджено лише після кількох точок поспіль, тож регресія в одиночному коміті стає видимою через кілька наступних комітів. Одразу після великого прискорення базове вікно ще містить старі, повільніші значення, тому помірне сповільнення в цей період може залишитися непоміченим, доки вікно не оновиться.</p>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/charts.js"></script>{% endblock %}

@@ -1,0 +1,137 @@
+# PerfRadar: early detection of performance regressions on a stable self-hosted machine.
+#
+# - push to master: benchmark every new commit of the push, append it to the history (branch `perf-history`),
+#   analyze the whole history, fail the run only if an alert is confirmed on a commit measured
+#   in this run (alerts already in the history are listed as "known" and do not fail the run).
+# - manual run with `backfill` > 0: benchmark the last N commits of master one by one to build
+#   the initial history (PerfRadar needs ~20-40 points before it can alert).
+#
+# Results: Summary tab of the run (table of alerts + suspected commits), artifact
+# `perfradar-report` (report.html with charts), and — because the runner is this machine —
+# the run also appears in the local PerfRadar web UI (/runs) via PERFRADAR_DB.
+
+name: perfradar
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Benchmark the last N commits of master (0 = only the current commit)"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perfradar
+  cancel-in-progress: false
+
+env:
+  # PerfRadar is installed from the local checkout on the runner machine (the repo is private)
+  PERFRADAR_SRC: /home/viva/Education/UzNU/V course/perfradar
+  # comment this out to keep CI runs out of the local web UI database
+  PERFRADAR_DB: /home/viva/Education/UzNU/V course/perfradar/data/perfradar.db
+  REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+
+jobs:
+  perfradar:
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          . "$RUNNER_TEMP/venv/bin/activate"
+          pip install -q --upgrade pip
+          pip install -q "$PERFRADAR_SRC"
+          pip install -q pytest pytest-benchmark psutil
+
+      - name: Load history (branch perf-history)
+        run: |
+          rm -rf "$RUNNER_TEMP/hist" && mkdir -p "$RUNNER_TEMP/hist" && cd "$RUNNER_TEMP/hist"
+          git init -q
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git fetch -q origin perf-history; then git checkout -q -b perf-history FETCH_HEAD;
+          else git checkout -q --orphan perf-history; fi
+          ls -la
+
+      - name: Benchmarks
+        run: |
+          . "$RUNNER_TEMP/venv/bin/activate"
+          N="${{ github.event.inputs.backfill || '0' }}"
+          BEFORE="${{ github.event.before }}"
+          if [ "$N" -gt 0 ]; then
+            REVS=$(git rev-list --first-parent -n "$N" HEAD | tac)
+          elif [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE" 2>/dev/null; then
+            # push: every new commit of the push, oldest first (capped at 50)
+            REVS=$(git rev-list --first-parent -n 50 "$BEFORE..HEAD" | tac)
+          else
+            REVS=$(git rev-parse HEAD)
+          fi
+          : > "$RUNNER_TEMP/new_revs.txt"
+          for REV in $REVS; do
+            echo "::group::benchmark $REV"
+            WT="$RUNNER_TEMP/wt" && rm -rf "$WT" && git worktree add -q --detach "$WT" "$REV"
+            pip install -q -e "$WT"
+            (cd "$WT" && python -m pytest benchmarking/bench_core.py -q -p no:cacheprovider \
+               --benchmark-only --benchmark-min-rounds=20 --benchmark-warmup=on \
+               --benchmark-json="$RUNNER_TEMP/bench.json") || echo "benchmarks failed for $REV"
+            if [ -s "$RUNNER_TEMP/bench.json" ]; then
+              echo "$REV" >> "$RUNNER_TEMP/new_revs.txt"
+              python benchmarking/perfradar_ci.py append --bench "$RUNNER_TEMP/bench.json" \
+                --history "$RUNNER_TEMP/hist/history.csv" --rev "$REV" \
+                --ts "$(git show -s --format=%cI "$REV")"
+            fi
+            rm -f "$RUNNER_TEMP/bench.json"; git worktree remove --force "$WT"
+            echo "::endgroup::"
+          done
+          pip install -q -e .
+
+      - name: Save history
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/hist"
+          [ -f history.csv ] || exit 0
+          git add history.csv
+          git -c user.name="perfradar-bot" -c user.email="perfradar-bot@users.noreply.github.com" \
+            commit -q -m "perf history: ${GITHUB_SHA::8}" || echo "no changes"
+          git push -q origin perf-history
+
+      - name: PerfRadar analyze
+        run: |
+          . "$RUNNER_TEMP/venv/bin/activate"
+          N=$(python -c "import csv,sys; print(len({r['revision'] for r in csv.DictReader(open(sys.argv[1]))}))" "$RUNNER_TEMP/hist/history.csv" 2>/dev/null || echo 0)
+          if [ "$N" -lt 20 ]; then
+            echo "::notice::History has $N revisions (< 20): PerfRadar is still learning the baseline, analysis skipped."
+            exit 0
+          fi
+          perfradar analyze --measurements "$RUNNER_TEMP/hist/history.csv" --repo . \
+            --source ci --repo-url "$REPO_URL" \
+            --report report.html --json report.json
+
+      - name: Job summary
+        if: always()
+        run: |
+          python benchmarking/perfradar_ci.py summary --report report.json \
+            --history "$RUNNER_TEMP/hist/history.csv" --new-revs "$RUNNER_TEMP/new_revs.txt" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perfradar-report
+          path: |
+            report.html
+            report.json
+            ${{ runner.temp }}/hist/history.csv
+
+      - name: Fail on new regressions
+        run: |
+          python benchmarking/perfradar_ci.py check --report report.json \
+            --new-revs "$RUNNER_TEMP/new_revs.txt"
