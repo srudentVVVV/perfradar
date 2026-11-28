@@ -1,11 +1,11 @@
 {# Shared body of a run: used by the HTML report and the web page /runs/{id}. #}
 {% for w in vm.warnings %}<div class="notice warn">{{ w }}</div>{% endfor %}
 
-<div class="grid grid-4" style="margin-bottom:20px">
+<div class="grid grid-4">
   <div class="stat"><div class="label">Рядів</div><div class="value">{{ vm.n_series }}</div><div class="hint">{{ vm.n_points }} вимірювань</div></div>
-  <div class="stat"><div class="label">Сповіщень</div><div class="value" style="color:{{ 'var(--danger)' if vm.n_alerts else 'var(--ok)' }}">{{ vm.n_alerts }}</div><div class="hint">{{ 'виявлено регресії' if vm.n_alerts else 'регресій не виявлено' }}</div></div>
-  <div class="stat"><div class="label">Ранжування комітів</div><div class="value" style="font-size:1.1rem;padding-top:8px">{{ 'так' if vm.has_commits else 'ні' }}</div><div class="hint">{{ 'коміти передано' if vm.has_commits else 'лише виявлення' }}</div></div>
-  <div class="stat"><div class="label">Вхідний файл</div><div class="value" style="font-size:1rem;padding-top:10px;overflow-wrap:anywhere">{{ vm.input_name }}</div><div class="hint">{{ vm.created }}</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value {{ 'danger' if vm.n_alerts else 'ok' }}">{{ vm.n_alerts }}</div><div class="hint">{{ 'виявлено регресії' if vm.n_alerts else 'регресій не виявлено' }}</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value text">{{ 'так' if vm.has_commits else 'ні' }}</div><div class="hint">{{ 'коміти передано' if vm.has_commits else 'лише виявлення' }}</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value text">{{ vm.input_name }}</div><div class="hint">{{ vm.created }}</div></div>
 </div>
 
 {% set alerted = vm.series | selectattr('alerts') | list %}
@@ -32,7 +32,7 @@
 
 {% for s in vm.series %}
 <section class="card" id="s-{{ loop.index0 }}-{{ s.name | replace(' ', '_') }}">
-  <div class="row" style="margin-bottom:8px">
+  <div class="row">
     <h2 class="m-0">{{ s.name }}</h2>
     {% if s.alerts %}<span class="badge danger">{{ s.alerts | length }} сповіщ.</span>{% else %}<span class="badge ok">без регресій</span>{% endif %}
     <span class="badge">{{ s.n }} точок</span>

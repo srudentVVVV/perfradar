@@ -2,12 +2,13 @@
 {% block title %}Прогін {{ vm.run_id }} — PerfRadar{% endblock %}
 {% block head %}<script src="{{ plotly_cdn }}" charset="utf-8"></script>{% endblock %}
 {% block content %}
-<div class="row" style="margin-bottom:12px">
-  <h1 class="m-0">Результат аналізу</h1>
-  <span class="badge mono">{{ vm.run_id }}</span>
-  <span class="spacer"></span>
-  <a class="btn" href="/runs/{{ vm.run_id }}/report.html">Завантажити HTML-звіт</a>
-  <a class="btn" href="/runs/{{ vm.run_id }}/result.json">JSON</a>
+<p class="crumb"><a href="/runs">Прогони</a></p>
+<div class="page-head">
+  <div class="row"><h1 class="m-0">Результат аналізу</h1><span class="badge mono">{{ vm.run_id }}</span></div>
+  <div class="actions">
+    <a class="btn" href="/runs/{{ vm.run_id }}/report.html">Завантажити HTML-звіт</a>
+    <a class="btn" href="/runs/{{ vm.run_id }}/result.json">JSON</a>
+  </div>
 </div>
 {% include "_run_body.html.j2" %}
 {% endblock %}

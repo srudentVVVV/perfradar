@@ -1,19 +1,21 @@
 {% extends "base.html.j2" %}
 {% block title %}Набори даних — PerfRadar{% endblock %}
 {% block content %}
-<h1>Набори даних</h1>
-<p class="muted">Ряди в базі: розмічені ряди Mozilla і MongoDB, синтетичні ряди та завантажені користувачем. Відкрийте ряд, щоб запустити детектор і порівняти його з базовими методами.</p>
-<div class="grid grid-4" style="margin-bottom:16px">
+<div class="page-head">
+  <div><h1>Набори даних</h1>
+  <p class="lead">Ряди в базі: розмічені ряди Mozilla і MongoDB, синтетичні ряди та завантажені користувачем. Відкрийте ряд, щоб запустити детектор і порівняти його з базовими методами.</p></div>
+</div>
+<div class="grid grid-4">
   {% for s, n in counts.items() %}<div class="stat"><div class="label">{{ {'mozilla': 'Mozilla', 'mongodb': 'MongoDB', 'synthetic': 'Синтетичні', 'upload': 'Завантажені', 'ci': 'CI'}.get(s, s) }}</div><div class="value">{{ n }}</div></div>{% endfor %}
   {% if not counts %}<div class="notice">База порожня. Виконайте <code>perfradar ingest synthetic</code> або <code>perfradar ingest mozilla --annotated data/annotated</code>.</div>{% endif %}
 </div>
-<form class="card row" hx-get="/series" hx-target="#series-rows" hx-trigger="input changed delay:300ms from:#q, change from:#source" onsubmit="return false">
+<form class="toolbar" hx-get="/series" hx-target="#series-rows" hx-trigger="input changed delay:300ms from:#q, change from:#source" onsubmit="return false">
   <div class="field" style="flex:2;min-width:200px;margin:0"><label for="q">Пошук</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="назва або ID ряду"></div>
   <div class="field" style="flex:1;min-width:160px;margin:0"><label for="source">Джерело</label>
     <select id="source" name="source"><option value="">усі</option>{% for s in sources %}<option value="{{ s }}" {{ 'selected' if s == source }}>{{ s }}</option>{% endfor %}</select></div>
 </form>
-<div class="card"><div class="table-wrap"><table>
+<div class="table-wrap"><table>
   <thead><tr><th>Ряд</th><th>Джерело</th><th class="num">Точок</th><th class="num">Розмітка</th><th>Одиниці</th></tr></thead>
   <tbody id="series-rows">{% include "_series_rows.html.j2" %}</tbody>
-</table></div></div>
+</table></div>
 {% endblock %}

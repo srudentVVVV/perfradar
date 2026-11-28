@@ -1,13 +1,20 @@
 {% extends "base.html.j2" %}
 {% block title %}Аналіз — PerfRadar{% endblock %}
 {% block content %}
-<h1>Аналіз вимірювань</h1>
-<p class="muted">Завантажте результати бенчмарків. Якщо додати коміти, PerfRadar також ранжує підозрілі коміти для кожної виявленої регресії.</p>
+<div class="split-form">
+<div>
+  <h1>Аналіз вимірювань</h1>
+  <p class="lead muted">Завантажте результати бенчмарків. Якщо додати коміти, PerfRadar також ранжує підозрілі коміти для кожної виявленої регресії.</p>
+  <dl class="facts">
+    <div><dt>Ліміт файлу</dt><dd>20 МБ. Файли не зберігаються на диску, у базу записуються лише вимірювання та результати.</dd></div>
+  </dl>
+</div>
 
+<div>
 {% for e in errors %}<div class="notice error" role="alert">{{ e }}</div>{% endfor %}
 
 <form class="card" method="post" action="/analyze" enctype="multipart/form-data" id="analyze-form">
-  <div class="grid grid-3">
+  <div class="stack-fields">
     <div class="field">
       <label for="measurements">Вимірювання <span class="badge danger">обов'язково</span></label>
       <input type="file" id="measurements" name="measurements" accept=".csv,.json,text/csv,application/json">
@@ -25,7 +32,7 @@
     </div>
   </div>
 
-  <details class="params" style="margin:6px 0 16px">
+  <details class="params mt-md">
     <summary>Додаткові параметри</summary>
     <div class="grid grid-3">
       {% for key, label, typ in fields %}
@@ -35,15 +42,16 @@
       </div>
       {% endfor %}
     </div>
-    <p class="muted small">Порожнє поле означає значення за замовчуванням із <code>config/default.yaml</code>.</p>
+    <p class="muted small mb-0">Порожнє поле означає значення за замовчуванням із <code>config/default.yaml</code>.</p>
   </details>
 
-  <div class="row">
+  <div class="row mt-lg">
     <button class="btn btn-primary" type="submit" id="submit-btn">Аналізувати</button>
     <button class="btn" type="submit" name="use_example" value="1" formnovalidate>Спробувати на прикладі</button>
-    <span class="muted small">Ліміт файлу: 20 МБ. Файли не зберігаються на диску, у базу записуються лише вимірювання та результати.</span>
   </div>
 </form>
+</div>
+</div>
 {% endblock %}
 {% block scripts %}
 <script>

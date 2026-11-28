@@ -12,7 +12,7 @@
 <script src="{{ htmx_cdn }}"></script>
 {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}app{% endblock %}">
 <header class="site-header"><div class="container">
   <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
   <nav class="nav" aria-label="Основна навігація">
@@ -23,9 +23,9 @@
     <a href="/#method">Про метод</a>
   </nav>
 </div></header>
-<main><div class="container">
+<main class="container">
 {% block content %}{% endblock %}
-</div></main>
+</main>
 {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -2,15 +2,15 @@
 {% block title %}{{ s.name }} — PerfRadar{% endblock %}
 {% block head %}<script src="{{ plotly_cdn }}" charset="utf-8"></script>{% endblock %}
 {% block content %}
-<p><a href="/series">← Набори даних</a></p>
-<div class="row" style="margin-bottom:8px">
-  <h1 style="margin:0;overflow-wrap:anywhere">{{ s.name }}</h1>
+<p class="crumb"><a href="/series">Набори даних</a></p>
+<h1>{{ s.name }}</h1>
+<div class="row mb-lg">
   <span class="badge">{{ s.source }}</span><span class="badge">{{ n }} точок</span>
   {% if n_ann %}<span class="badge accent">{{ n_ann }} позначок розмітки</span>{% endif %}
   <span class="badge">{{ 'більше — гірше' if s.higher_is_worse else 'менше — гірше' }}</span>
 </div>
 <div id="compare">
-  <div class="card">
+  <div class="panel">
     <div class="chart" data-chart='{{ chart }}'></div>
     <div class="row mt-sm">
       <button class="btn btn-primary" hx-get="/series/{{ s.id | urlencode }}/detect" hx-target="#compare" hx-swap="innerHTML" hx-indicator="#ind">Запустити детектор</button>

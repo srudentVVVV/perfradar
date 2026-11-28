@@ -1,92 +1,130 @@
 {% extends "base.html.j2" %}
 {% block title %}PerfRadar — раннє виявлення регресій продуктивності{% endblock %}
+{% block body_class %}landing{% endblock %}
 {% block content %}
 <section class="hero">
-  <h1>PerfRadar</h1>
-  <p class="lead">Раннє виявлення регресій продуктивності та пошук комітів, що їх спричинили.</p>
-  <div class="row">
-    <a class="btn btn-primary" href="/analyze">Проаналізувати свої дані</a>
-    <a class="btn" href="/demo">Подивитися демо</a>
+  <div class="intro">
+    <h1>PerfRadar</h1>
+    <p class="lead">Раннє виявлення регресій продуктивності та пошук комітів, що їх спричинили.</p>
+    <div class="row">
+      <a class="btn btn-primary btn-lg" href="/analyze">Проаналізувати свої дані</a>
+      <a class="btn btn-lg" href="/demo">Подивитися демо</a>
+    </div>
+    <p class="meta">Інформаційна технологія на Python, відкриті дані.</p>
   </div>
-  <p class="meta">Інформаційна технологія на Python, відкриті дані.</p>
+  <figure class="intro-shot">
+    <img src="/static/shots/hero-chart.png" width="760" height="541" fetchpriority="high"
+         alt="Графік прогону PerfRadar: час test_spec у мілісекундах по 204 ревізіях markdown-it-py, медіана базового вікна, лінії τ̂ і t_alarm двох регресій, нижче накопичена сума S_t і поріг h_t">
+    <figcaption>Прогін «markdown-it-py — навмисна регресія»: ряд, медіана бази, τ̂ і t_alarm, під ним S_t і поріг h_t.</figcaption>
+  </figure>
 </section>
 
-<section class="mt-lg">
+<section class="sect">
   <h2>Проблема</h2>
-  <div class="grid grid-3">
-    <div class="card"><h3>Шумні вимірювання</h3><p class="muted">Результати бенчмарків коливаються на кілька відсотків. Прості пороги або пропускають регресії, або засипають команду хибними сповіщеннями.</p></div>
-    <div class="card"><h3>Ручна перевірка сповіщень</h3><p class="muted">Кожне сповіщення інженер перевіряє вручну. Чим більше шуму, тим більше часу йде на хибні тривоги.</p></div>
-    <div class="card"><h3>Пошук винного коміту</h3><p class="muted">Між двома вимірюваннями можуть бути десятки комітів. Без підказок доводиться робити bisect або переглядати їх по черзі.</p></div>
+  <div class="rows">
+    <div class="rows-item"><h3>Шумні вимірювання</h3><p>Результати бенчмарків коливаються на кілька відсотків. Прості пороги або пропускають регресії, або засипають команду хибними сповіщеннями.</p></div>
+    <div class="rows-item"><h3>Ручна перевірка сповіщень</h3><p>Кожне сповіщення інженер перевіряє вручну. Чим більше шуму, тим більше часу йде на хибні тривоги.</p></div>
+    <div class="rows-item"><h3>Пошук винного коміту</h3><p>Між двома вимірюваннями можуть бути десятки комітів. Без підказок доводиться робити bisect або переглядати їх по черзі.</p></div>
   </div>
 </section>
 
-<section class="mt-sm">
+<section class="sect">
   <h2>Як це працює</h2>
-  <div class="grid grid-4 steps">
-    <div class="card step"><span class="num">1</span><h3>Тести в CI</h3><p class="muted small">Бенчмарки після кожного коміту формують часовий ряд вимірювань.</p></div>
-    <div class="card step"><span class="num">2</span><h3>Робастний CUSUM</h3><p class="muted small">Відхилення від медіани базового вікна (масштаб — MAD) накопичуються. Поріг адаптується до рівня шуму ряду.</p></div>
-    <div class="card step"><span class="num">3</span><h3>Статистичне підтвердження</h3><p class="muted small">Кандидата підтверджує критерій Манна–Вітні, а ефект має перевищувати мінімальну величину.</p></div>
-    <div class="card step"><span class="num">4</span><h3>Ранжування комітів</h3><p class="muted small">Оцінка ризику R(c) = w₁T + w₂F + w₃H + w₄D з поясненням, чому коміт опинився вгорі.</p></div>
-  </div>
+  <ol class="bento">
+    <li class="tile span-5">
+      <h3>Тести в CI</h3>
+      <p>Бенчмарки після кожного коміту формують часовий ряд вимірювань.</p>
+      <img src="/static/shots/runs.png" width="820" height="231" loading="lazy" alt="Список прогонів PerfRadar: п'ять запусків GitHub Actions на форку markdown-it-py з позначкою CI/CD">
+    </li>
+    <li class="tile span-7">
+      <h3>Робастний CUSUM</h3>
+      <p>Відхилення від медіани базового вікна (масштаб — MAD) накопичуються. Поріг адаптується до рівня шуму ряду.</p>
+      <img src="/static/shots/cusum.png" width="1280" height="190" loading="lazy" alt="Накопичена сума S_t і адаптивний поріг h_t; дві вертикальні лінії позначають τ̂ і t_alarm">
+    </li>
+    <li class="tile span-5">
+      <h3>Статистичне підтвердження</h3>
+      <p>Кандидата підтверджує критерій Манна–Вітні, а ефект має перевищувати мінімальну величину.</p>
+      <img src="/static/shots/alerts.png" width="696" height="112" loading="lazy" alt="Таблиця сповіщень: τ̂, t_alarm, затримка, ефект +3.7 % і +32.3 %, p-value">
+    </li>
+    <li class="tile span-7">
+      <h3>Ранжування комітів</h3>
+      <p>Оцінка ризику R(c) = w₁T + w₂F + w₃H + w₄D з поясненням, чому коміт опинився вгорі.</p>
+      <img src="/static/shots/ranking.png" width="1280" height="358" loading="lazy" alt="Рейтинг комітів для регресії +32.3 %: коміт aab307a45c на першому місці з R(c) = 0.628 і розкладом ознак T, F, H, D">
+    </li>
+  </ol>
 </section>
 
 {% if numbers %}
-<section class="mt-sm">
-  <h2>Результати</h2>
-  <div class="grid grid-4">
-    {% for n in numbers %}
-    <div class="stat"><div class="value">{{ n.value }}</div><div class="label">{{ n.label }}</div><div class="hint">{{ n.hint }}</div></div>
-    {% endfor %}
+<section class="sect">
+  <div class="head-split">
+    <h2>Результати</h2>
+    <p class="muted">Числа автоматично беруться з <code>experiments/results/summary.json</code>. Докладніше — на сторінці <a href="/experiments">«Експерименти»</a>.</p>
   </div>
-  <p class="muted small mt-xs">Числа автоматично беруться з <code>experiments/results/summary.json</code>. Докладніше — на сторінці <a href="/experiments">«Експерименти»</a>.</p>
+  <table class="results">
+    <tbody>
+    {% for n in numbers %}
+      <tr><td class="results-value num">{{ n.value }}</td><th scope="row">{{ n.label }}</th><td class="muted">{{ n.hint }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
 </section>
 {% endif %}
 
-<section class="mt-sm" id="method">
-<h2>Про метод</h2>
-<p class="muted">PerfRadar — програмне забезпечення до магістерської роботи «Інформаційна технологія раннього виявлення регресій продуктивності програмних систем» (УжНУ, 2026).</p>
+<section id="method" class="sect">
+  <div class="head-split">
+    <h2>Про метод</h2>
+    <p class="muted">PerfRadar — програмне забезпечення до магістерської роботи «Інформаційна технологія раннього виявлення регресій продуктивності програмних систем» (УжНУ, 2026).</p>
+  </div>
 
-<div class="card">
-  <h3>1. Робастний CUSUM з адаптивним порогом</h3>
-  <p>Кожне нове значення порівнюється з медіаною <em>m</em> і масштабом <em>σ̂ = 1.4826·MAD</em> базового вікна з W «стабільних» точок:</p>
-  <div class="formula">z_t = clip(sign · (x_t − m) / σ̂, −z_clip, z_clip)<br>S_t = max(0, S_(t−1) + z_t − k)<br>h_t = h0 · (1 + λ · σ̂ / |m|)</div>
-  <p class="mt-sm">Коли <em>S_t &gt; h_t</em>, оцінка точки зміни дорівнює τ̂ = (остання точка з S = 0) + 1. Рішення відкладається до <em>t_a = max(t, τ̂ + n_confirm − 1)</em>. Сповіщення формується, лише якщо критерій Манна–Вітні дає p &lt; α і відносний ефект перевищує max(δ_min, δ_mult · шум). Після сповіщення базою стає новий рівень.</p>
-  <p class="muted small">Параметри за замовчуванням: W = {{ cfg.detector.window }}, k = {{ cfg.detector.k }}, h0 = {{ cfg.detector.h0 }}, λ = {{ cfg.detector.lam }}, n_confirm = {{ cfg.detector.n_confirm }}, α = {{ cfg.detector.alpha }}, δ_min = {{ cfg.detector.delta_min }}, δ_mult = {{ cfg.detector.delta_noise_mult }}.</p>
-</div>
+  <div class="method">
+    <div class="method-text">
+      <h3>1. Робастний CUSUM з адаптивним порогом</h3>
+      <p>Кожне нове значення порівнюється з медіаною <em>m</em> і масштабом <em>σ̂ = 1.4826·MAD</em> базового вікна з W «стабільних» точок:</p>
+      <p>Коли <em>S_t &gt; h_t</em>, оцінка точки зміни дорівнює τ̂ = (остання точка з S = 0) + 1. Рішення відкладається до <em>t_a = max(t, τ̂ + n_confirm − 1)</em>. Сповіщення формується, лише якщо критерій Манна–Вітні дає p &lt; α і відносний ефект перевищує max(δ_min, δ_mult · шум). Після сповіщення базою стає новий рівень.</p>
+    </div>
+    <div class="method-figure">
+      <div class="formula graphite">z_t = clip(sign · (x_t − m) / σ̂, −z_clip, z_clip)<br>S_t = max(0, S_(t−1) + z_t − k)<br>h_t = h0 · (1 + λ · σ̂ / |m|)</div>
+      <p class="muted small">Параметри за замовчуванням: W = {{ cfg.detector.window }}, k = {{ cfg.detector.k }}, h0 = {{ cfg.detector.h0 }}, λ = {{ cfg.detector.lam }}, n_confirm = {{ cfg.detector.n_confirm }}, α = {{ cfg.detector.alpha }}, δ_min = {{ cfg.detector.delta_min }}, δ_mult = {{ cfg.detector.delta_noise_mult }}.</p>
+    </div>
+  </div>
 
-<div class="card">
-  <h3>2. Модель ризику коміту</h3>
-  <div class="formula">R(c) = w₁·T(c) + w₂·F(c) + w₃·H(c) + w₄·D(c)</div>
-  <div class="table-wrap mt-sm"><table>
-    <thead><tr><th>Ознака</th><th>Формула</th></tr></thead>
-    <tbody>
-      <tr><td><span class="badge feature f-T">T</span> часова близькість</td><td class="mono small">exp(−|pos(c) − τ̂| / θ), θ = {{ cfg.ranker.theta }}</td></tr>
-      <tr><td><span class="badge feature f-F">F</span> структурна релевантність</td><td class="mono small">частка змінених файлів у каталогах компонента тесту; без мапінгу — {{ cfg.ranker.neutral_f }}</td></tr>
-      <tr><td><span class="badge feature f-H">H</span> історичний ризик</td><td class="mono small">max_f (reg(f) + 1) / (chg(f) + 2) — лише за даними до моменту сповіщення</td></tr>
-      <tr><td><span class="badge feature f-D">D</span> характеристики змін</td><td class="mono small">0.4·size + 0.2·spread + 0.4·patterns (цикли, алокації, синхронізація, I/O, regex/sort)</td></tr>
-    </tbody>
-  </table></div>
-  <p class="mt-sm">Ваги за замовчуванням: {% for k, v in cfg.ranker.weights.items() %}{{ k }} = {{ v }}{{ ', ' if not loop.last }}{% endfor %}. Їх можна навчити логістичною регресією на сповіщеннях із відомим винним комітом. Від'ємні коефіцієнти обнуляються, решта нормується до суми 1.</p>
-</div>
-
-<div class="card">
-  <h3>Джерела даних</h3>
-  <ul>
-    <li><a href="https://zenodo.org/records/15465568" target="_blank" rel="noopener">Mozilla Performance Dataset</a> (Zenodo 15465568, CC BY 4.0; стаття <a href="https://arxiv.org/abs/2503.16332" target="_blank" rel="noopener">arXiv:2503.16332</a>): часові ряди й сповіщення Perfherder — ранжування комітів (E4–E5).</li>
-    <li><a href="https://zenodo.org/records/20382322" target="_blank" rel="noopener">174 ряди Mozilla, розмічені інженерами</a> (Zenodo 20382322): основна оцінка виявлення (E1–E3) і покращення детектора.</li>
-    <li><a href="https://github.com/mozilla/REALISE-Performance" target="_blank" rel="noopener">mozilla/REALISE-Performance</a> (MIT): відтворення методу Perfherder і метрики TCPDBench.</li>
-    <li>Treeherder REST API, hg.mozilla.org і Bugzilla REST: коміти push, змінені файли й поле <code>regressed_by</code> (еталон винного коміту).</li>
-    <li><a href="https://zenodo.org/records/5138516" target="_blank" rel="noopener">MongoDB Performance Test Result Dataset</a> (Zenodo 5138516, CC BY 4.0): 4 050 рядів CI MongoDB з розміткою інженерів — зовнішня валідація.</li>
-    <li><a href="https://github.com/executablebooks/markdown-it-py" target="_blank" rel="noopener">executablebooks/markdown-it-py</a> (MIT): форк із workflow PerfRadar на self-hosted runner — проби CI/CD на реальній історії з 206 комітів (у «Прогонах» з позначкою CI/CD).</li>
-    <li>Синтетичні ряди з відомими точками зміни: калібрування детектора й чутливість (E2).</li>
-    <li>Демо-репозиторій <code>textkit</code> із трьома навмисними регресіями: перевірка в CI (E6).</li>
-  </ul>
-</div>
+  <div class="method method-alt">
+    <div class="method-text">
+      <h3>2. Модель ризику коміту</h3>
+      <div class="formula graphite">R(c) = w₁·T(c) + w₂·F(c) + w₃·H(c) + w₄·D(c)</div>
+      <p>Ваги за замовчуванням: {% for k, v in cfg.ranker.weights.items() %}{{ k }} = {{ v }}{{ ', ' if not loop.last }}{% endfor %}. Їх можна навчити логістичною регресією на сповіщеннях із відомим винним комітом. Від'ємні коефіцієнти обнуляються, решта нормується до суми 1.</p>
+    </div>
+    <div class="method-figure table-wrap"><table>
+      <thead><tr><th>Ознака</th><th>Формула</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge feature f-T">T</span> часова близькість</td><td class="mono small">exp(−|pos(c) − τ̂| / θ), θ = {{ cfg.ranker.theta }}</td></tr>
+        <tr><td><span class="badge feature f-F">F</span> структурна релевантність</td><td class="mono small">частка змінених файлів у каталогах компонента тесту; без мапінгу — {{ cfg.ranker.neutral_f }}</td></tr>
+        <tr><td><span class="badge feature f-H">H</span> історичний ризик</td><td class="mono small">max_f (reg(f) + 1) / (chg(f) + 2) — лише за даними до моменту сповіщення</td></tr>
+        <tr><td><span class="badge feature f-D">D</span> характеристики змін</td><td class="mono small">0.4·size + 0.2·spread + 0.4·patterns (цикли, алокації, синхронізація, I/O, regex/sort)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
 </section>
 
-<section class="mt-sm">
-  <h2>Інтеграція в CI</h2>
-  <p class="muted">Крок для GitHub Actions: запустити бенчмарки, додати результат до історії й перевірити її. Якщо є регресія, збірка падає, а звіт зберігається як артефакт. Повний шаблон для self-hosted runner — <code>ci/github-actions/perfradar.yml</code>: він накопичує історію в гілці <code>perf-history</code> і робить запуск червоним лише через нові регресії, а відомі показує окремо в Summary.</p>
+<section class="sect">
+  <h2>Джерела даних</h2>
+  <ul class="index">
+    <li><span class="index-name"><a href="https://zenodo.org/records/15465568" target="_blank" rel="noopener">Mozilla Performance Dataset</a></span><span>(Zenodo 15465568, CC BY 4.0; стаття <a href="https://arxiv.org/abs/2503.16332" target="_blank" rel="noopener">arXiv:2503.16332</a>): часові ряди й сповіщення Perfherder — ранжування комітів (E4–E5).</span></li>
+    <li><span class="index-name"><a href="https://zenodo.org/records/20382322" target="_blank" rel="noopener">174 ряди Mozilla, розмічені інженерами</a></span><span>(Zenodo 20382322): основна оцінка виявлення (E1–E3) і покращення детектора.</span></li>
+    <li><span class="index-name"><a href="https://github.com/mozilla/REALISE-Performance" target="_blank" rel="noopener">mozilla/REALISE-Performance</a></span><span>(MIT): відтворення методу Perfherder і метрики TCPDBench.</span></li>
+    <li><span class="index-name">Treeherder REST API, hg.mozilla.org і Bugzilla REST</span><span>коміти push, змінені файли й поле <code>regressed_by</code> (еталон винного коміту).</span></li>
+    <li><span class="index-name"><a href="https://zenodo.org/records/5138516" target="_blank" rel="noopener">MongoDB Performance Test Result Dataset</a></span><span>(Zenodo 5138516, CC BY 4.0): 4 050 рядів CI MongoDB з розміткою інженерів — зовнішня валідація.</span></li>
+    <li><span class="index-name"><a href="https://github.com/executablebooks/markdown-it-py" target="_blank" rel="noopener">executablebooks/markdown-it-py</a></span><span>(MIT): форк із workflow PerfRadar на self-hosted runner — проби CI/CD на реальній історії з 206 комітів (у «Прогонах» з позначкою CI/CD).</span></li>
+    <li><span class="index-name">Синтетичні ряди з відомими точками зміни</span><span>калібрування детектора й чутливість (E2).</span></li>
+    <li><span class="index-name">Демо-репозиторій <code>textkit</code> із трьома навмисними регресіями</span><span>перевірка в CI (E6).</span></li>
+  </ul>
+</section>
+
+<section class="sect ci">
+  <div class="ci-text">
+    <h2>Інтеграція в CI</h2>
+    <p>Крок для GitHub Actions: запустити бенчмарки, додати результат до історії й перевірити її. Якщо є регресія, збірка падає, а звіт зберігається як артефакт. Повний шаблон для self-hosted runner — <code>ci/github-actions/perfradar.yml</code>: він накопичує історію в гілці <code>perf-history</code> і робить запуск червоним лише через нові регресії, а відомі показує окремо в Summary.</p>
+  </div>
   <div class="code-wrap">
     <button class="btn btn-sm copy" type="button" data-copy="ci-yaml">Копіювати</button>
 <pre class="code" id="ci-yaml">- name: Benchmarks

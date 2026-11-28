@@ -1,10 +1,32 @@
 {% extends "base.html.j2" %}
 {% block title %}Експерименти — PerfRadar{% endblock %}
 {% block content %}
-<h1>Експерименти</h1>
-<p class="muted">Результати для розділу 3 роботи. Тут показано лише те, що збережено в <code>experiments/results/</code>. Параметри всіх методів підібрано лише на навчальній частині.</p>
+<div class="page-head">
+  <div><h1>Експерименти</h1>
+  <p class="lead">Результати для розділу 3 роботи. Тут показано лише те, що збережено в <code>experiments/results/</code>. Параметри всіх методів підібрано лише на навчальній частині.</p></div>
+</div>
 
-<div class="card">
+{% set toc = [
+  ('e1', 'e1', 'E1–E3. Виявлення'),
+  ('e2', 'e2', 'E2. Чутливість'),
+  ('e4_mozilla', 'e4-mozilla', 'Ранжування: Mozilla'),
+  ('e4_demo', 'e4-demo', 'Ранжування: демо'),
+  ('improve_cv', 'improve-cv', 'Покращення: CV'),
+  ('improve_final', 'improve-final', 'Покращення: тест'),
+  ('r1', 'r1', 'R1. Ширше вікно'),
+  ('mongodb_transfer', 'mongodb-transfer', 'MongoDB: перенесення'),
+  ('mongodb_within', 'mongodb-within', 'MongoDB: підгонка'),
+] %}
+<div class="with-toc">
+<nav class="toc" aria-label="Зміст експериментів">
+  <p class="toc-title">Зміст</p>
+  <ol>
+    <li><a href="#rerun">Перезапуск</a></li>
+    {% for key, anchor, label in toc %}{% if summary.get(key) %}<li><a href="#{{ anchor }}">{{ label }}</a></li>{% endif %}{% endfor %}
+  </ol>
+</nav>
+<div>
+<div class="card" id="rerun">
   <h2>Перезапуск</h2>
   <div class="row">
     <button class="btn" hx-post="/experiments/detection" hx-target="#job" hx-swap="innerHTML">E1–E3: виявлення</button>
@@ -17,7 +39,7 @@
 
 {% set e1 = summary.get('e1') %}
 {% if e1 %}
-<div class="card">
+<div class="card" id="e1">
   <h2>Таблиця 1. Виявлення (E1)</h2>
   <p class="muted small">{{ e1.meta.n_test }} тестових рядів Mozilla з {{ e1.meta.n_train + e1.meta.n_test }}, {{ e1.meta.truth_points_test }} еталонних точок. Допуск M = {{ e1.meta.margin }}, seed {{ e1.meta.seed }}. Еталон — {{ e1.meta.truth }}.</p>
   <div class="table-wrap"><table>
@@ -40,7 +62,7 @@
 {% endif %}
 
 {% if summary.get('e2') %}
-<div class="card">
+<div class="card" id="e2">
   <h2>E2. Чутливість до величини регресії та шуму</h2>
   {% if e2_png %}<img src="/results/e2_sensitivity.png" alt="F1 і затримка залежно від величини регресії" class="figure-img">{% endif %}
   <div class="table-wrap"><table>
@@ -53,7 +75,7 @@
 {% for key, title in [('e4_mozilla', 'Mozilla'), ('e4_demo', 'демо-репозиторій')] %}
 {% set e4 = summary.get(key) %}
 {% if e4 %}
-<div class="card">
+<div class="card" id="{{ key | replace('_', '-') }}">
   <h2>Таблиця 2. Ранжування комітів ({{ title }})</h2>
   <p class="muted small">{% if e4.meta.n_train_with_culprit %}Хронологічне розбиття. Навчання: {{ e4.meta.n_train_with_culprit }} сповіщень, тест: {{ e4.meta.n_test_with_culprit }} сповіщень із відомим винним комітом у вікні кандидатів. Медіана кандидатів: {{ e4.meta.median_candidates_test }}, частка комітів винного бага серед кандидатів: {{ (100 * e4.meta.mean_culprit_share_test) | round | int }} %.{% else %}Без навчання (ваги за замовчуванням), {{ e4.meta.n_test_with_culprit }} сповіщень — ілюстрація, а не статистична оцінка.{% endif %}</p>
   <div class="table-wrap"><table>
@@ -71,7 +93,7 @@
 
 {% set icv = summary.get('improve_cv') %}
 {% if icv %}
-<div class="card">
+<div class="card" id="improve-cv">
   <h2>Покращення детектора: крос-валідація (лише навчальна половина)</h2>
   <p class="muted small">{{ icv.meta.n_train_series }} рядів, {{ icv.meta.cv }}. Параметри обираються на одній половині фолду й оцінюються на іншій. Тестову половину E1 тут не використано.</p>
   <div class="table-wrap"><table>
@@ -83,7 +105,7 @@
 
 {% set ifn = summary.get('improve_final') %}
 {% if ifn %}
-<div class="card">
+<div class="card" id="improve-final">
   <h2>Покращення детектора: фінальний тест</h2>
   <p class="muted small">Один запуск на тестовій половині E1 ({{ ifn.meta.n_test_series }} рядів). Найкращий варіант за CV — {{ ifn.meta.best_variant_by_cv }}. У дужках — 95 % бутстреп-інтервали; якщо інтервал різниці містить 0, різниця не значуща.</p>
   <div class="table-wrap"><table>
@@ -97,7 +119,7 @@
 
 {% set r1 = summary.get('r1') %}
 {% if r1 %}
-<div class="card">
+<div class="card" id="r1">
   <h2>R1. Ранжування при ширшому вікні кандидатів</h2>
   <p class="muted small">{{ r1.meta.note }}</p>
   <div class="table-wrap"><table>
@@ -110,7 +132,7 @@
 {% for key, title in [('mongodb_transfer', 'MongoDB: перенесення параметрів з Mozilla без підгонки'), ('mongodb_within', 'MongoDB: підгонка на MongoDB проти перенесення')] %}
 {% set mg = summary.get(key) %}
 {% if mg %}
-<div class="card">
+<div class="card" id="{{ key | replace('_', '-') }}">
   <h2>{{ title }}</h2>
   <p class="muted small">Зовнішня валідація на наборі MongoDB (Zenodo 5138516). Еталон — точки зміни, які інженери MongoDB розмітили як справжні. Сповіщення біля нерозмічених точок не рахуються. M = 5.</p>
   <div class="table-wrap"><table>
@@ -122,6 +144,8 @@
 {% endfor %}
 
 {% if not summary %}
-<div class="card"><p>Результатів експериментів ще немає. Запустіть їх кнопками вище або командою <code>perfradar experiment detection</code>.</p></div>
+<div class="panel"><p>Результатів експериментів ще немає. Запустіть їх кнопками вище або командою <code>perfradar experiment detection</code>.</p></div>
 {% endif %}
+</div>
+</div>
 {% endblock %}
