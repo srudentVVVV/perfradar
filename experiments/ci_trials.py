@@ -3,13 +3,13 @@
 Collects the `perfradar-report` artifacts of the GitHub Actions runs (workflow
 `ci/github-actions/perfradar.yml`, self-hosted runner) into experiments/results/:
 
-  ci_markdown_it.json          trials, alerts with suspected commits, chart data (shown on /ci)
+  ci_markdown_it.json          trials, alerts with suspected commits, chart data
   ci_markdown_it_history.csv   the full benchmark history after the last trial
   ci_markdown_it_report.html   PerfRadar HTML report of the last trial
   ci_markdown_it/<trial>.json  report.json of every trial (archive)
 
-and, with --tag-db, marks the matching runs in the local database (params.ci_trial) so that
-/runs shows them with a "CI/CD" badge.
+and, with --tag-db, marks the matching runs in the local database (params.ci_trial and a
+readable input name) so that /runs shows them as examples with a "CI/CD" badge.
 
     python experiments/ci_trials.py --artifacts ~/Downloads [--tag-db]
 """
@@ -261,7 +261,10 @@ def tag_db(db: Path, result: dict) -> int:
             continue
         params = json.loads(row[0] or "{}")
         params["ci_trial"] = t["title"]
-        con.execute("UPDATE runs SET params = ? WHERE id = ?", (json.dumps(params), rid))
+        con.execute(
+            "UPDATE runs SET params = ?, input_name = ? WHERE id = ?",
+            (json.dumps(params), f"markdown-it-py — {t['title'].lower()}", rid),
+        )
         n += 1
     con.commit()
     con.close()
