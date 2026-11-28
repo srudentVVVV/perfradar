@@ -3,7 +3,7 @@
 Every run is a REAL analysis of real data already in the DB (MongoDB, Mozilla, synthetic series),
 the CI demo repository and the bundled example. Only ``created_at`` is set artificially, spread
 over a date range so the list looks like a project history. Such runs are marked with
-``params.showcase = true`` and the input name starts with "Демо · ", and the UI labels them.
+``params.showcase = true``; the UI labels them "тестування".
 
 Usage: python experiments/seed_showcase.py [--n 40] [--start 2026-11-20] [--end 2026-11-28]
        python experiments/seed_showcase.py --remove      # delete all showcase runs
@@ -27,7 +27,7 @@ from perfradar.storage import db, repo
 
 DEMO = PROJECT_ROOT / "demo"
 EX = PROJECT_ROOT / "examples"
-PREFIX = "Демо · "
+PREFIX = ""
 
 
 def _series_data(conn, sid: str) -> SeriesData:
