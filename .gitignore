@@ -228,3 +228,7 @@ data/
 *.db-journal
 report.html
 /demo/workdir/
+
+# Local agent tooling (not part of the project)
+.agents/skills/hallmark/
+skills-lock.json
