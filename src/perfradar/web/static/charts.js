@@ -61,7 +61,8 @@
       layout.yaxis.domain = [0.38, 1];
       layout.xaxis.anchor = "y2";
       layout.yaxis2 = { domain: [0, 0.28], gridcolor: cssVar("--border"), title: { text: "S_t, h_t" }, rangemode: "tozero" };
-      layout.margin.b = 48;
+      layout.margin.b = 64;
+      layout.legend.y = -0.28;
     }
     Plotly.newPlot(el, traces, layout, { responsive: true, displaylogo: false,
       modeBarButtonsToRemove: ["lasso2d", "select2d"] });

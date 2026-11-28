@@ -111,6 +111,20 @@ def ingest_mozilla(
         typer.echo(f"{k}: {v}")
 
 
+@ingest_app.command("mongodb")
+def ingest_mongodb(
+    root: Path = typer.Option(
+        None, help="Розпакований mongodb_performance_results (Zenodo 5138516)"
+    ),
+    limit: int = typer.Option(None, help="Обмежити кількість рядів"),
+) -> None:
+    """Завантажити ряди MongoDB з розміткою інженерів (true/false positive)."""
+    from perfradar import service
+
+    for k, v in service.ingest_mongodb(root, limit).items():
+        typer.echo(f"{k}: {v}")
+
+
 @ingest_app.command("synthetic")
 def ingest_synthetic(n_series: int = 200, seed: int = 42) -> None:
     """Згенерувати синтетичні ряди з відомими регресіями."""

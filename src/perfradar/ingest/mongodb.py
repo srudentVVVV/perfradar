@@ -191,3 +191,52 @@ def load_cache(path: Path) -> tuple[list[MongoSeries], dict]:
         for d in data["series"]
     ]
     return out, data["stats"]
+
+
+def ingest_db(conn, series: list[MongoSeries], limit: int | None = None) -> int:
+    """Store selected series in the PerfRadar DB (source "mongodb") with triage labels as
+    annotations: kind ``true_positive`` / ``false_positive`` (annotator ``mongodb-triage``)."""
+    from perfradar.models import Measurement, Series
+    from perfradar.storage import repo
+
+    repo.delete_series_by_source(conn, "mongodb")
+    n = 0
+    for s in series[:limit] if limit else series:
+        p, v, t, te, m, a = s.key
+        repo.upsert_series(
+            conn,
+            Series(
+                id=s.sid,
+                name=f"{te} · {m} ({v})",
+                source="mongodb",
+                unit=None,
+                higher_is_worse=s.higher_is_worse,
+                component=t,
+                meta={
+                    "project": p,
+                    "variant": v,
+                    "task": t,
+                    "test": te,
+                    "measurement": m,
+                    "args": a,
+                    "annotated": bool(s.truth),
+                },
+            ),
+        )
+        repo.replace_measurements(
+            conn,
+            s.sid,
+            [
+                Measurement(s.sid, i, s.commits[i] or None, None, val)
+                for i, val in enumerate(s.values)
+            ],
+        )
+        repo.add_annotations(
+            conn,
+            s.sid,
+            [(i, "mongodb-triage", "true_positive") for i in s.truth]
+            + [(i, "mongodb-triage", "false_positive") for i in s.false_cp],
+        )
+        n += 1
+    conn.commit()
+    return n

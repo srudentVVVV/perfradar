@@ -24,7 +24,7 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for theme in ("light", "dark"):
+        for theme in ("light",):
             ctx = browser.new_context(viewport={"width": 1280, "height": 900}, color_scheme=theme)
             page = ctx.new_page()
 

@@ -14,10 +14,14 @@ def client(tmp_path):
 
 
 def test_pages_render(client):
-    for url in ["/", "/analyze", "/runs", "/series", "/experiments", "/about", "/docs"]:
+    for url in ["/", "/analyze", "/runs", "/series", "/experiments", "/docs"]:
         r = client.get(url)
         assert r.status_code == 200, url
-    assert "PerfRadar" in client.get("/").text
+    home = client.get("/").text
+    assert "PerfRadar" in home and 'id="method"' in home and "R(c) = w₁·T" in home
+    assert "theme-toggle" not in home and 'href="/docs"' not in home
+    r = client.get("/about", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/#method"
 
 
 def test_analyze_upload_flow(client):

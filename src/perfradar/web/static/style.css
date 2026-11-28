@@ -32,68 +32,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1115;
-    --surface: #171a21;
-    --surface-2: #1e222b;
-    --text: #e7e9ee;
-    --muted: #9aa3b2;
-    --border: #2b313c;
-    --accent: #7c9cff;
-    --accent-ink: #0f1115;
-    --accent-soft: #1d2640;
-    --danger: #ff7b6e;
-    --danger-soft: #3a1d1a;
-    --ok: #5fd39a;
-    --ok-soft: #173225;
-    --warn: #f2b84b;
-    --warn-soft: #362a12;
-    --f-T: #7c9cff;
-    --f-F: #b58cff;
-    --f-H: #ff9f5a;
-    --f-D: #4fd1c1;
-    --chart-value: #9aa3b2;
-    --chart-median: #7c9cff;
-    --chart-tau: #ff9f5a;
-    --chart-alarm: #ff7b6e;
-    --chart-s: #7c9cff;
-    --chart-h: #ff7b6e;
-    --shadow: none;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0f1115;
-  --surface: #171a21;
-  --surface-2: #1e222b;
-  --text: #e7e9ee;
-  --muted: #9aa3b2;
-  --border: #2b313c;
-  --accent: #7c9cff;
-  --accent-ink: #0f1115;
-  --accent-soft: #1d2640;
-  --danger: #ff7b6e;
-  --danger-soft: #3a1d1a;
-  --ok: #5fd39a;
-  --ok-soft: #173225;
-  --warn: #f2b84b;
-  --warn-soft: #362a12;
-  --f-T: #7c9cff;
-  --f-F: #b58cff;
-  --f-H: #ff9f5a;
-  --f-D: #4fd1c1;
-  --chart-value: #9aa3b2;
-  --chart-median: #7c9cff;
-  --chart-tau: #ff9f5a;
-  --chart-alarm: #ff7b6e;
-  --chart-s: #7c9cff;
-  --chart-h: #ff7b6e;
-  --shadow: none;
-  color-scheme: dark;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -128,10 +66,6 @@ p { margin: 0 0 1em; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; align-items: center; }
 .nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; font-size: 0.95rem; }
 .nav a:hover, .nav a.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
-.theme-toggle {
-  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-  border-radius: 8px; padding: 5px 9px; cursor: pointer; font: inherit; font-size: 0.9rem;
-}
 
 main { padding: 28px 0 56px; }
 .site-footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.875rem; }
@@ -248,7 +182,7 @@ pre.code {
   th, td { padding: 6px 6px; }
 }
 @media print {
-  .site-header, .theme-toggle, .no-print { display: none !important; }
+  .site-header, .no-print { display: none !important; }
   body { background: #fff; }
   .card { box-shadow: none; break-inside: avoid; }
 }

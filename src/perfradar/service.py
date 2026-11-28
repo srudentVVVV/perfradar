@@ -502,6 +502,25 @@ def ingest_mozilla(
     return out
 
 
+def ingest_mongodb(
+    root: str | Path | None = None, limit: int | None = None, conn: sqlite3.Connection | None = None
+) -> dict[str, int]:
+    """MongoDB Performance Test Result Dataset (Zenodo 5138516) -> DB, source "mongodb"."""
+    from perfradar.config import data_dir
+    from perfradar.ingest import mongodb
+
+    conn = _conn(conn)
+    cache = data_dir() / "mongodb" / "selected.json.gz"
+    if root is None and cache.exists():
+        series, stats = mongodb.load_cache(cache)
+    else:
+        series, stats = mongodb.build(
+            Path(root) if root else data_dir() / "mongodb" / "mongodb_performance_results"
+        )
+        mongodb.save_cache(cache, series, stats)
+    return {"mongodb_series": mongodb.ingest_db(conn, series, limit), **stats}
+
+
 # ------------------------------------------------------------------ series view
 
 
@@ -521,7 +540,7 @@ def detect_series(
     x = np.array([m.value for m in repo.get_measurements(conn, series_id)], dtype=float)
     cfg = load_config(overrides=overrides)
     hiw = s.higher_is_worse
-    two = s.source == "mozilla"
+    two = s.source in ("mozilla", "mongodb")
     det_cfg = cfg.detector.model_copy(update={"two_sided": two or cfg.detector.two_sided})
     alerts, trace = RobustCusumDetector(det_cfg, higher_is_worse=hiw, series_id=series_id).detect(
         x, return_trace=True

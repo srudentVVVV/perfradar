@@ -30,6 +30,7 @@ from perfradar.storage import db, repo
 log = logging.getLogger(__name__)
 
 HERE = Path(__file__).resolve().parent
+POSITIVE_KINDS = {"mean", "mean_variance", "true_positive"}
 EXAMPLES = PROJECT_ROOT / "examples"
 RESULTS = PROJECT_ROOT / "experiments" / "results"
 MAX_UPLOAD = 20 * 1024 * 1024
@@ -190,7 +191,11 @@ def create_app(db_path: str | None = None) -> FastAPI:
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def landing(request: Request):
         return page(
-            request, "landing.html.j2", numbers=landing_numbers(load_summary()), active="home"
+            request,
+            "landing.html.j2",
+            numbers=landing_numbers(load_summary()),
+            cfg=load_config(),
+            active="home",
         )
 
     @app.get("/analyze", response_class=HTMLResponse, include_in_schema=False)
@@ -312,18 +317,19 @@ def create_app(db_path: str | None = None) -> FastAPI:
             raise HTTPException(404, "Ряд не знайдено")
         values = [m.value for m in repo.get_measurements(c, series_id)]
         ann = repo.get_annotations(c, series_id)
+        pos = sorted({a[0] for a in ann if 0 <= a[0] < len(values) and a[2] in POSITIVE_KINDS})
+        neg = sorted({a[0] for a in ann if 0 <= a[0] < len(values) and a[2] == "false_positive"})
+        marks = []
+        if pos:
+            marks.append({"x": pos, "name": "Розмітка: зміна", "symbol": "triangle-up"})
+        if neg:
+            marks.append(
+                {"x": neg, "name": "Розмітка: хибна", "symbol": "circle-open", "color": "#6b7280"}
+            )
         chart = {
             "values": values,
             "y_title": f"Значення{', ' + s.unit if s.unit else ''}",
-            "marks": [
-                {
-                    "x": sorted({a[0] for a in ann if 0 <= a[0] < len(values)}),
-                    "name": "Розмітка",
-                    "symbol": "triangle-up",
-                }
-            ]
-            if ann
-            else [],
+            "marks": marks,
         }
         return page(
             request,
@@ -361,9 +367,9 @@ def create_app(db_path: str | None = None) -> FastAPI:
             raise HTTPException(404)
         return FileResponse(p)
 
-    @app.get("/about", response_class=HTMLResponse, include_in_schema=False)
-    def about(request: Request):
-        return page(request, "about.html.j2", cfg=load_config())
+    @app.get("/about", include_in_schema=False)
+    def about():
+        return RedirectResponse("/#method", status_code=301)
 
     # ------------------------------------------------------------ helpers
 
@@ -516,7 +522,9 @@ def _compare_chart(d: dict) -> str:
                     "symbol": "x" if m != "robust_cusum" else "diamond",
                 }
             )
-    ann = sorted({a[0] for a in d["annotations"] if 0 <= a[0] < len(d["values"])})
+    ann = sorted(
+        {a[0] for a in d["annotations"] if 0 <= a[0] < len(d["values"]) and a[2] in POSITIVE_KINDS}
+    )
     if ann:
         marks.append({"x": ann, "name": "Розмітка", "symbol": "triangle-up", "color": "#6b7280"})
     spec = {
