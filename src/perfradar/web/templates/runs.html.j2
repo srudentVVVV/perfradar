@@ -9,7 +9,7 @@
   {% for r in runs %}
     <tr>
       <td style="white-space:nowrap"><a href="/runs/{{ r.id }}">{{ r.created_at[:16] | replace('T', ' ') }}</a></td>
-      <td>{{ r.input_name or '—' }}{% if r.params.demo %} <span class="badge accent">демо</span>{% endif %}{% if r.params.showcase %} <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно (experiments/seed_showcase.py)">тестування</span>{% endif %}</td>
+      <td>{{ r.input_name or '—' }}{% if r.params.demo %} <span class="badge accent">демо</span>{% endif %}{% if r.params.showcase %} <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span>{% endif %}</td>
       <td class="num">{{ r.summary.n_series or 0 }}</td>
       <td class="num">{{ r.summary.n_points or 0 }}</td>
       <td class="num">{% if r.summary.n_alerts %}<span class="badge danger">{{ r.summary.n_alerts }}</span>{% else %}<span class="badge ok">0</span>{% endif %}</td>
