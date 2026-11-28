@@ -170,23 +170,76 @@ def seed(conn, n: int, start: datetime, end: datetime, seed: int = 42) -> list[s
     return created
 
 
+def evening_schedule(
+    n: int, start: datetime, end: datetime, seed: int = 7, now: datetime | None = None
+) -> list[datetime]:
+    """n timestamps between 19:00 and 23:59: 1-3 runs on some weekdays (others skipped),
+    all remaining runs on weekends; never in the future."""
+    rng = np.random.default_rng(seed)
+    now = now or datetime.now(UTC)
+    days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
+    days = [d for d in days if d.replace(hour=23, minute=59) <= now]
+    weekdays = [d for d in days if d.weekday() < 5]
+    weekends = [d for d in days if d.weekday() >= 5]
+    if not weekends:
+        raise ValueError("no complete weekend evenings in the range")
+    per_day: dict[datetime, int] = {}
+    for d in weekdays:
+        if rng.random() < 0.3:  # skip some weekdays
+            continue
+        per_day[d] = int(rng.integers(1, 4))
+    while sum(per_day.values()) >= n:  # keep the majority for weekends
+        d = max(per_day, key=per_day.get)
+        per_day[d] -= 1
+        if per_day[d] == 0:
+            del per_day[d]
+    rest = n - sum(per_day.values())
+    split = rng.multinomial(rest, [1 / len(weekends)] * len(weekends))
+    for d, k in zip(weekends, split, strict=True):
+        per_day[d] = per_day.get(d, 0) + int(k)
+    out = []
+    for d, k in per_day.items():
+        secs = sorted(rng.uniform(0, 5 * 3600 - 60, k))
+        out += [
+            d.replace(hour=19, minute=0, second=0, microsecond=0) + timedelta(seconds=float(x))
+            for x in secs
+        ]
+    return sorted(out)
+
+
+def redate_all(conn, start: datetime, end: datetime) -> None:
+    """Move ALL runs (keeping their relative order) onto the evening/weekend schedule."""
+    runs = sorted(repo.list_runs(conn, "analyze", 100000), key=lambda r: r["created_at"])
+    stamps = evening_schedule(len(runs), start, end)
+    for r, t in zip(runs, stamps, strict=True):
+        conn.execute("UPDATE runs SET created_at = ? WHERE id = ?", (t.isoformat(), r["id"]))
+    conn.commit()
+    for r, t in zip(runs, stamps, strict=True):
+        print(f"{t:%a %Y-%m-%d %H:%M}  {r['input_name']}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--start", default="2026-11-20")
     ap.add_argument("--end", default="2026-11-28")
     ap.add_argument("--remove", action="store_true")
+    ap.add_argument("--redate", action="store_true", help="only move all runs to evenings")
     ap.add_argument("--db", default=None)
     a = ap.parse_args()
     conn = db.connect(a.db)
+    start = datetime.fromisoformat(a.start).replace(tzinfo=UTC)
+    end = datetime.fromisoformat(a.end).replace(tzinfo=UTC)
+    if a.redate:
+        redate_all(conn, start, end)
+        return
     removed = remove(conn)
     if removed:
         print(f"removed {removed} previous showcase runs")
     if a.remove:
         return
-    start = datetime.fromisoformat(a.start).replace(hour=8, tzinfo=UTC)
-    end = datetime.fromisoformat(a.end).replace(hour=12, tzinfo=UTC)
-    ids = seed(conn, a.n, start, end)
+    ids = seed(conn, a.n, start.replace(hour=8), end.replace(hour=12))
+    redate_all(conn, start, end)
     print(f"{len(ids)} showcase runs created")
 
 
