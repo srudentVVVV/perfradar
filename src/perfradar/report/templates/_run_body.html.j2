@@ -33,7 +33,7 @@
 {% for s in vm.series %}
 <section class="card" id="s-{{ loop.index0 }}-{{ s.name | replace(' ', '_') }}">
   <div class="row" style="margin-bottom:8px">
-    <h2 style="margin:0">{{ s.name }}</h2>
+    <h2 class="m-0">{{ s.name }}</h2>
     {% if s.alerts %}<span class="badge danger">{{ s.alerts | length }} сповіщ.</span>{% else %}<span class="badge ok">без регресій</span>{% endif %}
     <span class="badge">{{ s.n }} точок</span>
     <span class="badge">{{ 'більше — гірше' if s.higher_is_worse else 'менше — гірше' }}</span>
@@ -41,7 +41,7 @@
   <div class="chart" data-chart='{{ s.chart }}'></div>
 
   {% for a in s.alerts %}
-  <div style="margin-top:18px">
+  <div class="mt-md">
     <h3>Сповіщення {{ loop.index }}: {{ '%+.1f' % a.effect_pct }} % від точки {{ a.tau }} <span class="muted small">(підтверджено на {{ a.t_alarm }}, затримка {{ a.delay }}, p = {{ a.p_value | pval }})</span></h3>
     {% if a.ranking %}
     <p class="muted small">Кандидатів у вікні: {{ a.n_candidates }}. Показано топ-{{ a.ranking | length }} за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
@@ -53,7 +53,7 @@
           <td class="num">{{ r.rank }}</td>
           <td class="mono">{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.short }}</a>{% else %}{{ r.short }}{% endif %}<div class="files">{{ r.timestamp }}</div></td>
           <td class="commit-msg">{{ r.message }}
-            <div class="files">{{ r.author }} · {{ r.lines }} · {{ r.files | join(', ') }}{% if r.n_files > 4 %} … ще {{ r.n_files - 4 }}{% endif %}</div>
+            <div class="files">{{ r.author }}, {{ r.lines }}<br>{{ r.files | join(', ') }}{% if r.n_files > 4 %} … ще {{ r.n_files - 4 }}{% endif %}</div>
             <div class="why">Чому: {{ r.why }}</div></td>
           <td class="num"><strong>{{ r.score | fmt(3) }}</strong></td>
           <td><div class="fbars">

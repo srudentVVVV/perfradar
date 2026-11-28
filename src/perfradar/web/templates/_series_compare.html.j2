@@ -1,6 +1,6 @@
 <div class="card">
   <div class="chart" data-chart='{{ chart }}'></div>
-  <p class="muted small" style="margin-top:8px">Вертикальні лінії — τ̂ і t_alarm робастного CUSUM. Маркери — моменти сповіщень кожного методу. Трикутники — розмітка експертів, якщо вона є.{% if d.series.source == 'mozilla' %} Для рядів Mozilla методи працюють в обидва боки, бо експерти розмічали будь-які зміни рівня.{% endif %}</p>
+  <p class="muted small mt-xs">Вертикальні лінії — τ̂ і t_alarm робастного CUSUM. Маркери — моменти сповіщень кожного методу. Трикутники — розмітка експертів, якщо вона є.{% if d.series.source == 'mozilla' %} Для рядів Mozilla методи працюють в обидва боки, бо експерти розмічали будь-які зміни рівня.{% endif %}</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Метод</th><th class="num">Сповіщень</th><th>Моменти сповіщень (t_alarm)</th></tr></thead>
     <tbody>

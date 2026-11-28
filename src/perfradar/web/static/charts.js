@@ -1,8 +1,27 @@
 /* PerfRadar charts (Plotly). Shared by the web UI and the self-contained HTML report.
    A chart container: <div class="chart" data-chart='{...spec...}'></div> */
 (function () {
+  // Tokens are OKLCH, which Plotly cannot parse: paint the colour on a 1px canvas and read it back as rgba().
+  var ctx = null, cache = {};
+  function toRgb(value) {
+    if (cache[value]) return cache[value];
+    try {
+      ctx = ctx || document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = "rgba(0,0,0,0)";
+      ctx.fillStyle = value;
+      ctx.fillRect(0, 0, 1, 1);
+      var d = ctx.getImageData(0, 0, 1, 1).data;
+      cache[value] = "rgba(" + d[0] + "," + d[1] + "," + d[2] + "," + (d[3] / 255).toFixed(3) + ")";
+    } catch (e) {
+      cache[value] = value;
+    }
+    return cache[value];
+  }
+
   function cssVar(name) {
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888";
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v ? toRgb(v) : "rgb(136,136,136)";
   }
 
   function layoutBase(spec) {
@@ -10,7 +29,7 @@
     return {
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
-      font: { color: text, size: 12 },
+      font: { color: text, size: 12, family: getComputedStyle(document.body).fontFamily },
       margin: { l: 56, r: 12, t: 12, b: 40 },
       legend: { orientation: "h", y: -0.16, font: { color: muted } },
       hovermode: "x unified",

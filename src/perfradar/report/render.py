@@ -151,11 +151,20 @@ def _pval(v):
     return f"{v:.2e}" if v < 1e-3 else f"{v:.3f}"
 
 
+def report_css() -> str:
+    """The web stylesheet for the self-contained report: tokens.css and base.css are inlined
+    in place of style.css's @import lines."""
+    parts = [(STATIC / name).read_text(encoding="utf-8") for name in ("tokens.css", "base.css")]
+    style = (STATIC / "style.css").read_text(encoding="utf-8")
+    style = "\n".join(ln for ln in style.splitlines() if not ln.startswith("@import"))
+    return "\n".join([*parts, style])
+
+
 def render_html(res: AnalysisResult) -> str:
     env = _env()
     return env.get_template("report.html.j2").render(
         vm=view_model(res),
-        css=(STATIC / "style.css").read_text(encoding="utf-8"),
+        css=report_css(),
         charts_js=(STATIC / "charts.js").read_text(encoding="utf-8"),
         plotly_cdn=PLOTLY_CDN,
     )

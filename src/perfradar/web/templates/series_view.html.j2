@@ -12,7 +12,7 @@
 <div id="compare">
   <div class="card">
     <div class="chart" data-chart='{{ chart }}'></div>
-    <div class="row" style="margin-top:12px">
+    <div class="row mt-sm">
       <button class="btn btn-primary" hx-get="/series/{{ s.id | urlencode }}/detect" hx-target="#compare" hx-swap="innerHTML" hx-indicator="#ind">Запустити детектор</button>
       <span id="ind" class="htmx-indicator muted small"><span class="spinner"></span> обчислюю…</span>
       <span class="muted small">Порівняння робастного CUSUM, порогового правила, t-тесту Perfherder і PELT на цьому ряді.</span>

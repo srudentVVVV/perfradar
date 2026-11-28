@@ -12,7 +12,7 @@
     <button class="btn" hx-post="/experiments/ranking" hx-target="#job" hx-swap="innerHTML">E4–E5: ранжування (Mozilla)</button>
     <button class="btn" hx-post="/experiments/ranking-demo" hx-target="#job" hx-swap="innerHTML">E4–E5: ранжування (демо)</button>
   </div>
-  <div id="job" style="margin-top:12px">{% include "_job_status.html.j2" %}</div>
+  <div class="mt-sm" id="job">{% include "_job_status.html.j2" %}</div>
 </div>
 
 {% set e1 = summary.get('e1') %}
@@ -30,7 +30,7 @@
   </table></div>
   {% set fx = e1.rows | selectattr('method', 'in', ['robust_cusum', 'cusum_fixed']) | list %}
   {% if fx | length == 2 %}
-  <h3 style="margin-top:18px">E3. Адаптивний поріг проти фіксованого</h3>
+  <h3 class="mt-md">E3. Адаптивний поріг проти фіксованого</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>Варіант</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">FP / 1000</th></tr></thead>
     <tbody>{% for r in fx %}<tr><td>{{ r.label }}</td><td class="num">{{ r.precision | fmt }}</td><td class="num">{{ r.recall | fmt }}</td><td class="num">{{ r.f1 | fmt }}</td><td class="num">{{ r.fp_per_1000 | fmt(2) }}</td></tr>{% endfor %}</tbody>
@@ -42,7 +42,7 @@
 {% if summary.get('e2') %}
 <div class="card">
   <h2>E2. Чутливість до величини регресії та шуму</h2>
-  {% if e2_png %}<img src="/results/e2_sensitivity.png" alt="F1 і затримка залежно від величини регресії" style="max-width:100%;height:auto;border-radius:8px;background:#fff">{% endif %}
+  {% if e2_png %}<img src="/results/e2_sensitivity.png" alt="F1 і затримка залежно від величини регресії" class="figure-img">{% endif %}
   <div class="table-wrap"><table>
     <thead><tr><th>Шум σ</th><th>Зсув</th><th class="num">F1</th><th class="num">Recall</th><th class="num">Виявлено ≤ 50 точок</th><th class="num">Медіанна затримка</th></tr></thead>
     <tbody>{% for r in summary.e2.rows %}<tr><td>{{ (100 * r.noise) | round(0) | int }} %</td><td>{{ '%.1f' % (100 * r.shift) }} %</td><td class="num">{{ r.f1 | fmt }}</td><td class="num">{{ r.recall | fmt }}</td><td class="num">{{ r.detected_within_50 | fmt(2) }}</td><td class="num">{{ r.delay_median_within_50 | fmt(1) }}</td></tr>{% endfor %}</tbody>
@@ -60,7 +60,7 @@
     <thead><tr><th>Метод</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">Top-5</th><th class="num">MRR</th><th class="num">Кандидатів</th></tr></thead>
     <tbody>{% for r in e4.rows %}<tr class="{{ 'top' if r.method == 'risk_fitted' }}"><td>{{ r.label }}</td><td class="num">{{ r.top1 | fmt }}</td><td class="num">{{ r.top3 | fmt }}</td><td class="num">{{ r.top5 | fmt }}</td><td class="num">{{ r.mrr | fmt }}</td><td class="num">{{ r.mean_candidates | fmt(1) }}</td></tr>{% endfor %}</tbody>
   </table></div>
-  <h3 style="margin-top:18px">Таблиця 3. Абляція</h3>
+  <h3 class="mt-md">Таблиця 3. Абляція</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>Варіант</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">Top-5</th><th class="num">MRR</th><th>Ваги</th></tr></thead>
     <tbody>{% for r in e4.ablation %}<tr><td>{{ r.variant }}</td><td class="num">{{ r.top1 | fmt }}</td><td class="num">{{ r.top3 | fmt }}</td><td class="num">{{ r.top5 | fmt }}</td><td class="num">{{ r.mrr | fmt }}</td><td class="mono small">{% for k, v in r.weights.items() %}{{ k }}={{ v | fmt(2) }} {% endfor %}</td></tr>{% endfor %}</tbody>

@@ -1,7 +1,7 @@
 {% extends "base.html.j2" %}
 {% block title %}Прогони — PerfRadar{% endblock %}
 {% block content %}
-<div class="row" style="margin-bottom:12px"><h1 style="margin:0">Прогони</h1><span class="spacer"></span><a class="btn btn-primary" href="/analyze">Новий аналіз</a></div>
+<div class="row" style="margin-bottom:12px"><h1 class="m-0">Прогони</h1><span class="spacer"></span><a class="btn btn-primary" href="/analyze">Новий аналіз</a></div>
 {% if runs %}
 <div class="card"><div class="table-wrap"><table>
   <thead><tr><th>Дата</th><th>Вхідний файл</th><th class="num">Рядів</th><th class="num">Точок</th><th class="num">Сповіщень</th><th>Коміти</th><th>ID</th></tr></thead>
