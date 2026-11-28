@@ -1,0 +1,109 @@
+{
+ "run_id": "f7c3ba5d6b35",
+ "created_at": "2026-11-21T20:50:29.481412+00:00",
+ "input_name": "MongoDB: Insert_128.insertOne · Latency95thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 1,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "f7c3ba5d6b35/Insert_128.insertOne · Latency95thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+   "name": "Insert_128.insertOne · Latency95thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+   "n_points": 64,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "f7c3ba5d6b35/Insert_128.insertOne · Latency95thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+     "tau": 48,
+     "t_alarm": 51,
+     "effect": 0.3125475680123943,
+     "p_value": 8.839713887927161e-05,
+     "method": "robust_cusum",
+     "revision_tau": "9c33afdc8a9e78537bc695b07c1bf6af2e56b3a2",
+     "revision_alarm": "620ada835f0d4233e560c863d1e7abdf2f894b5f",
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

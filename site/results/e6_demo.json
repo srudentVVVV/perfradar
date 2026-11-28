@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "benchmark": "test_dedupe",
+   "culprit_index": 32,
+   "culprit": "dedupe: simplify implementation, drop helper set",
+   "tau": 32,
+   "t_alarm": 35,
+   "delay_from_culprit": 3,
+   "effect_pct": 7517.032270142512,
+   "p_value": 1.697648756472286e-05,
+   "n_candidates": 5,
+   "culprit_rank": 1,
+   "top1": "dedupe: simplify implementation, drop helper set"
+  },
+  {
+   "benchmark": "test_sort_records",
+   "culprit_index": 39,
+   "culprit": "records: defensive copy of input records",
+   "tau": 40,
+   "t_alarm": 43,
+   "delay_from_culprit": 4,
+   "effect_pct": 61.47390453381368,
+   "p_value": 0.0007180112443270338,
+   "n_candidates": 5,
+   "culprit_rank": 1,
+   "top1": "records: defensive copy of input records"
+  },
+  {
+   "benchmark": "test_tokenize",
+   "culprit_index": 24,
+   "culprit": "tokenize: validate tokens against the allowed alphabet",
+   "tau": 24,
+   "t_alarm": 27,
+   "delay_from_culprit": 3,
+   "effect_pct": 213.88711982548952,
+   "p_value": 0.0009074696337939596,
+   "n_candidates": 5,
+   "culprit_rank": 1,
+   "top1": "tokenize: validate tokens against the allowed alphabet"
+  }
+ ],
+ "missed": [],
+ "n_commits": 46
+}

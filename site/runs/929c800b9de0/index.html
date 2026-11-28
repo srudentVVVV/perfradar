@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогін 929c800b9de0 — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="active">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/runs">Прогони</a></p>
+<div class="page-head">
+  <div class="row"><h1 class="m-0">Результат аналізу</h1><span class="badge mono">929c800b9de0</span></div>
+  <div class="actions">
+    <a class="btn" href="/runs/929c800b9de0/report.html">Завантажити HTML-звіт</a>
+    <a class="btn" href="/runs/929c800b9de0/result.json">JSON</a>
+  </div>
+</div>
+
+
+
+<div class="grid grid-4">
+  <div class="stat"><div class="label">Рядів</div><div class="value">1</div><div class="hint">205 вимірювань</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value danger">2</div><div class="hint">виявлено регресії</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value text">так</div><div class="hint">коміти передано</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value text">markdown-it-py — revert регресії</div><div class="hint">2026-11-28 19:52 UTC</div></div>
+</div>
+
+
+
+<div class="card">
+  <h2>Сповіщення</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ряд</th><th class="num">τ̂</th><th class="num">t_alarm</th><th class="num">Затримка</th><th class="num">Ефект</th><th class="num">p-value</th><th>Ревізія τ̂</th><th>Найімовірніший коміт</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><a href="#s-0-test_spec">test_spec</a></td>
+        <td class="num">55</td><td class="num">58</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+3.7 %</span></td>
+        <td class="num">1.47e-05</td>
+        <td class="mono">6649229ed39e</td>
+        <td><span class="mono">6649229ed3</span> <span class="muted small">♻️ REFACTOR: Move `Token` to `dataclass` (#212)</span></td>
+      </tr>
+    
+      <tr>
+        <td><a href="#s-1-test_spec">test_spec</a></td>
+        <td class="num">200</td><td class="num">203</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+32.3 %</span></td>
+        <td class="num">7.37e-06</td>
+        <td class="mono">aab307a45c43</td>
+        <td><span class="mono">aab307a45c</span> <span class="muted small">♻️ REFACTOR: escapeHtml in a single pass over the string</span></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+
+
+<section class="card" id="s-0-test_spec">
+  <div class="row">
+    <h2 class="m-0">test_spec</h2>
+    <span class="badge danger">2 сповіщ.</span>
+    <span class="badge">205 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[58.550868,58.305346,58.361693,58.526583,59.985689,59.855899,59.80726,60.224418,60.194803,60.448679,60.027997,60.338924,60.010823,60.114461,60.13961,60.044561,60.00895,59.942926,60.210564,59.95738,59.877947,59.856511,59.671647,60.15021,60.358647,59.992347,59.959235,60.005624,59.866882,60.005161,60.024054,60.33964,59.985232,59.944743,59.817019,59.729292,59.867892,59.828647,59.725013,60.650365,60.451861,59.948796,59.885648,60.329379,60.236317,60.08814,60.124278,59.864126,59.833414,59.814489,59.935804,59.890983,59.875265,59.891947,59.782209,62.194097,62.26803,62.156474,60.341609,60.29106,60.279705,60.114511,60.05643,60.515566,59.993242,60.223669,60.459062,60.178807,60.151721,60.176872,59.943994,60.149389,60.119058,59.884039,60.107009,60.182084,60.518401,60.09415,59.947776,60.847684,60.716312,60.224919,61.075995,60.462064,60.077171,60.01081,60.070068,60.377006,60.700036,60.641025,60.680462,50.95087,49.831273,49.398341,49.6539,49.058164,48.887009,49.454112,49.484573,49.532363,49.155052,49.853455,49.566307,49.610339,49.463554,49.431908,49.797202,49.99467,49.919163,49.535988,49.100593,49.759792,49.725347,49.911894,49.482469,49.60411,49.608002,49.586023,49.406653,49.311359,49.936501,49.959637,49.856602,50.061546,49.700957,49.516091,49.685538,49.170908,49.895187,50.36167,49.301007,49.087773,46.749464,46.490005,46.719825,46.084878,46.566527,46.577026,46.566396,46.62629,46.737561,46.704318,46.64232,46.807811,46.645563,46.807548,46.780974,46.105814,46.538837,46.707072,46.404413,46.268964,46.469243,47.312365,47.136327,46.681334,46.397918,48.739805,47.949084,47.555902,47.84432,47.885694,47.825227,47.770163,47.737869,47.911511,47.773232,48.033196,48.057473,47.883805,47.628935,47.908201,47.35862,47.872679,47.694829,48.030527,48.183462,48.140122,48.003134,48.222374,48.253434,48.069026,48.279756,47.895541,41.472822,41.103075,41.87883,42.073338,41.769667,42.058721,41.815353,42.506674,39.784621,40.44833,40.640625,40.321701,40.058535,39.804502,39.755334,39.898574,61.635695,61.188842,61.419232,61.331599,40.6547],"revisions":["0cd5dc3c753c","de09ccf60147","ab287be3997f","00a28a6c72b2","62046741e10d","d5a6b7062c70","8e8d1e786de7","2fbc41975fb5","7a1df9c6868c","9ecda044ab58","ed48ece1c48e","06d66b835721","36c386df3066","b1a74b460d6b","7d44103e086d","a178448c68b5","0499c6ce4989","13c51297ea47","53d9b3379494","c55a243e920a","99ebfacbf1fe","15ba9b6e905c","f23284eebce2","43193969d041","b0355bfe5f77","99bc1ae8c602","4e6c0abc4755","78381ffe1a65","1d27af1da41f","42e5732837e6","cde6906489c5","facd5484b14b","0195be38d968","22a65b358f05","73763b35f5f9","bb6cf6ecc545","2863ebba0e91","d0725a39ad1e","934eb903881d","4827cbf51eab","465b54d79641","448ea838176d","99cde4362199","d6adf6652498","afe075cb7910","d357240bc00b","bf8ca33dc64e","32097fb8cf95","c68d342d60bb","7748e1308c4d","4e5be6639c0f","cb2eee1338e2","063268b3fad8","ead951d952b4","cbca541359b2","6649229ed39e","8928b0e7e975","2a67873c5d3d","145a484a94e3","7e677c4e7b45","53084e1ffa82","9be8e22c55a2","9f642d0a5428","4e8947419b87","9740e23579d1","b6682498a779","23f22bc1bc87","f83c969f7c44","2160a3daec2a","c9f6856dcc3f","032c742671c4","4670f0cdd7a9","2c93e0b6a8ae","ae03c6107dfa","cf8b2d8c5612","6491bc2491a0","53ca3e9c2b9e","73a01479212b","34876b1aa427","07e9b7d5a629","e7172489f82b","2d46a43bd7a5","84f7be164b55","505909532975","d1852a5f8e2c","baa8658d0c7d","1ea54577f0b3","83d66d4fb2f6","9251695727cf","798b9d02bcc8","c6754a2fda48","f52249e1c26c","36a428b280b3","4e6dfd5994bc","eb96da144db0","84dcefe28712","500e69e6d0a4","ba96f34dc14c","ea27cc86ca52","d5b3874539f5","dd51f6222ed5","64965cfdac91","90b367d9c340","4c3a34de7544","e146728ce5b1","bee6d1953be7","dcf40fc104b5","a095740cd754","e5a0ff8e18dd","c2071270b867","14cca384e608","3613e8016eca","97d32b2a8694","4f2e5f252b95","98ef73d25592","c4ffcd731d09","9b74610e9ee4","df3aadfc3d3f","15290f9e33b3","a7544ee3931d","1a71f3f26f5c","1064835b3032","81a5e460814c","c10312e2e475","a4793161da29","bbbaba06091a","21335c8fe628","876c366ba00b","aa4e28f80308","d86e9a0dd3e1","77a7ee6c9b3e","1a43fa3e9f06","c5161b550f3c","0c933dce5e64","36a9d146af52","154fe43feb17","9ffe841832d3","fb9d3ab646e4","8eb20ac1cb63","4535d77edcb5","e4009641db52","87b16e272bf8","da45c8764b20","9e93bd554147","c62983f15541","49043e4445d2","2f6ae107ba32","89331476e44c","d4ea0ca7f44e","df6fd361099c","693bb24063b6","8951f267370b","3b4ff6ddd368","96cf077ba5a6","36c5f547144d","2c3f71ec46c4","bff75edcd7e6","997232ee285f","4bc9d49ba46c","4c444ad7d25e","780892c5eec8","afe8b87aea34","ac4605f4bfda","c92ed7b02d09","1b7ef6563902","8501cf3369dc","ffb8af49d097","d6ccfdddf9de","0198992a9cd3","d9b0526122d7","c02f6b1fcd6a","2700cc3c3c46","a5950caef343","be6367a3fd0e","7bd14027621e","337c2d544ca6","6f586542653a","dc2b933add3b","95a215eaba31","4b21567579a6","5e02f526b095","ebec0218fae5","1b604f735521","4d7bf9e948d9","59256adff153","d774374b523b","759f39e95af3","2028cc2aad87","a8523074950e","2fcca3a97052","01d077a5dd9c","2787da18ed25","1c70dcec10b2","f5af61fc11ca","cb36d3a1e7bf","2542e66f123f","17b7227e8b28","9aa1aae4765c","d504583a458e","41c5bb2b9d21","aab307a45c43","3743f2a2b38c","b491aa536b8f","54b6dfefc9bd","e3398955d6d5"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,60.009887,60.00895,59.99732,59.985689,59.985689,59.985689,59.985689,59.985689,59.998986,59.992347,59.998754,60.005161,60.005161,60.005161,59.998754,59.992347,59.989018,59.985689,59.985461,59.985232,59.985232,59.985232,59.972234,59.972234,59.972234,59.972234,59.972234,59.972234,59.972234,59.972234,59.998754,59.98879,59.972234,59.958308,59.953088,59.94677,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,60.17784,60.178807,60.178807,60.178807,60.17784,60.17784,60.17784,60.178807,60.178807,60.178807,60.178807,60.17784,60.176872,60.176872,60.176872,60.176872,60.176872,60.176872,60.164297,60.151721,60.150555,60.149389,60.134224,60.119058,60.116785,60.114511,60.11076,60.100579,60.085661,60.073619,60.063249,60.03362,60.002026,59.970509,59.945885,59.914017,55.417455,50.47277,49.956916,49.915528,49.882674,49.842364,49.814238,49.778497,49.74257,49.689623,49.689623,49.689623,49.689623,49.689623,49.689623,49.63212,49.63212,49.609171,49.609171,49.609171,49.609171,49.595067,49.576165,49.576165,49.551147,49.551147,49.551147,49.551147,49.551147,49.551147,49.551147,49.52604,49.49928,49.473011,49.457189,49.444561,49.359006,49.306183,49.235957,49.135751,49.12934,47.947792,46.807679,46.807679,46.807679,46.794261,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.765219,46.743513,46.728693,46.713448,46.705695,46.692826,46.663449,46.643941,46.634305,46.601658,46.571776,46.566462,46.552616,46.514421,46.479624,46.436828,46.401165,null,null,null,null],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.220941,1.355264,0.88444,0.268517,0.0,0.0,0.0,0.0,1.131506,0.534297,0.0,0.0,0.0,0.0,0.0,0.0,2.968767,4.902307,0.0,0.0,1.576139,2.611296,2.785077,3.168934,2.040489,0.733511,0.0,0.0,0.0,0.0,0.0,0.0,5.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,1.540507,0.531831,0.0,3.351203,5.947097,0.0,4.890903,1.201997,0.0913,0.0,0.0,0.68216,3.272409,5.514088,2.474628,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.115946,0.289614,0.206216,0.634142,0.162419,0.0,0.0,0.0,0.433431,2.389256,0.883547,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.107323,4.770098,5.714577,1.471383,3.018352,4.454855,5.790763,1.276911,2.871044,4.212558,6.028995,1.860788,3.404305,4.482207,6.070293,0.58407,2.107262,3.305544,5.117104,2.090954,4.102731,5.864248,2.162041,4.380825,6.262719,2.266871,3.831829,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.5,null,null,null,null],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.334918,4.302506,4.280432,4.304344,4.304344,4.304344,4.304344,4.304344,4.282253,4.269765,4.279821,4.273326,4.273326,4.273326,4.26957,4.268555,4.262593,4.25542,4.255625,4.255728,4.255728,4.255728,4.255681,4.229471,4.229471,4.229471,4.229471,4.229471,4.229471,4.229471,4.259692,4.243756,4.211081,4.183582,4.173272,4.171048,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.231223,4.221242,4.221242,4.221242,4.231223,4.231223,4.231223,4.221242,4.221242,4.221242,4.221242,4.231223,4.225063,4.225063,4.225063,4.225063,4.225063,4.23739,4.276243,4.27785,4.293627,4.307905,4.338545,4.33934,4.342374,4.348337,4.401558,4.401626,4.401726,4.4181,4.438651,4.663366,4.906405,5.025091,5.129967,5.356873,15.0908,7.525342,6.246837,5.986838,5.794841,5.346098,4.95029,4.79937,4.714281,4.645303,4.645303,4.645303,4.645303,4.645303,4.645303,4.532695,4.503694,4.494125,4.494125,4.494125,4.494125,4.476944,4.484067,4.581175,4.593858,4.593858,4.593858,4.661183,4.727384,4.77733,4.77733,4.867274,4.951986,4.967859,5.070439,5.129761,5.366869,5.495402,5.715456,6.111765,6.612809,7.607442,5.805013,5.571781,5.321959,5.150679,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936393,4.936827,4.937125,4.93743,4.937586,4.912901,4.838805,4.789553,4.765207,4.685722,4.686162,4.68624,4.686444,4.747785,4.895688,4.947221,5.459311,null,null,null,null],"alerts":[{"tau":55,"t_alarm":58},{"tau":200,"t_alarm":203}],"y_title":"Значення, ms"}'></div>
+
+  
+  <div class="mt-md">
+    <h3>Сповіщення 1: +3.7 % від точки 55 <span class="muted small">(підтверджено на 58, затримка 3, p = 1.47e-05)</span></h3>
+    
+    <p class="muted small">Кандидатів у вікні: 5. Показано топ-5 за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      
+        <tr class="top">
+          <td class="num">1</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/6649229ed39e711d8ba9d8a29a1081897d0d864f" target="_blank" rel="noopener">6649229ed3</a><div class="files">2022-04-15 02:07</div></td>
+          <td class="commit-msg">♻️ REFACTOR: Move `Token` to `dataclass` (#212)
+            <div class="files">Chris Sewell, +67 / −47<br>markdown_it/token.py, pyproject.toml</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням; великі або ризиковані зміни (цикли, алокації, I/O)</div></td>
+          <td class="num"><strong>0.678</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:12.0%"></span></span><span class="v">0.12</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:67.0%"></span></span><span class="v">0.67</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">2</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/cbca541359b26a302c83862b32a027c1651736eb" target="_blank" rel="noopener">cbca541359</a><div class="files">2022-04-15 01:01</div></td>
+          <td class="commit-msg">‼️ Remove deorecated `NestedTokens` and `nest_tokens`
+            <div class="files">Chris Sewell, +1 / −95<br>markdown_it/token.py, tests/test_api/test_token.py</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.439</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:12.0%"></span></span><span class="v">0.12</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:26.0%"></span></span><span class="v">0.26</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">3</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/8928b0e7e9752aa5687e7ea7acac5d6423585c36" target="_blank" rel="noopener">8928b0e7e9</a><div class="files">2022-04-15 02:11</div></td>
+          <td class="commit-msg">📚 DOCS: Update usage guide to use PyPI package name (#202)
+            <div class="files">Thibaud Colas, +1 / −1<br>docs/using.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.398</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:11.0%"></span></span><span class="v">0.11</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:7.0%"></span></span><span class="v">0.07</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">4</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/145a484a94e3f1860f4feecf3a3fb706273dc50d" target="_blank" rel="noopener">145a484a94</a><div class="files">2022-04-16 15:48</div></td>
+          <td class="commit-msg">♻️ REFACTOR: __slots__ for dataclasses (#214)
+            <div class="files">Taneli Hukkinen, +18 / −3<br>markdown_it/_compat.py, markdown_it/ruler.py, markdown_it/rules_inline/state_inline.py, markdown_it/token.py</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.330</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:22.0%"></span></span><span class="v">0.22</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:20.0%"></span></span><span class="v">0.20</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">5</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/2a67873c5d3d45dd78682e9384d964b4f8d528f9" target="_blank" rel="noopener">2a67873c5d</a><div class="files">2022-04-15 02:21</div></td>
+          <td class="commit-msg">🐛 FIX: Combination of blockquotes, list and newlines causes IndexError (#207)
+            <div class="files">Taneli Hukkinen, +22 / −4<br>markdown_it/rules_block/blockquote.py, markdown_it/rules_block/state_block.py, tests/test_port/fixtures/commonmark_extras.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.326</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:37.0%"></span></span><span class="v">0.37</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:9.0%"></span></span><span class="v">0.09</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:20.0%"></span></span><span class="v">0.20</span>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </div>
+  
+  <div class="mt-md">
+    <h3>Сповіщення 2: +32.3 % від точки 200 <span class="muted small">(підтверджено на 203, затримка 3, p = 7.37e-06)</span></h3>
+    
+    <p class="muted small">Кандидатів у вікні: 5. Показано топ-5 за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      
+        <tr class="top">
+          <td class="num">1</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/aab307a45c436094afeed00de6aaeec4134366f3" target="_blank" rel="noopener">aab307a45c</a><div class="files">2026-11-28 21:31</div></td>
+          <td class="commit-msg">♻️ REFACTOR: escapeHtml in a single pass over the string
+            <div class="files">vvasylykha, +14 / −6<br>markdown_it/common/utils.py</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.628</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:3.0%"></span></span><span class="v">0.03</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:49.0%"></span></span><span class="v">0.49</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">2</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/41c5bb2b9d219f5924327ac55e3cec93c1c51cfe" target="_blank" rel="noopener">41c5bb2b9d</a><div class="files">2026-11-28 20:27</div></td>
+          <td class="commit-msg">Add PerfRadar performance regression check
+            <div class="files">vvasylykha, +224 / −0<br>.github/workflows/perfradar.yml, benchmarking/perfradar_ci.py</div>
+            <div class="why">Чому: великі або ризиковані зміни (цикли, алокації, I/O); змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.559</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:33.0%"></span></span><span class="v">0.33</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:71.0%"></span></span><span class="v">0.71</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">3</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/3743f2a2b38cf1ff77dc4806bbafd68ed008c7c5" target="_blank" rel="noopener">3743f2a2b3</a><div class="files">2026-11-28 21:31</div></td>
+          <td class="commit-msg">perfradar CI: benchmark every commit of a push
+            <div class="files">vvasylykha, +5 / −1<br>.github/workflows/perfradar.yml</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.488</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:33.0%"></span></span><span class="v">0.33</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:35.0%"></span></span><span class="v">0.35</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">4</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/b491aa536b8f5690820a47609bea668a31882dfe" target="_blank" rel="noopener">b491aa536b</a><div class="files">2026-11-28 21:31</div></td>
+          <td class="commit-msg">🧪 TEST: cover escapeHtml
+            <div class="files">vvasylykha, +19 / −0<br>tests/test_api/test_escape_html.py</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.381</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:37.0%"></span></span><span class="v">0.37</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:17.0%"></span></span><span class="v">0.17</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">5</td>
+          <td class="mono"><a href="https://github.com/vvasylykha/markdown-it-py/commit/54b6dfefc9bd7e7ee16b4b2258b2d848792530cc" target="_blank" rel="noopener">54b6dfefc9</a><div class="files">2026-11-28 21:31</div></td>
+          <td class="commit-msg">📚 DOCS: changelog entry for escapeHtml
+            <div class="files">vvasylykha, +4 / −0<br>CHANGELOG.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.237</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:22.0%"></span></span><span class="v">0.22</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:50.0%"></span></span><span class="v">0.50</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:3.0%"></span></span><span class="v">0.03</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </div>
+  
+</section>
+
+
+<details class="card params">
+  <summary>Параметри прогону</summary>
+  <div class="grid grid-2">
+    <div><h3>Детектор</h3><div class="table-wrap"><table><tr><td class="mono">window</td><td class="num">40</td></tr><tr><td class="mono">min_history</td><td class="num">20</td></tr><tr><td class="mono">k</td><td class="num">0.5</td></tr><tr><td class="mono">h0</td><td class="num">4.0</td></tr><tr><td class="mono">lam</td><td class="num">20.0</td></tr><tr><td class="mono">z_clip</td><td class="num">6.0</td></tr><tr><td class="mono">n_confirm</td><td class="num">4</td></tr><tr><td class="mono">alpha</td><td class="num">0.05</td></tr><tr><td class="mono">delta_min</td><td class="num">0.02</td></tr><tr><td class="mono">delta_noise_mult</td><td class="num">3.0</td></tr><tr><td class="mono">two_sided</td><td class="num">False</td></tr><tr><td class="mono">adaptive</td><td class="num">True</td></tr><tr><td class="mono">variant</td><td class="num">plan</td></tr><tr><td class="mono">noise_est</td><td class="num">mad</td></tr><tr><td class="mono">rearm_min</td><td class="num">0</td></tr><tr><td class="mono">noise_carry</td><td class="num">False</td></tr><tr><td class="mono">confirm_noise_mult</td><td class="num">0.0</td></tr><tr><td class="mono">n_confirm_max</td><td class="num">12</td></tr></table></div></div>
+    <div><h3>Ранжувальник</h3><div class="table-wrap"><table>
+      <tr><td class="mono">weights</td><td class="num">T=0.40 F=0.25 H=0.15 D=0.20 </td></tr>
+      <tr><td class="mono">delta_before</td><td class="num">2</td></tr>
+      <tr><td class="mono">theta</td><td class="num">2.0</td></tr>
+    </table></div>
+    <p class="muted small">PerfRadar 0.1.0 · прогін <span class="mono">929c800b9de0</span></p></div>
+  </div>
+</details>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

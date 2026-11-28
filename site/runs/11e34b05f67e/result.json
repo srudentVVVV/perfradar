@@ -1,0 +1,145 @@
+{
+ "run_id": "11e34b05f67e",
+ "created_at": "2026-11-21T19:59:58.884628+00:00",
+ "input_name": "MongoDB: Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 4,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "11e34b05f67e/Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)",
+   "name": "Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)",
+   "n_points": 608,
+   "higher_is_worse": false,
+   "alerts": [
+    {
+     "series_id": "11e34b05f67e/Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)",
+     "tau": 125,
+     "t_alarm": 128,
+     "effect": -0.21730158808325814,
+     "p_value": 1.4732856479878602e-05,
+     "method": "robust_cusum",
+     "revision_tau": "c1213e2bbfb379d3defdc08a48067a350e84027c",
+     "revision_alarm": "6ca592cd08f5050951e244db170a1b986d1dd8a8",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "11e34b05f67e/Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)",
+     "tau": 216,
+     "t_alarm": 219,
+     "effect": 0.2363081772752658,
+     "p_value": 3.1781344350866045e-05,
+     "method": "robust_cusum",
+     "revision_tau": "7f88224e8248ad30bcbe86a81a46a193b081db9c",
+     "revision_alarm": "65849225a27df5e69999ebbf1f5c8535512eb2b9",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "11e34b05f67e/Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)",
+     "tau": 327,
+     "t_alarm": 330,
+     "effect": -0.15019033905317888,
+     "p_value": 0.0006924442545542943,
+     "method": "robust_cusum",
+     "revision_tau": "c9658dab44272cdc6e8cb949b81f8fae1288b4e8",
+     "revision_alarm": "1a6e08a61c138e7da0500c11de78d3489b7024d4",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "11e34b05f67e/Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)",
+     "tau": 479,
+     "t_alarm": 484,
+     "effect": -0.2747285411390454,
+     "p_value": 8.252616948269123e-05,
+     "method": "robust_cusum",
+     "revision_tau": "30725e9c2316bf28a79d15d681c6df897b93b11b",
+     "revision_alarm": "2768015fd69bcd8a6f584cd3fa10d05f609ff06b",
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

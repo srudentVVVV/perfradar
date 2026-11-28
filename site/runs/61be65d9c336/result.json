@@ -1,0 +1,157 @@
+{
+ "run_id": "61be65d9c336",
+ "created_at": "2026-11-22T22:11:16.525975+00:00",
+ "input_name": "Mozilla: paypal / fcp / macosx1015-64-shippable-qr",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 5,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "61be65d9c336/paypal / fcp / macosx1015-64-shippable-qr",
+   "name": "paypal / fcp / macosx1015-64-shippable-qr",
+   "n_points": 2387,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "61be65d9c336/paypal / fcp / macosx1015-64-shippable-qr",
+     "tau": 98,
+     "t_alarm": 101,
+     "effect": 0.04345454545454541,
+     "p_value": 0.0024071838255023963,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "61be65d9c336/paypal / fcp / macosx1015-64-shippable-qr",
+     "tau": 436,
+     "t_alarm": 439,
+     "effect": 0.04181977252843411,
+     "p_value": 0.0008931145825118423,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "61be65d9c336/paypal / fcp / macosx1015-64-shippable-qr",
+     "tau": 538,
+     "t_alarm": 541,
+     "effect": -0.039889004509191625,
+     "p_value": 0.006015087523274915,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "61be65d9c336/paypal / fcp / macosx1015-64-shippable-qr",
+     "tau": 741,
+     "t_alarm": 744,
+     "effect": 0.10519888346126997,
+     "p_value": 0.0007770946262357999,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "61be65d9c336/paypal / fcp / macosx1015-64-shippable-qr",
+     "tau": 1088,
+     "t_alarm": 1091,
+     "effect": 0.35480013665869475,
+     "p_value": 0.0008937830803874289,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

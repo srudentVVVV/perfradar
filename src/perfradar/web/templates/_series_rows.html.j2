@@ -1,6 +1,6 @@
 {% for r in rows %}
 <tr>
-  <td><a href="/series/{{ r.id | urlencode }}">{{ r.name }}</a><div class="files mono">{{ r.id }}</div></td>
+  <td><a href="{{ series_href(r.id) }}">{{ r.name }}</a><div class="files mono">{{ r.id }}</div></td>
   <td><span class="badge">{{ r.source }}</span></td>
   <td class="num">{{ r.n }}</td>
   <td class="num">{{ r.n_ann or '—' }}</td>

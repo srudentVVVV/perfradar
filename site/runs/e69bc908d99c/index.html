@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогін e69bc908d99c — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="active">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/runs">Прогони</a></p>
+<div class="page-head">
+  <div class="row"><h1 class="m-0">Результат аналізу</h1><span class="badge mono">e69bc908d99c</span></div>
+  <div class="actions">
+    <a class="btn" href="/runs/e69bc908d99c/report.html">Завантажити HTML-звіт</a>
+    <a class="btn" href="/runs/e69bc908d99c/result.json">JSON</a>
+  </div>
+</div>
+
+
+
+<div class="grid grid-4">
+  <div class="stat"><div class="label">Рядів</div><div class="value">1</div><div class="hint">165 вимірювань</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value danger">3</div><div class="hint">виявлено регресії</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value text">ні</div><div class="hint">лише виявлення</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value text">MongoDB: Aggregation.UnindexedVeryLargeInSortedMatching · ops_per_sec (linux-wt-standalone)</div><div class="hint">2026-11-20 21:19 UTC</div></div>
+</div>
+
+
+
+<div class="card">
+  <h2>Сповіщення</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ряд</th><th class="num">τ̂</th><th class="num">t_alarm</th><th class="num">Затримка</th><th class="num">Ефект</th><th class="num">p-value</th><th>Ревізія τ̂</th><th>Найімовірніший коміт</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><a href="#s-0-Aggregation.UnindexedVeryLargeInSortedMatching_·_ops_per_sec_(linux-wt-standalone)">Aggregation.UnindexedVeryLargeInSortedMatching · ops_per_sec (linux-wt-standalone)</a></td>
+        <td class="num">59</td><td class="num">62</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+2.7 %</span></td>
+        <td class="num">2.44e-05</td>
+        <td class="mono">367ae48a5e1f</td>
+        <td><span class="muted">—</span></td>
+      </tr>
+    
+      <tr>
+        <td><a href="#s-1-Aggregation.UnindexedVeryLargeInSortedMatching_·_ops_per_sec_(linux-wt-standalone)">Aggregation.UnindexedVeryLargeInSortedMatching · ops_per_sec (linux-wt-standalone)</a></td>
+        <td class="num">79</td><td class="num">82</td><td class="num">3</td>
+        <td class="num"><span class="badge ok">-6.2 %</span></td>
+        <td class="num">0.009</td>
+        <td class="mono">ba7766f8184a</td>
+        <td><span class="muted">—</span></td>
+      </tr>
+    
+      <tr>
+        <td><a href="#s-2-Aggregation.UnindexedVeryLargeInSortedMatching_·_ops_per_sec_(linux-wt-standalone)">Aggregation.UnindexedVeryLargeInSortedMatching · ops_per_sec (linux-wt-standalone)</a></td>
+        <td class="num">125</td><td class="num">128</td><td class="num">3</td>
+        <td class="num"><span class="badge ok">-45.5 %</span></td>
+        <td class="num">2.16e-05</td>
+        <td class="mono">79815286e32e</td>
+        <td><span class="muted">—</span></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+
+
+<section class="card" id="s-0-Aggregation.UnindexedVeryLargeInSortedMatching_·_ops_per_sec_(linux-wt-standalone)">
+  <div class="row">
+    <h2 class="m-0">Aggregation.UnindexedVeryLargeInSortedMatching · ops_per_sec (linux-wt-standalone)</h2>
+    <span class="badge danger">3 сповіщ.</span>
+    <span class="badge">165 точок</span>
+    <span class="badge">менше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[845.867261,845.198335,845.452909,846.413091,845.561969,843.138832,844.074253,846.098682,847.893912,846.574724,844.907198,848.284857,846.810885,849.173355,843.960409,848.126412,847.602173,846.594125,848.315092,847.656384,845.575104,824.163801,844.685737,845.649398,845.034444,843.371949,821.346699,846.510345,844.744643,842.369196,852.751902,849.643601,849.949211,845.590499,849.251702,842.942011,846.557406,846.339059,841.789021,847.860629,814.31322,845.179544,844.130022,848.158429,845.758491,844.292113,845.45009,846.767841,851.080617,846.82807,846.122112,903.52486,846.089535,847.272294,848.892287,846.080011,845.081285,847.265574,846.645098,842.993891,822.579581,824.387151,822.41488,844.969064,846.218181,848.827035,848.66836,847.395904,847.748235,845.691453,847.048196,847.736568,845.365066,847.855479,844.05899,844.655888,907.591168,900.803908,908.666489,906.238248,874.553728,896.58268,901.791553,900.220707,874.584385,907.628086,904.46296,903.78813,908.048133,904.099002,900.174187,900.102463,903.112748,901.224802,897.906927,897.709069,899.259986,902.705259,899.821294,898.372567,904.658815,907.647132,905.218852,907.510959,906.1273,904.854838,899.620645,907.143353,903.956365,904.171688,902.709789,899.615526,905.892405,902.471174,880.536449,905.672902,896.283041,904.865892,902.960936,899.05658,902.402668,899.56114,908.903998,903.02243,898.810478,1311.505848,1302.3292,1312.820746,1313.774142,1312.668111,1309.8549,1311.837915,1304.017403,1312.406106,1314.1838,1313.895979,1307.244807,1315.433602,1313.144454,1314.357373,1305.245103,1303.880943,1267.270922,1305.013605,1303.511546,1315.508987,1313.177537,1317.452831,1314.607426,1317.145486,1298.475657,1265.987377,1315.382596,1318.255852,1311.097861,1278.473333,1313.261956,1301.171744,1313.386033,1300.95911,1300.64588,1311.898489,1267.685173,1302.017568,1316.648536],"revisions":["92deda262e6a","5437aaf0e173","7901487d0cba","57ba5ada2f3c","9c07be3f6e61","770f50ce785c","59cbbffbb1e8","531ba4503242","6c857ec64740","637f1a4f14af","ea20db1c220f","2141bb0d88dc","8910589334a1","b456efd5356c","68c47fff0bba","c89199274707","167c29ea15bc","a29f40e86a5a","037968db4812","5990617b07b3","38295a9d48d5","cde925294d78","7834782ee88f","8d899379f9f9","a9c3028cede8","8228933113f8","fbe065462ef1","e79fcecd58a7","09ff09663003","eccd8c50c903","02d72b2c45f8","738f9e967754","081ac5bb3550","d9ac430abdc7","382f72294154","3f38f912fd88","93f992a39f79","0928e6e5e7c2","f9d83b669cc8","944e6e91b0be","d2f979de3d96","3c7f40429e8d","bbf048bf5a42","63125de9e75a","537bacb720e2","66bf2823f5e8","288b3ccd11af","1e98d7857a2c","2bc95bb1a378","8ad39138a406","d8711635d13e","3bc5ec8cf175","46a7ce2631d5","fa60b01bdae5","c2cd9359b527","68c9a23c525e","e66c5eb92953","283ba8eca130","3a07edd9d860","367ae48a5e1f","560a51898d10","54a55c143dab","0e8ca35a280a","e049723fdc9f","8e6bd1158993","f9e071ac7fb9","350366f38000","df171a44abe3","8b27cdd8d28d","c9a7544a7ca9","7467aac3a0d8","28e13ad4ee6a","1189b7861f86","108c4781f39e","0b133ab03458","e44dd9b6b1cd","0f6540f8c28c","047e62422aeb","f9947fe6a9f8","ba7766f8184a","0605e9dc4ade","7ee86a500942","6c85aab8dc61","a946a263a0c4","dfdd989a86d8","815663f1eb50","4da58947c643","ef166d9329b7","06168e4b8cb7","29cb0880aee0","6caccbf93126","f70891486236","24f30176f35d","727e068ad4a1","4b0c7c070bce","2e57bc23c53e","2ededeeda27c","904be8c4ee02","6eec0c8a584b","ac9c0dd54d45","a7916f97f707","325a3fe525db","0458ac1aa878","1a260dc0ebb4","d0c6ab09ee3c","96a17d945039","8d3214ecca3b","691840873290","e7f91b95941b","609b2e9fc846","d224dab71f7d","64e16e323f65","5268977d520f","bd99c0e253f6","25d62fe72cf0","b065ffbb33bb","ee1cea12a810","91e0a56ce3eb","93b146a03ef6","c95cdceb5d14","10bbd8dd5a08","1ebaae342dee","d4b437d39772","7a59105d2b76","5a67dc658789","79815286e32e","41cf21296e98","f4d0b1e92019","750aad5c3c0c","8d2014e09790","374bb76c029b","0b39a23e1f9a","a82b5eed3bea","8cc222b80cad","c855011857e0","c4e024785e82","b26580dfde7d","24a6f7e76edb","33ad68c0dc4b","aa7d6c35d3c9","41720c10856d","37dde93316bb","1f68be554559","28dc05f8201f","3e91153cf78d","6b14a422616c","9a313631ab20","bd0e3fdded1b","ff5ac33fbb9e","28d56a3e4cd3","bd09da168ea7","a6648f5a8a90","275643f8603a","3b919918b268","927d7919f253","b70aa804059d","bf7c6c8d96ae","b6a243b478a6","751eb739c00c","24e800de037c","5bed5eb87281","6d9e84f13091","8c11a9d7c59a","5ecdb834013b","1184f004a996"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,846.493908,846.493908,846.493908,846.493908,846.493908,846.493908,846.493908,846.493908,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.510345,846.413091,846.413091,846.413091,846.255887,846.255887,846.255887,846.255887,846.255887,846.098682,846.098682,846.098682,846.098682,846.098682,846.098682,846.098682,846.098682,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,846.633188,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,900.722755,900.722755,900.722755,900.722755,900.722755,900.722755,900.722755,900.722755,900.722755,900.722755,900.722755,900.722755,900.722755,901.508178,901.508178,901.508178,901.508178,901.508178,901.508178,901.508178,901.508178,901.508178,902.09711,902.09711,902.09711,902.09711,902.09711,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1311.671882,1311.671882,1311.671882,1311.671882,1311.671882,1311.671882,1311.671882,1311.671882,1311.671882,1311.671882,1311.671882,1311.671882,1311.837915,1311.837915,1311.837915,1311.837915,1311.837915,1311.837915,1311.837915,1311.837915],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.004241,5.504241,0.492328,0.455796,0.756752,1.970089,7.470089,0.0,0.539188,2.476423,0.0,0.0,0.0,0.041367,0.0,1.60011,1.072412,0.673221,2.951913,1.657215,7.157215,0.283231,1.184148,0.0,0.0,0.659729,0.686288,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.246596,0.0,0.0,1.778388,7.278388,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.043846,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.483426,0.0,0.990779,0.0,0.0,0.199463,0.0,0.237015,0.0,0.0,0.455176,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,2.925064,8.425064,0.0,0.0,0.0,5.5,0.0,2.566745,1.621629,4.249511,2.717942,2.200526,7.700526,2.323554,0.4404],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.172207,4.172207,4.172207,4.172207,4.172207,4.172207,4.172207,4.172207,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.160576,4.172857,4.172857,4.172857,4.169773,4.169773,4.169773,4.169773,4.169773,4.128847,4.128847,4.128847,4.128847,4.128847,4.128847,4.128847,4.128847,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.281061,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.383818,4.383818,4.383818,4.383818,4.383818,4.383818,4.383818,4.383818,4.383818,4.383818,4.383818,4.383818,4.383818,4.311032,4.311032,4.311032,4.311032,4.311032,4.311032,4.311032,4.311032,4.311032,4.305144,4.305144,4.305144,4.305144,4.305144,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.234988,4.234988,4.234988,4.234988,4.234988,4.234988,4.234988,4.234988,4.234988,4.234988,4.234988,4.234988,4.2121,4.2121,4.2121,4.2121,4.2121,4.2121,4.2121,4.2121],"alerts":[{"tau":59,"t_alarm":62},{"tau":79,"t_alarm":82},{"tau":125,"t_alarm":128}],"y_title":"Значення"}'></div>
+
+  
+  <div class="mt-md">
+    <h3>Сповіщення 1: +2.7 % від точки 59 <span class="muted small">(підтверджено на 62, затримка 3, p = 2.44e-05)</span></h3>
+    
+  </div>
+  
+  <div class="mt-md">
+    <h3>Сповіщення 2: -6.2 % від точки 79 <span class="muted small">(підтверджено на 82, затримка 3, p = 0.009)</span></h3>
+    
+  </div>
+  
+  <div class="mt-md">
+    <h3>Сповіщення 3: -45.5 % від точки 125 <span class="muted small">(підтверджено на 128, затримка 3, p = 2.16e-05)</span></h3>
+    
+  </div>
+  
+</section>
+
+
+<details class="card params">
+  <summary>Параметри прогону</summary>
+  <div class="grid grid-2">
+    <div><h3>Детектор</h3><div class="table-wrap"><table><tr><td class="mono">window</td><td class="num">40</td></tr><tr><td class="mono">min_history</td><td class="num">20</td></tr><tr><td class="mono">k</td><td class="num">0.5</td></tr><tr><td class="mono">h0</td><td class="num">4.0</td></tr><tr><td class="mono">lam</td><td class="num">20.0</td></tr><tr><td class="mono">z_clip</td><td class="num">6.0</td></tr><tr><td class="mono">n_confirm</td><td class="num">4</td></tr><tr><td class="mono">alpha</td><td class="num">0.05</td></tr><tr><td class="mono">delta_min</td><td class="num">0.02</td></tr><tr><td class="mono">delta_noise_mult</td><td class="num">3.0</td></tr><tr><td class="mono">two_sided</td><td class="num">True</td></tr><tr><td class="mono">adaptive</td><td class="num">True</td></tr><tr><td class="mono">variant</td><td class="num">plan</td></tr><tr><td class="mono">noise_est</td><td class="num">mad</td></tr><tr><td class="mono">rearm_min</td><td class="num">0</td></tr><tr><td class="mono">noise_carry</td><td class="num">False</td></tr><tr><td class="mono">confirm_noise_mult</td><td class="num">0.0</td></tr><tr><td class="mono">n_confirm_max</td><td class="num">12</td></tr></table></div></div>
+    <div><h3>Ранжувальник</h3><div class="table-wrap"><table>
+      <tr><td class="mono">weights</td><td class="num">T=0.40 F=0.25 H=0.15 D=0.20 </td></tr>
+      <tr><td class="mono">delta_before</td><td class="num">2</td></tr>
+      <tr><td class="mono">theta</td><td class="num">2.0</td></tr>
+    </table></div>
+    <p class="muted small">PerfRadar 0.1.0 · прогін <span class="mono">e69bc908d99c</span></p></div>
+  </div>
+</details>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

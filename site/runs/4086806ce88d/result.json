@@ -1,0 +1,121 @@
+{
+ "run_id": "4086806ce88d",
+ "created_at": "2026-11-20T20:23:14.955481+00:00",
+ "input_name": "MongoDB: MixedWrites.W2InsertOne.0 · Latency90thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 2,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "4086806ce88d/MixedWrites.W2InsertOne.0 · Latency90thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+   "name": "MixedWrites.W2InsertOne.0 · Latency90thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+   "n_points": 118,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "4086806ce88d/MixedWrites.W2InsertOne.0 · Latency90thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+     "tau": 53,
+     "t_alarm": 56,
+     "effect": 0.044795437352956734,
+     "p_value": 6.688963210702341e-05,
+     "method": "robust_cusum",
+     "revision_tau": "a82350f6b16f85067c2137dfeeb2b71d49f45ee8",
+     "revision_alarm": "e618ffe3d88cf7193f1210476a592d55eeb2613d",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "4086806ce88d/MixedWrites.W2InsertOne.0 · Latency90thPercentile (linux-3-node-1dayhistory-15gbwtcache)",
+     "tau": 100,
+     "t_alarm": 103,
+     "effect": 0.06705869989391773,
+     "p_value": 9.410878976096367e-05,
+     "method": "robust_cusum",
+     "revision_tau": "d740377ed7aa5bf944aa0750eb5a14379314f6c3",
+     "revision_alarm": "2d9191c6332226fd1fc45f7b0f464ba630855888",
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

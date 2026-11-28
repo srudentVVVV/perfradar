@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогін cb55d91df12d — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="active">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/runs">Прогони</a></p>
+<div class="page-head">
+  <div class="row"><h1 class="m-0">Результат аналізу</h1><span class="badge mono">cb55d91df12d</span></div>
+  <div class="actions">
+    <a class="btn" href="/runs/cb55d91df12d/report.html">Завантажити HTML-звіт</a>
+    <a class="btn" href="/runs/cb55d91df12d/result.json">JSON</a>
+  </div>
+</div>
+
+
+
+<div class="grid grid-4">
+  <div class="stat"><div class="label">Рядів</div><div class="value">1</div><div class="hint">50 вимірювань</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value ok">0</div><div class="hint">регресій не виявлено</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value text">так</div><div class="hint">коміти передано</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value text">markdown-it-py — backfill 50 комітів</div><div class="hint">2026-11-28 18:34 UTC</div></div>
+</div>
+
+
+
+
+
+<section class="card" id="s-0-test_spec">
+  <div class="row">
+    <h2 class="m-0">test_spec</h2>
+    <span class="badge ok">без регресій</span>
+    <span class="badge">50 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[46.650545,46.668833,46.554147,47.459197,46.660824,47.135565,47.056533,47.750075,48.072183,47.84483,48.09342,48.094723,47.962639,47.68942,47.773944,48.099422,48.009187,48.003081,48.177131,47.900031,47.782571,48.250434,48.109649,48.102873,47.805262,47.851789,48.084039,48.54946,48.510392,48.415832,47.839866,48.55662,48.495151,48.3162,42.143215,41.479986,41.959227,42.087833,41.807573,42.253926,41.932762,42.460694,40.222787,40.31239,40.607717,40.843782,40.574459,40.215218,39.891602,40.005786],"revisions":["693bb24063b6","8951f267370b","3b4ff6ddd368","96cf077ba5a6","36c5f547144d","2c3f71ec46c4","bff75edcd7e6","997232ee285f","4bc9d49ba46c","4c444ad7d25e","780892c5eec8","afe8b87aea34","ac4605f4bfda","c92ed7b02d09","1b7ef6563902","8501cf3369dc","ffb8af49d097","d6ccfdddf9de","0198992a9cd3","d9b0526122d7","c02f6b1fcd6a","2700cc3c3c46","a5950caef343","be6367a3fd0e","7bd14027621e","337c2d544ca6","6f586542653a","dc2b933add3b","95a215eaba31","4b21567579a6","5e02f526b095","ebec0218fae5","1b604f735521","4d7bf9e948d9","59256adff153","d774374b523b","759f39e95af3","2028cc2aad87","a8523074950e","2fcca3a97052","01d077a5dd9c","2787da18ed25","1c70dcec10b2","f5af61fc11ca","cb36d3a1e7bf","2542e66f123f","17b7227e8b28","9aa1aae4765c","d504583a458e","41c5bb2b9d21"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,47.809387,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.782571,47.778257,47.773944,47.76201,47.750075,47.719747,47.68942,47.574309,47.459197,47.297381,47.135565,47.096049,47.056533,46.862683,46.668833],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.515185,0.72489,0.919892,0.469128,0.11932,0.273455,1.437477,2.516728,3.390799,3.01512,4.194678,5.240858,0.657886,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.70626,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.771603,4.774837,4.788837,4.796396,4.832066,4.867755,5.040259,5.212982,5.303308,5.600023,5.903395,6.356827,6.485065,6.613518,7.116606,7.623874],"alerts":[],"y_title":"Значення, ms"}'></div>
+
+  
+</section>
+
+
+<details class="card params">
+  <summary>Параметри прогону</summary>
+  <div class="grid grid-2">
+    <div><h3>Детектор</h3><div class="table-wrap"><table><tr><td class="mono">window</td><td class="num">40</td></tr><tr><td class="mono">min_history</td><td class="num">20</td></tr><tr><td class="mono">k</td><td class="num">0.5</td></tr><tr><td class="mono">h0</td><td class="num">4.0</td></tr><tr><td class="mono">lam</td><td class="num">20.0</td></tr><tr><td class="mono">z_clip</td><td class="num">6.0</td></tr><tr><td class="mono">n_confirm</td><td class="num">4</td></tr><tr><td class="mono">alpha</td><td class="num">0.05</td></tr><tr><td class="mono">delta_min</td><td class="num">0.02</td></tr><tr><td class="mono">delta_noise_mult</td><td class="num">3.0</td></tr><tr><td class="mono">two_sided</td><td class="num">False</td></tr><tr><td class="mono">adaptive</td><td class="num">True</td></tr><tr><td class="mono">variant</td><td class="num">plan</td></tr><tr><td class="mono">noise_est</td><td class="num">mad</td></tr><tr><td class="mono">rearm_min</td><td class="num">0</td></tr><tr><td class="mono">noise_carry</td><td class="num">False</td></tr><tr><td class="mono">confirm_noise_mult</td><td class="num">0.0</td></tr><tr><td class="mono">n_confirm_max</td><td class="num">12</td></tr></table></div></div>
+    <div><h3>Ранжувальник</h3><div class="table-wrap"><table>
+      <tr><td class="mono">weights</td><td class="num">T=0.40 F=0.25 H=0.15 D=0.20 </td></tr>
+      <tr><td class="mono">delta_before</td><td class="num">2</td></tr>
+      <tr><td class="mono">theta</td><td class="num">2.0</td></tr>
+    </table></div>
+    <p class="muted small">PerfRadar 0.1.0 · прогін <span class="mono">cb55d91df12d</span></p></div>
+  </div>
+</details>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

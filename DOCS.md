@@ -490,7 +490,7 @@ MongoDB Performance Test Result Dataset — Zenodo 5138516, CC BY 4.0, 3 ГБ BS
 
 ## 6. Тестування
 
-64 автоматичні тести (`pytest`, без мережі: HTTP мокається):
+65 автоматичних тестів (`pytest`, без мережі: HTTP мокається):
 
 - **Детектор:** ≤ 5 % рядів з хибним сповіщенням на шумі 3 %; зсув +10 % при шумі 2 % виявляється за ≤ 5 точок у ≥ 95 % випадків; поодинокий викид ×3 не дає сповіщення; пакетний режим = потоковий (зокрема з опціями V3/V4/V5); правильна обробка «менше — гірше»; режим `two_sided`; фіксований поріг.
 - **Ранжування:** на іграшковому прикладі винуватець на 1-му місці; H не бачить майбутнього; ваги невід'ємні й нормовані; базові методи ранжування.
@@ -545,6 +545,8 @@ GET  /api/experiments/status
 
 **HTML-звіт:** самодостатній файл (Plotly з CDN, фіксована версія), однаковий для CLI і вебу.
 
+**Статична копія (Netlify):** `scripts/export_static.py` рендерить вебінтерфейс із локальної бази через `create_app(static=True)` у теку `site/`: головна, усі прогони (сторінка, `report.html`, `result.json`), експерименти й до 12 рядів кожного джерела. У статичному режимі форма аналізу замінена поясненням, кнопки перезапуску експериментів і пошук рядів сховані, порівняння методів на сторінці ряду обчислене під час експорту, а ряди адресуються коротким хешем ID (`series_slug`, бо ID MongoDB містять `/`, `:` і `{}`). Поруч записуються `404.html` і `_redirects` (`/demo` веде на демо-прогін, `/about` на `/#method`). `netlify.toml` публікує `site/` без кроку збірки; після змін у базі чи шаблонах копію перезбирають і комітять.
+
 **CI:** `.github/workflows/ci.yml` запускає lint і тести. `perf-demo.yml` (ручний запуск) будує демо-історію, проганяє бенчмарки й викликає `perfradar analyze --fail-on-alert`; звіт завантажується як артефакт. `ci/github-actions/` — шаблон workflow для стороннього репозиторію з self-hosted runner (§5.11).
 
 ---
@@ -565,6 +567,7 @@ python experiments/run_ranking.py --dataset demo
 python experiments/run_improve.py cv && python experiments/run_improve.py final   # покращення
 python experiments/run_mongodb.py transfer && python experiments/run_mongodb.py within
 python experiments/ci_trials.py --artifacts DIR [--tag-db]   # проби CI/CD (§5.11) з артефактів perfradar-report
+python scripts/export_static.py                               # статична копія для Netlify у site/ (§7)
 python experiments/screenshots.py --base http://127.0.0.1:8765
 ```
 

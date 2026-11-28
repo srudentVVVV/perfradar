@@ -1,0 +1,133 @@
+{
+ "run_id": "f747b4b86256",
+ "created_at": "2026-11-21T22:08:08.319006+00:00",
+ "input_name": "MongoDB: Insert.DocValidation.OneFiftyInt · ops_per_sec (linux-wt-standalone)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 3,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "f747b4b86256/Insert.DocValidation.OneFiftyInt · ops_per_sec (linux-wt-standalone)",
+   "name": "Insert.DocValidation.OneFiftyInt · ops_per_sec (linux-wt-standalone)",
+   "n_points": 588,
+   "higher_is_worse": false,
+   "alerts": [
+    {
+     "series_id": "f747b4b86256/Insert.DocValidation.OneFiftyInt · ops_per_sec (linux-wt-standalone)",
+     "tau": 39,
+     "t_alarm": 42,
+     "effect": -0.28625260914692174,
+     "p_value": 3.1781344350866045e-05,
+     "method": "robust_cusum",
+     "revision_tau": "a73671c2597429aaed26251bd6dc4a35f40b41a2",
+     "revision_alarm": "1bc449e8d7626639900cfddb19df4d974bdb7532",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "f747b4b86256/Insert.DocValidation.OneFiftyInt · ops_per_sec (linux-wt-standalone)",
+     "tau": 406,
+     "t_alarm": 409,
+     "effect": 0.02153789879338493,
+     "p_value": 0.00039042069671678295,
+     "method": "robust_cusum",
+     "revision_tau": "03d924729401107516e5a50dacb8f8c76943175e",
+     "revision_alarm": "99a8cd98824e8715ea04491ca1d5e6afd34456a9",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "f747b4b86256/Insert.DocValidation.OneFiftyInt · ops_per_sec (linux-wt-standalone)",
+     "tau": 539,
+     "t_alarm": 542,
+     "effect": 0.024226381966692464,
+     "p_value": 0.00379371054356874,
+     "method": "robust_cusum",
+     "revision_tau": "28812fce0bd40c9320740f0b9cbcb5f7b686eba7",
+     "revision_alarm": "064703b493175e9fc7a39c146af98146c630e5ce",
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

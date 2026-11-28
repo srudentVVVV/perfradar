@@ -26,6 +26,7 @@ python experiments/run_ranking.py [--dataset demo]       # E4-E5 (Mozilla build 
 python demo/make_history.py && python demo/run_history.py   # CI demo repo + benchmark history (E6)
 python experiments/ci_trials.py --artifacts ~/Downloads --tag-db   # CI/CD trials on the markdown-it-py fork (examples in /runs)
 python experiments/screenshots.py --base http://127.0.0.1:8765   # needs playwright + chromium
+python scripts/export_static.py                             # static copy for Netlify -> site/ (commit it; netlify.toml publishes it)
 ```
 
 Do not `pkill -f <pattern>` from a Bash command whose own text contains the pattern — it kills the calling shell.

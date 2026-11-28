@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test_dedupe — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="">Прогони</a>
+    <a href="/series" class="active">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/series">Набори даних</a></p>
+<h1>test_dedupe</h1>
+<div class="row mb-lg">
+  <span class="badge">ci</span><span class="badge">24 точок</span>
+  
+  <span class="badge">більше — гірше</span>
+</div>
+<div id="compare">
+
+  <div class="panel">
+  <div class="chart" data-chart='{"values": [81.4065, 85.818, 54.832, 54.317, 54.445, 54.19, 54.023, 55.12, 53.197, 53.694, 53.291, 52.613, 53.7825, 53.3715, 52.232, 53.0495, 52.623, 53.025, 53.8335, 53.0605, 53.843, 53.696, 53.3765, 53.238], "median": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 53.73825, 53.7825, 53.73925, 53.696], "s": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, 0.0, 0.0], "h": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5.50803, 5.461029, 5.386612, 5.371714], "alerts": [], "marks": []}'></div>
+  <p class="muted small mt-xs">Вертикальні лінії — τ̂ і t_alarm робастного CUSUM. Маркери — моменти сповіщень кожного методу. Трикутники — розмітка експертів, якщо вона є.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th class="num">Сповіщень</th><th>Моменти сповіщень (t_alarm)</th></tr></thead>
+    <tbody>
+    
+      <tr><td>Робастний CUSUM (запропонований)</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+      <tr><td>Порогове правило</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+      <tr><td>t-тест Perfherder</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+      <tr><td>PELT (офлайн)</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+</div>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

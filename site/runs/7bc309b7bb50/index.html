@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогін 7bc309b7bb50 — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="active">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/runs">Прогони</a></p>
+<div class="page-head">
+  <div class="row"><h1 class="m-0">Результат аналізу</h1><span class="badge mono">7bc309b7bb50</span></div>
+  <div class="actions">
+    <a class="btn" href="/runs/7bc309b7bb50/report.html">Завантажити HTML-звіт</a>
+    <a class="btn" href="/runs/7bc309b7bb50/result.json">JSON</a>
+  </div>
+</div>
+
+
+
+<div class="grid grid-4">
+  <div class="stat"><div class="label">Рядів</div><div class="value">3</div><div class="hint">240 вимірювань</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value danger">1</div><div class="hint">виявлено регресії</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value text">ні</div><div class="hint">лише виявлення</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value text">приклад без комітів</div><div class="hint">2026-11-22 23:20 UTC</div></div>
+</div>
+
+
+
+<div class="card">
+  <h2>Сповіщення</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ряд</th><th class="num">τ̂</th><th class="num">t_alarm</th><th class="num">Затримка</th><th class="num">Ефект</th><th class="num">p-value</th><th>Ревізія τ̂</th><th>Найімовірніший коміт</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><a href="#s-0-parse_json">parse_json</a></td>
+        <td class="num">52</td><td class="num">55</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+12.3 %</span></td>
+        <td class="num">7.37e-06</td>
+        <td class="mono">008159a028aa</td>
+        <td><span class="muted">—</span></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+
+
+<section class="card" id="s-0-parse_json">
+  <div class="row">
+    <h2 class="m-0">parse_json</h2>
+    <span class="badge danger">1 сповіщ.</span>
+    <span class="badge">80 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[120.347,118.936,116.404,120.653,121.524,121.362,121.402,117.234,122.595,119.507,118.245,119.023,118.572,117.7,119.723,120.024,119.412,120.014,119.46,118.548,118.792,120.607,117.383,118.862,121.323,120.129,120.819,119.743,117.811,119.087,119.939,119.086,119.457,120.04,121.225,118.986,121.709,119.747,121.407,121.658,122.727,121.551,121.573,122.672,116.96,118.173,121.512,116.202,120.08,120.069,117.276,118.251,135.419,135.22,133.073,132.613,132.822,135.085,131.592,134.22,131.477,135.898,134.563,136.728,129.964,130.431,133.017,137.088,132.036,136.679,134.497,134.477,135.514,132.298,133.021,131.838,134.385,137.871,133.465,135.163],"revisions":["f83db7e6b31d","a71c90bad21d","4ec6bfbdb701","29c0bf1687a5","d4b6c63f53b6","df0458723833","cee52aac0bdf","c93eba7f1115","314a1a683b2c","bce5d013646d","9fa463ae4473","8afc95abc46a","2106e6388207","fd432ea7cc6e","efbb47c4a173","f6cdd12f00d8","35a2d826f47d","cd893e1667c3","e1f3e63315ea","dbf10f99cc02","7d5a9a4ddadb","17c166a6bef2","0901bf9a313e","98a3eea483da","04ef73dd4733","a6e85630b8a0","3b873076090c","065118fe8053","a332a0176ca0","105585423eb2","8466c96aa9c6","46c700e631c3","479b10f090d3","82a395e1c306","6a287b7ca397","2ef36b670012","e1682a5d2cde","750a5e1f93b2","1939fb1c1da2","bd9d188623a3","7e7795f27dd8","c865724d1310","bbab74b2f76b","a42b25632f9c","b2ae6885bff4","f5a499cc4fd0","7a62a0c88f66","375d88150f81","e9a0fcd663b6","ee233ddb06af","7ca53c0efa96","21d012fcd350","008159a028aa","7d4c98d080a7","6608de4dad53","1b83754e15df","24e1379542e5","7a2e49ab7b76","f2a629a7ec6c","173ff7c1d63c","f10dc3ce91f4","e42a47cc9d9f","0a9a410c25d1","8bbff779e6e6","55dff924c358","e84c5a8cfbcd","be7d01b7c353","d98ea237c24d","5ac053dfb2a6","6ab70211c223","b7ff98475734","1b524d60f578","07039d0b6c68","1d7bf341367a","d5ffe338baba","29373251684e","3272112eb022","62d31f8f71a4","75689e2ada36","219287236424"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,119.4835,119.46,119.46,119.46,119.436,119.436,119.436,119.436,119.436,119.507,119.4835,119.507,119.4835,119.46,119.4835,119.4835,119.4835,119.4835,119.4835,119.4835,119.4835,119.4835,119.4835,119.4835,119.4835,119.46,119.4585,119.4585,119.4585,119.46,119.4835,119.4585,119.4585,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,134.3485,134.3485,134.3485,134.22,133.6465,134.22,134.22,134.22],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.371217,0.0,0.0,0.914968,0.934615,1.471659,1.201863,0.0,0.0,0.0,0.0,0.0,0.0,1.010773,0.079185,1.509834,1.238423,2.407083,3.793488,6.107264,1.293582,2.606248,4.872311,0.0,0.0,1.060639,0.0,0.0,0.0,0.0,0.0,5.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.011131,0.0,0.0,0.0,0.0,1.261492,0.397228,0.352196],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.916733,4.881667,4.881667,4.905496,4.893264,4.893264,4.893264,4.893264,4.893264,4.951786,4.916733,4.927966,4.880997,4.880674,4.771803,4.771803,4.771803,4.771803,4.771803,4.771803,4.771803,4.771803,4.771803,4.771803,4.771803,4.880674,4.881181,4.881181,4.893096,4.881667,4.880997,4.892103,5.02217,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5.357805,5.357805,5.357805,5.23539,5.412861,5.23539,5.23539,5.23539],"alerts":[{"tau":52,"t_alarm":55}],"y_title":"Значення"}'></div>
+
+  
+  <div class="mt-md">
+    <h3>Сповіщення 1: +12.3 % від точки 52 <span class="muted small">(підтверджено на 55, затримка 3, p = 7.37e-06)</span></h3>
+    
+  </div>
+  
+</section>
+
+<section class="card" id="s-1-render_page">
+  <div class="row">
+    <h2 class="m-0">render_page</h2>
+    <span class="badge ok">без регресій</span>
+    <span class="badge">80 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[45.225,45.075,44.758,46.069,44.995,44.5,43.365,45.868,45.602,45.194,44.817,46.361,44.947,44.429,45.456,44.688,44.94,44.647,44.801,43.566,44.231,44.306,43.764,44.718,45.172,44.106,46.814,44.817,45.287,44.004,44.185,46.372,45.498,44.823,43.782,46.331,44.152,44.546,44.815,45.267,44.964,44.924,46.684,45.05,45.349,43.732,45.636,43.461,44.389,47.032,44.299,44.95,43.964,43.964,45.956,44.573,44.881,44.695,43.701,44.828,45.902,44.294,45.353,45.926,43.908,45.725,43.291,45.538,44.655,43.986,44.842,44.417,43.496,45.885,45.965,44.06,44.587,44.517,44.726,43.839],"revisions":["f83db7e6b31d","a71c90bad21d","4ec6bfbdb701","29c0bf1687a5","d4b6c63f53b6","df0458723833","cee52aac0bdf","c93eba7f1115","314a1a683b2c","bce5d013646d","9fa463ae4473","8afc95abc46a","2106e6388207","fd432ea7cc6e","efbb47c4a173","f6cdd12f00d8","35a2d826f47d","cd893e1667c3","e1f3e63315ea","dbf10f99cc02","7d5a9a4ddadb","17c166a6bef2","0901bf9a313e","98a3eea483da","04ef73dd4733","a6e85630b8a0","3b873076090c","065118fe8053","a332a0176ca0","105585423eb2","8466c96aa9c6","46c700e631c3","479b10f090d3","82a395e1c306","6a287b7ca397","2ef36b670012","e1682a5d2cde","750a5e1f93b2","1939fb1c1da2","bd9d188623a3","7e7795f27dd8","c865724d1310","bbab74b2f76b","a42b25632f9c","b2ae6885bff4","f5a499cc4fd0","7a62a0c88f66","375d88150f81","e9a0fcd663b6","ee233ddb06af","7ca53c0efa96","21d012fcd350","008159a028aa","7d4c98d080a7","6608de4dad53","1b83754e15df","24e1379542e5","7a2e49ab7b76","f2a629a7ec6c","173ff7c1d63c","f10dc3ce91f4","e42a47cc9d9f","0a9a410c25d1","8bbff779e6e6","55dff924c358","e84c5a8cfbcd","be7d01b7c353","d98ea237c24d","5ac053dfb2a6","6ab70211c223","b7ff98475734","1b524d60f578","07039d0b6c68","1d7bf341367a","d5ffe338baba","29373251684e","3272112eb022","62d31f8f71a4","75689e2ada36","219287236424"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,44.9435,44.94,44.8785,44.817,44.809,44.809,44.809,44.809,44.809,44.809,44.809,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.817,44.82,44.817,44.817,44.817,44.817,44.808,44.808,44.808,44.808,44.808,44.808,44.7665,44.816,44.816,44.82,44.82,44.82,44.8255,44.8255,44.8255,44.8255,44.8255,44.8255,44.835,44.8255,44.819,44.819,44.819,44.819,44.8215,44.8215,44.777],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.140105,0.0,3.035566,2.549673,2.892566,0.973049,0.0,2.070669,2.696474,2.206393,0.0,1.672721,0.218389,0.0,0.0,0.145789,0.0,0.0,2.237553,2.079197,2.35926,0.268342,0.969229,0.0,0.0,2.545866,1.333559,1.016449,0.0,0.0,0.88518,0.101628,0.0,0.0,0.0,0.0,0.81037,0.0,0.117704,0.899468,0.0,0.42415,0.0,0.232025,0.0,0.0,0.0,0.0,0.0,0.697347,1.484552,0.132032,0.0,0.0,0.0,0.0],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.762685,4.773301,4.95804,5.02684,5.012465,5.012465,5.012465,5.012465,5.012465,5.012465,5.012465,5.07977,5.07977,5.07977,5.07977,5.243853,5.243853,5.243853,5.298106,5.243853,5.243853,5.217388,5.217388,5.217388,5.217388,5.217388,5.217388,5.217388,5.380055,5.298106,5.298106,5.298106,5.298106,5.389689,5.479688,5.479688,5.479688,5.479688,5.479688,5.541998,5.479424,5.479424,5.540157,5.540157,5.540157,5.737095,5.737095,5.737095,5.737095,5.780754,5.780754,5.780377,5.592888,5.58915,5.58915,5.58915,5.58915,5.651248,5.651248,5.712488],"alerts":[],"y_title":"Значення"}'></div>
+
+  
+</section>
+
+<section class="card" id="s-2-sort_items">
+  <div class="row">
+    <h2 class="m-0">sort_items</h2>
+    <span class="badge ok">без регресій</span>
+    <span class="badge">80 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[8.071,8.0,7.922,7.959,7.938,7.982,8.047,8.048,7.913,8.004,7.927,7.862,7.913,7.995,7.878,7.941,8.03,7.942,7.94,7.922,7.853,7.974,7.998,8.004,7.917,7.919,8.06,7.923,7.972,7.774,7.914,7.914,7.879,8.111,7.968,7.848,7.998,7.992,7.995,8.103,7.989,7.995,7.941,7.917,7.992,7.985,7.924,7.956,8.0,8.005,7.951,7.834,8.012,7.966,7.922,7.956,12.646,8.011,7.965,7.867,8.019,8.031,7.979,8.034,7.879,8.094,8.019,8.075,7.797,7.881,7.949,7.97,8.14,12.787,7.899,8.034,8.009,7.938,8.058,8.086],"revisions":["f83db7e6b31d","a71c90bad21d","4ec6bfbdb701","29c0bf1687a5","d4b6c63f53b6","df0458723833","cee52aac0bdf","c93eba7f1115","314a1a683b2c","bce5d013646d","9fa463ae4473","8afc95abc46a","2106e6388207","fd432ea7cc6e","efbb47c4a173","f6cdd12f00d8","35a2d826f47d","cd893e1667c3","e1f3e63315ea","dbf10f99cc02","7d5a9a4ddadb","17c166a6bef2","0901bf9a313e","98a3eea483da","04ef73dd4733","a6e85630b8a0","3b873076090c","065118fe8053","a332a0176ca0","105585423eb2","8466c96aa9c6","46c700e631c3","479b10f090d3","82a395e1c306","6a287b7ca397","2ef36b670012","e1682a5d2cde","750a5e1f93b2","1939fb1c1da2","bd9d188623a3","7e7795f27dd8","c865724d1310","bbab74b2f76b","a42b25632f9c","b2ae6885bff4","f5a499cc4fd0","7a62a0c88f66","375d88150f81","e9a0fcd663b6","ee233ddb06af","7ca53c0efa96","21d012fcd350","008159a028aa","7d4c98d080a7","6608de4dad53","1b83754e15df","24e1379542e5","7a2e49ab7b76","f2a629a7ec6c","173ff7c1d63c","f10dc3ce91f4","e42a47cc9d9f","0a9a410c25d1","8bbff779e6e6","55dff924c358","e84c5a8cfbcd","be7d01b7c353","d98ea237c24d","5ac053dfb2a6","6ab70211c223","b7ff98475734","1b524d60f578","07039d0b6c68","1d7bf341367a","d5ffe338baba","29373251684e","3272112eb022","62d31f8f71a4","75689e2ada36","219287236424"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,7.9415,7.941,7.941,7.941,7.941,7.941,7.9415,7.9415,7.9415,7.9415,7.9415,7.941,7.9405,7.94,7.94,7.94,7.94,7.94,7.94,7.94,7.94,7.94,7.94,7.94,7.941,7.941,7.941,7.941,7.941,7.941,7.941,7.941,7.9415,7.9415,7.9415,7.941,7.9415,7.9415,7.9415,7.9415,7.9465,7.9465,7.9465,7.9465,7.9465,7.9465,7.9465,7.9465,7.9465,7.9465,7.9465,7.95,7.95,7.95,7.95,7.95,7.95,7.95,7.95,7.95],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.042883,0.480589,1.017002,0.122178,0.0,1.689785,0.84792,0.911535,0.0,0.0,0.0,0.0,2.892292,2.947755,0.622662,1.273264,1.804838,2.395926,5.129514,0.47206,1.063148,0.582986,0.0,0.542395,0.941716,0.094251,0.0,0.743592,1.592574,1.303352,0.0,0.632181,0.525634,0.0,0.0,5.5,0.988162,0.991354,0.0,0.981836,2.208941,2.373212,3.661635,1.781994,4.296764,5.278599,2.126426,0.0,0.0,0.0,0.0,3.109951,8.609951,0.0,1.073812,1.679227,0.954397,2.477869,4.525945],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.515265,4.612382,4.612382,4.612382,4.612382,4.612382,4.545135,4.545135,4.545135,4.545135,4.545135,4.492893,4.485456,4.507893,4.507893,4.507893,4.507893,4.507893,4.507893,4.507893,4.507893,4.507893,4.507893,4.507893,4.492893,4.492893,4.492893,4.492893,4.477957,4.477957,4.477957,4.477957,4.627279,4.627279,4.627279,4.477957,4.470459,4.470459,4.470459,4.470459,4.492552,4.492552,4.492552,4.492552,4.492552,4.492552,4.492552,4.492552,4.492552,4.529866,4.529866,4.537093,4.529633,4.529633,4.529633,4.537093,4.537093,4.537093,4.537093,4.537093],"alerts":[],"y_title":"Значення"}'></div>
+
+  
+</section>
+
+
+<details class="card params">
+  <summary>Параметри прогону</summary>
+  <div class="grid grid-2">
+    <div><h3>Детектор</h3><div class="table-wrap"><table><tr><td class="mono">window</td><td class="num">40</td></tr><tr><td class="mono">min_history</td><td class="num">20</td></tr><tr><td class="mono">k</td><td class="num">0.5</td></tr><tr><td class="mono">h0</td><td class="num">4.0</td></tr><tr><td class="mono">lam</td><td class="num">20.0</td></tr><tr><td class="mono">z_clip</td><td class="num">6.0</td></tr><tr><td class="mono">n_confirm</td><td class="num">4</td></tr><tr><td class="mono">alpha</td><td class="num">0.05</td></tr><tr><td class="mono">delta_min</td><td class="num">0.02</td></tr><tr><td class="mono">delta_noise_mult</td><td class="num">3.0</td></tr><tr><td class="mono">two_sided</td><td class="num">False</td></tr><tr><td class="mono">adaptive</td><td class="num">True</td></tr><tr><td class="mono">variant</td><td class="num">plan</td></tr><tr><td class="mono">noise_est</td><td class="num">mad</td></tr><tr><td class="mono">rearm_min</td><td class="num">0</td></tr><tr><td class="mono">noise_carry</td><td class="num">False</td></tr><tr><td class="mono">confirm_noise_mult</td><td class="num">0.0</td></tr><tr><td class="mono">n_confirm_max</td><td class="num">12</td></tr></table></div></div>
+    <div><h3>Ранжувальник</h3><div class="table-wrap"><table>
+      <tr><td class="mono">weights</td><td class="num">T=0.40 F=0.25 H=0.15 D=0.20 </td></tr>
+      <tr><td class="mono">delta_before</td><td class="num">2</td></tr>
+      <tr><td class="mono">theta</td><td class="num">2.0</td></tr>
+    </table></div>
+    <p class="muted small">PerfRadar 0.1.0 · прогін <span class="mono">7bc309b7bb50</span></p></div>
+  </div>
+</details>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

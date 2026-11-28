@@ -1,0 +1,361 @@
+{
+ "run_id": "036b7dffc27e",
+ "created_at": "2026-11-21T19:01:06.992302+00:00",
+ "input_name": "Mozilla: bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 22,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+   "name": "bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+   "n_points": 2675,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 42,
+     "t_alarm": 45,
+     "effect": 0.15476190476190477,
+     "p_value": 0.0005741225344681735,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 81,
+     "t_alarm": 84,
+     "effect": 0.06893004115226338,
+     "p_value": 0.0024887261945890403,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 124,
+     "t_alarm": 127,
+     "effect": -0.07857142857142857,
+     "p_value": 0.02746812565966966,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 215,
+     "t_alarm": 218,
+     "effect": 0.09786006251502777,
+     "p_value": 0.04703100966842788,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 259,
+     "t_alarm": 262,
+     "effect": 0.28656503096712693,
+     "p_value": 0.02501639030283386,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 473,
+     "t_alarm": 476,
+     "effect": 0.06614785992217896,
+     "p_value": 0.03017190861045145,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 662,
+     "t_alarm": 665,
+     "effect": 0.13560157790927022,
+     "p_value": 0.001306326982072963,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 682,
+     "t_alarm": 685,
+     "effect": -0.11013622719926124,
+     "p_value": 0.0006587615283267457,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1229,
+     "t_alarm": 1232,
+     "effect": 0.13241650294695484,
+     "p_value": 0.01373225658570373,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1268,
+     "t_alarm": 1271,
+     "effect": 0.06384092098377805,
+     "p_value": 0.03734629536213462,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1295,
+     "t_alarm": 1298,
+     "effect": 0.18225480283114262,
+     "p_value": 0.002540937323546019,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1361,
+     "t_alarm": 1364,
+     "effect": -0.05527254202750903,
+     "p_value": 0.002934499112924308,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1433,
+     "t_alarm": 1436,
+     "effect": 0.0747368421052631,
+     "p_value": 0.0014279096859823185,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1644,
+     "t_alarm": 1647,
+     "effect": 0.11680167232819422,
+     "p_value": 0.0005855999840147288,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1749,
+     "t_alarm": 1752,
+     "effect": 0.09103007718924655,
+     "p_value": 0.00039042069671678295,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1785,
+     "t_alarm": 1788,
+     "effect": -0.11886242100145838,
+     "p_value": 0.00012712537740346418,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 1971,
+     "t_alarm": 1974,
+     "effect": 0.21099476439790582,
+     "p_value": 0.00039042069671678295,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 2070,
+     "t_alarm": 2073,
+     "effect": -0.18979808714133903,
+     "p_value": 0.0005858352946063348,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 2212,
+     "t_alarm": 2215,
+     "effect": 0.115263983272347,
+     "p_value": 0.005389396026585252,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 2290,
+     "t_alarm": 2293,
+     "effect": -0.07868980816912431,
+     "p_value": 0.0007570958914288946,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 2392,
+     "t_alarm": 2395,
+     "effect": 0.1389950846531949,
+     "p_value": 0.0006753711789243983,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr",
+     "tau": 2529,
+     "t_alarm": 2532,
+     "effect": 0.09249940091061577,
+     "p_value": 0.0007767968387453298,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

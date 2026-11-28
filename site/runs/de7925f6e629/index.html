@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогін de7925f6e629 — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="active">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/runs">Прогони</a></p>
+<div class="page-head">
+  <div class="row"><h1 class="m-0">Результат аналізу</h1><span class="badge mono">de7925f6e629</span></div>
+  <div class="actions">
+    <a class="btn" href="/runs/de7925f6e629/report.html">Завантажити HTML-звіт</a>
+    <a class="btn" href="/runs/de7925f6e629/result.json">JSON</a>
+  </div>
+</div>
+
+
+
+<div class="grid grid-4">
+  <div class="stat"><div class="label">Рядів</div><div class="value">4</div><div class="hint">184 вимірювань</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value danger">3</div><div class="hint">виявлено регресії</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value text">так</div><div class="hint">коміти передано</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value text">CI textkit (метод плану)</div><div class="hint">2026-11-21 20:04 UTC</div></div>
+</div>
+
+
+
+<div class="card">
+  <h2>Сповіщення</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ряд</th><th class="num">τ̂</th><th class="num">t_alarm</th><th class="num">Затримка</th><th class="num">Ефект</th><th class="num">p-value</th><th>Ревізія τ̂</th><th>Найімовірніший коміт</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><a href="#s-0-test_dedupe">test_dedupe</a></td>
+        <td class="num">32</td><td class="num">35</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+7517.0 %</span></td>
+        <td class="num">1.70e-05</td>
+        <td class="mono">125f54fd2dba</td>
+        <td><span class="mono">125f54fd2d</span> <span class="muted small">dedupe: simplify implementation, drop helper set</span></td>
+      </tr>
+    
+      <tr>
+        <td><a href="#s-0-test_sort_records">test_sort_records</a></td>
+        <td class="num">40</td><td class="num">43</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+61.5 %</span></td>
+        <td class="num">7.18e-04</td>
+        <td class="mono">1421f61edbac</td>
+        <td><span class="mono">bef5a6bf3e</span> <span class="muted small">records: defensive copy of input records</span></td>
+      </tr>
+    
+      <tr>
+        <td><a href="#s-0-test_tokenize">test_tokenize</a></td>
+        <td class="num">24</td><td class="num">27</td><td class="num">3</td>
+        <td class="num"><span class="badge danger">+213.9 %</span></td>
+        <td class="num">9.07e-04</td>
+        <td class="mono">fc03b92d7446</td>
+        <td><span class="mono">fc03b92d74</span> <span class="muted small">tokenize: validate tokens against the allowed alphabet</span></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+
+
+<section class="card" id="s-0-test_dedupe">
+  <div class="row">
+    <h2 class="m-0">test_dedupe</h2>
+    <span class="badge danger">1 сповіщ.</span>
+    <span class="badge">46 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[81.4065,85.818,54.832,54.317,54.445,54.19,54.023,55.12,53.197,53.694,53.291,52.613,53.7825,53.3715,52.232,53.0495,52.623,53.025,53.8335,53.0605,53.843,53.696,53.3765,53.238,53.064,52.326,53.884,52.396,53.7895,53.32,53.456,52.463,4077.845,4066.734,4066.939,4070.527,4010.3275,4055.186,4063.978,4037.5895,4070.561,4071.777,4085.0805,4047.523,4023.8195,4075.745],"revisions":["bba14a4fa3ac","0128b66d6c5f","01756e8e15c6","64caa7c80b37","6b1220663931","be81b94d1164","ff964ee07491","e640dced9f4f","ed9052d12383","bbedfee66c36","c0eb3a648468","b2a87134338d","fda8ae96d58e","a3b4b23aa97e","765d891f39ba","4e46a7c1893e","d54c246dd3a9","18d66c3a2828","9b3cb87b0b96","9f8ec809ddd0","0f7e8ce29384","b1130876003c","5b29438d99c9","b94a3ef2f12b","fc03b92d7446","ac5808746cd5","e84d09a9d556","661d391cfa5d","b5875b38ef3c","5f4f09cb11f1","226f11b423a2","afa2cc0c8b80","125f54fd2dba","1ab08fc9d8a9","1faf1f7cafbd","eee9e1741361","f957c6d74681","5e2705f65bd4","8e6f151f34db","bef5a6bf3e30","1421f61edbac","2f397725cb0e","0f4a14cb09c7","f62e1da78061","4141371ef4a7","3abccbef2b34"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,53.73825,53.7825,53.73925,53.696,53.695,53.694,53.53525,53.694,53.53525,53.694,53.53525,53.456,53.41625,null,null,null,null,null,null,null,null,null,null,null,null,null],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.5,null,null,null,null,null,null,null,null,null,null,null,null,null],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5.50803,5.461029,5.386612,5.371714,5.236996,5.376183,5.078401,5.376183,5.078401,5.376183,5.064,4.901941,4.937029,null,null,null,null,null,null,null,null,null,null,null,null,null],"alerts":[{"tau":32,"t_alarm":35}],"y_title":"Значення, us"}'></div>
+
+  
+  <div class="mt-md">
+    <h3>Сповіщення 1: +7517.0 % від точки 32 <span class="muted small">(підтверджено на 35, затримка 3, p = 1.70e-05)</span></h3>
+    
+    <p class="muted small">Кандидатів у вікні: 5. Показано топ-5 за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      
+        <tr class="top">
+          <td class="num">1</td>
+          <td class="mono">125f54fd2d<div class="files">2026-10-09 09:00</div></td>
+          <td class="commit-msg">dedupe: simplify implementation, drop helper set
+            <div class="files">Olena Koval, +1 / −3<br>textkit/dedupe.py</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням; зачіпає код компонента тесту</div></td>
+          <td class="num"><strong>0.699</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:20.0%"></span></span><span class="v">0.20</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">2</td>
+          <td class="mono">1ab08fc9d8<div class="files">2026-10-09 15:00</div></td>
+          <td class="commit-msg">docs: usage section 8
+            <div class="files">Taras Melnyk, +4 / −0<br>docs/usage.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.277</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:10.0%"></span></span><span class="v">0.10</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">3</td>
+          <td class="mono">afa2cc0c8b<div class="files">2026-10-09 03:00</div></td>
+          <td class="commit-msg">changelog update
+            <div class="files">Petro Hnatyk, +1 / −0<br>CHANGELOG.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.271</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:12.0%"></span></span><span class="v">0.12</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:5.0%"></span></span><span class="v">0.05</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">4</td>
+          <td class="mono">1faf1f7caf<div class="files">2026-10-09 21:00</div></td>
+          <td class="commit-msg">tests: case 7
+            <div class="files">Iryna Bondar, +5 / −0<br>tests/test_basic.py</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.183</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:37.0%"></span></span><span class="v">0.37</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:10.0%"></span></span><span class="v">0.10</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:10.0%"></span></span><span class="v">0.10</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">5</td>
+          <td class="mono">eee9e17413<div class="files">2026-10-10 03:00</div></td>
+          <td class="commit-msg">changelog update
+            <div class="files">Petro Hnatyk, +1 / −0<br>CHANGELOG.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.117</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:22.0%"></span></span><span class="v">0.22</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:12.0%"></span></span><span class="v">0.12</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:5.0%"></span></span><span class="v">0.05</span>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </div>
+  
+</section>
+
+<section class="card" id="s-1-test_sort_records">
+  <div class="row">
+    <h2 class="m-0">test_sort_records</h2>
+    <span class="badge danger">1 сповіщ.</span>
+    <span class="badge">46 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[459.9975,466.8365,317.022,572.904,314.452,579.041,313.414,313.9915,310.5765,302.0365,301.1115,296.6095,295.992,299.073,295.533,296.304,295.565,296.381,298.239,296.469,296.758,304.681,296.842,298.014,296.286,299.083,296.678,296.0655,296.376,296.722,298.489,303.065,297.763,296.843,302.948,304.283,297.217,302.296,296.4575,487.854,481.714,471.627,496.328,481.079,477.762,493.083],"revisions":["bba14a4fa3ac","0128b66d6c5f","01756e8e15c6","64caa7c80b37","6b1220663931","be81b94d1164","ff964ee07491","e640dced9f4f","ed9052d12383","bbedfee66c36","c0eb3a648468","b2a87134338d","fda8ae96d58e","a3b4b23aa97e","765d891f39ba","4e46a7c1893e","d54c246dd3a9","18d66c3a2828","9b3cb87b0b96","9f8ec809ddd0","0f7e8ce29384","b1130876003c","5b29438d99c9","b94a3ef2f12b","fc03b92d7446","ac5808746cd5","e84d09a9d556","661d391cfa5d","b5875b38ef3c","5f4f09cb11f1","226f11b423a2","afa2cc0c8b80","125f54fd2dba","1ab08fc9d8a9","1faf1f7cafbd","eee9e1741361","f957c6d74681","5e2705f65bd4","8e6f151f34db","bef5a6bf3e30","1421f61edbac","2f397725cb0e","0f4a14cb09c7","f62e1da78061","4141371ef4a7","3abccbef2b34"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,301.574,301.1115,301.574,301.1115,300.09225,299.073,299.078,299.073,298.656,298.239,298.1265,298.239,298.239,298.239,298.1265,298.1265,298.1265,298.1265,298.1265,298.1265,298.1265,null,null,null,null,null],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.997627,0.349912,0.0,1.16708,2.79575,1.981282,2.922927,1.845854,7.345854,5.5,null,null,null,null,null],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,6.369611,6.18477,6.27935,6.016574,5.70496,5.22188,5.19856,5.175281,5.043384,4.893619,4.834578,4.864389,4.864389,4.864389,4.776095,4.776095,4.776095,4.776095,4.776095,4.776095,4.776095,null,null,null,null,null],"alerts":[{"tau":40,"t_alarm":43}],"y_title":"Значення, us"}'></div>
+
+  
+  <div class="mt-md">
+    <h3>Сповіщення 1: +61.5 % від точки 40 <span class="muted small">(підтверджено на 43, затримка 3, p = 7.18e-04)</span></h3>
+    
+    <p class="muted small">Кандидатів у вікні: 5. Показано топ-5 за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      
+        <tr class="top">
+          <td class="num">1</td>
+          <td class="mono">bef5a6bf3e<div class="files">2026-10-11 03:00</div></td>
+          <td class="commit-msg">records: defensive copy of input records
+            <div class="files">Petro Hnatyk, +5 / −1<br>textkit/records.py</div>
+            <div class="why">Чому: зачіпає код компонента тесту; змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.588</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:17.0%"></span></span><span class="v">0.17</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:35.0%"></span></span><span class="v">0.35</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">2</td>
+          <td class="mono">1421f61edb<div class="files">2026-10-11 09:00</div></td>
+          <td class="commit-msg">docs: usage section 10
+            <div class="files">Olena Koval, +4 / −0<br>docs/usage.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.431</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:8.0%"></span></span><span class="v">0.08</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">3</td>
+          <td class="mono">2f397725cb<div class="files">2026-10-11 15:00</div></td>
+          <td class="commit-msg">tests: case 9
+            <div class="files">Taras Melnyk, +5 / −0<br>tests/test_basic.py</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.276</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:8.0%"></span></span><span class="v">0.08</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:10.0%"></span></span><span class="v">0.10</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">4</td>
+          <td class="mono">0f4a14cb09<div class="files">2026-10-11 21:00</div></td>
+          <td class="commit-msg">changelog update
+            <div class="files">Iryna Bondar, +1 / −0<br>CHANGELOG.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.170</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:37.0%"></span></span><span class="v">0.37</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:9.0%"></span></span><span class="v">0.09</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:5.0%"></span></span><span class="v">0.05</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">5</td>
+          <td class="mono">f62e1da780<div class="files">2026-10-12 03:00</div></td>
+          <td class="commit-msg">docs: usage section 11
+            <div class="files">Petro Hnatyk, +4 / −0<br>docs/usage.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.121</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:22.0%"></span></span><span class="v">0.22</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:8.0%"></span></span><span class="v">0.08</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </div>
+  
+</section>
+
+<section class="card" id="s-2-test_tokenize">
+  <div class="row">
+    <h2 class="m-0">test_tokenize</h2>
+    <span class="badge danger">1 сповіщ.</span>
+    <span class="badge">46 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[248.9825,388.932,254.787,253.456,254.6345,255.027,254.6625,251.541,249.903,251.2275,252.141,248.922,248.8345,248.9635,248.785,249.101,249.363,248.338,249.1745,247.904,248.608,248.0765,248.785,249.604,788.983,780.583,780.874,783.971,788.133,786.31,788.73,779.521,786.881,783.105,792.935,787.086,786.684,799.427,789.4595,797.7645,784.274,812.054,818.493,798.9035,784.31,809.867],"revisions":["bba14a4fa3ac","0128b66d6c5f","01756e8e15c6","64caa7c80b37","6b1220663931","be81b94d1164","ff964ee07491","e640dced9f4f","ed9052d12383","bbedfee66c36","c0eb3a648468","b2a87134338d","fda8ae96d58e","a3b4b23aa97e","765d891f39ba","4e46a7c1893e","d54c246dd3a9","18d66c3a2828","9b3cb87b0b96","9f8ec809ddd0","0f7e8ce29384","b1130876003c","5b29438d99c9","b94a3ef2f12b","fc03b92d7446","ac5808746cd5","e84d09a9d556","661d391cfa5d","b5875b38ef3c","5f4f09cb11f1","226f11b423a2","afa2cc0c8b80","125f54fd2dba","1ab08fc9d8a9","1faf1f7cafbd","eee9e1741361","f957c6d74681","5e2705f65bd4","8e6f151f34db","bef5a6bf3e30","1421f61edbac","2f397725cb0e","0f4a14cb09c7","f62e1da78061","4141371ef4a7","3abccbef2b34"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,249.633,249.363,249.26875,249.1745,249.26875,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,787.6095,787.086],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,5.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,4.432769],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.686443,4.487535,4.505087,4.398177,4.378637,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.613137,4.469407],"alerts":[{"tau":24,"t_alarm":27}],"y_title":"Значення, us"}'></div>
+
+  
+  <div class="mt-md">
+    <h3>Сповіщення 1: +213.9 % від точки 24 <span class="muted small">(підтверджено на 27, затримка 3, p = 9.07e-04)</span></h3>
+    
+    <p class="muted small">Кандидатів у вікні: 5. Показано топ-5 за оцінкою ризику R(c) = w₁T + w₂F + w₃H + w₄D.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Коміт</th><th>Опис</th><th class="num">R(c)</th><th>Розклад ознак</th></tr></thead>
+      <tbody>
+      
+        <tr class="top">
+          <td class="num">1</td>
+          <td class="mono">fc03b92d74<div class="files">2026-10-07 09:00</div></td>
+          <td class="commit-msg">tokenize: validate tokens against the allowed alphabet
+            <div class="files">Olena Koval, +6 / −1<br>textkit/tokenize.py</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням; зачіпає код компонента тесту</div></td>
+          <td class="num"><strong>0.752</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:20.0%"></span></span><span class="v">0.20</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:36.0%"></span></span><span class="v">0.36</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">2</td>
+          <td class="mono">b94a3ef2f1<div class="files">2026-10-07 03:00</div></td>
+          <td class="commit-msg">tokenize: clarify docstring
+            <div class="files">Petro Hnatyk, +1 / −1<br>textkit/tokenize.py</div>
+            <div class="why">Чому: зачіпає код компонента тесту; змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.536</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:100.0%"></span></span><span class="v">1.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:20.0%"></span></span><span class="v">0.20</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:7.0%"></span></span><span class="v">0.07</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">3</td>
+          <td class="mono">ac5808746c<div class="files">2026-10-07 15:00</div></td>
+          <td class="commit-msg">docs: usage section 6
+            <div class="files">Taras Melnyk, +4 / −0<br>docs/usage.md</div>
+            <div class="why">Чому: змінено безпосередньо перед погіршенням</div></td>
+          <td class="num"><strong>0.280</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:61.0%"></span></span><span class="v">0.61</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:12.0%"></span></span><span class="v">0.12</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:9.0%"></span></span><span class="v">0.09</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">4</td>
+          <td class="mono">e84d09a9d5<div class="files">2026-10-07 21:00</div></td>
+          <td class="commit-msg">changelog update
+            <div class="files">Iryna Bondar, +1 / −0<br>CHANGELOG.md</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.178</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:37.0%"></span></span><span class="v">0.37</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:14.0%"></span></span><span class="v">0.14</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:5.0%"></span></span><span class="v">0.05</span>
+          </div></td>
+        </tr>
+      
+        <tr class="">
+          <td class="num">5</td>
+          <td class="mono">661d391cfa<div class="files">2026-10-08 03:00</div></td>
+          <td class="commit-msg">tests: case 5
+            <div class="files">Petro Hnatyk, +5 / −0<br>tests/test_basic.py</div>
+            <div class="why">Чому: жодна ознака не домінує</div></td>
+          <td class="num"><strong>0.132</strong></td>
+          <td><div class="fbars">
+            <span class="k">T</span><span class="bar"><span class="f-T" style="width:22.0%"></span></span><span class="v">0.22</span><span class="k">F</span><span class="bar"><span class="f-F" style="width:0.0%"></span></span><span class="v">0.00</span><span class="k">H</span><span class="bar"><span class="f-H" style="width:14.0%"></span></span><span class="v">0.14</span><span class="k">D</span><span class="bar"><span class="f-D" style="width:10.0%"></span></span><span class="v">0.10</span>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </div>
+  
+</section>
+
+<section class="card" id="s-3-test_top_words">
+  <div class="row">
+    <h2 class="m-0">test_top_words</h2>
+    <span class="badge ok">без регресій</span>
+    <span class="badge">46 точок</span>
+    <span class="badge">більше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[96.823,61.896,64.9715,62.2445,61.769,62.208,60.986,61.807,61.018,60.587,61.174,60.207,60.845,60.789,59.77,60.421,59.775,60.333,61.122,60.216,60.446,59.97,60.462,60.7,60.62,61.228,61.115,59.916,61.085,60.97,61.815,60.425,60.662,61.628,60.323,59.909,60.042,60.411,61.069,61.082,61.925,60.838,60.141,60.417,60.9405,60.86],"revisions":["bba14a4fa3ac","0128b66d6c5f","01756e8e15c6","64caa7c80b37","6b1220663931","be81b94d1164","ff964ee07491","e640dced9f4f","ed9052d12383","bbedfee66c36","c0eb3a648468","b2a87134338d","fda8ae96d58e","a3b4b23aa97e","765d891f39ba","4e46a7c1893e","d54c246dd3a9","18d66c3a2828","9b3cb87b0b96","9f8ec809ddd0","0f7e8ce29384","b1130876003c","5b29438d99c9","b94a3ef2f12b","fc03b92d7446","ac5808746cd5","e84d09a9d556","661d391cfa5d","b5875b38ef3c","5f4f09cb11f1","226f11b423a2","afa2cc0c8b80","125f54fd2dba","1ab08fc9d8a9","1faf1f7cafbd","eee9e1741361","f957c6d74681","5e2705f65bd4","8e6f151f34db","bef5a6bf3e30","1421f61edbac","2f397725cb0e","0f4a14cb09c7","f62e1da78061","4141371ef4a7","3abccbef2b34"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,61.002,60.986,60.9155,60.845,60.817,60.789,60.789,60.789,60.817,60.845,60.9075,60.9075,60.9075,60.845,60.845,60.845,60.817,60.789,60.7445,60.7445,60.7445,60.7445,60.7445,60.7445,60.681,60.681],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.149345,0.131547,0.0,0.0,0.0,0.791351,0.0,0.0,0.757443,0.0,0.0,0.0,0.0,0.014388,0.049384,1.42068,1.068893,0.0,0.0,0.0,0.0],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5.509772,5.497527,5.370752,5.226139,5.058007,4.889721,4.889721,4.889721,4.872734,4.826523,4.923042,4.923042,4.943489,4.818726,4.818726,4.826523,4.872734,4.889721,4.830819,4.830819,4.830819,4.830819,4.830819,4.77029,4.786733,4.771096],"alerts":[],"y_title":"Значення, us"}'></div>
+
+  
+</section>
+
+
+<details class="card params">
+  <summary>Параметри прогону</summary>
+  <div class="grid grid-2">
+    <div><h3>Детектор</h3><div class="table-wrap"><table><tr><td class="mono">window</td><td class="num">40</td></tr><tr><td class="mono">min_history</td><td class="num">20</td></tr><tr><td class="mono">k</td><td class="num">0.5</td></tr><tr><td class="mono">h0</td><td class="num">4.0</td></tr><tr><td class="mono">lam</td><td class="num">20.0</td></tr><tr><td class="mono">z_clip</td><td class="num">6.0</td></tr><tr><td class="mono">n_confirm</td><td class="num">4</td></tr><tr><td class="mono">alpha</td><td class="num">0.05</td></tr><tr><td class="mono">delta_min</td><td class="num">0.02</td></tr><tr><td class="mono">delta_noise_mult</td><td class="num">3.0</td></tr><tr><td class="mono">two_sided</td><td class="num">False</td></tr><tr><td class="mono">adaptive</td><td class="num">True</td></tr><tr><td class="mono">variant</td><td class="num">plan</td></tr><tr><td class="mono">noise_est</td><td class="num">mad</td></tr><tr><td class="mono">rearm_min</td><td class="num">0</td></tr><tr><td class="mono">noise_carry</td><td class="num">False</td></tr><tr><td class="mono">confirm_noise_mult</td><td class="num">0.0</td></tr><tr><td class="mono">n_confirm_max</td><td class="num">12</td></tr></table></div></div>
+    <div><h3>Ранжувальник</h3><div class="table-wrap"><table>
+      <tr><td class="mono">weights</td><td class="num">T=0.40 F=0.25 H=0.15 D=0.20 </td></tr>
+      <tr><td class="mono">delta_before</td><td class="num">2</td></tr>
+      <tr><td class="mono">theta</td><td class="num">2.0</td></tr>
+    </table></div>
+    <p class="muted small">PerfRadar 0.1.0 · прогін <span class="mono">de7925f6e629</span></p></div>
+  </div>
+</details>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

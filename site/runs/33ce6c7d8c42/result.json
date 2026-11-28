@@ -1,0 +1,229 @@
+{
+ "run_id": "33ce6c7d8c42",
+ "created_at": "2026-11-22T21:32:25.647129+00:00",
+ "input_name": "Mozilla: google-search / largestContentfulPaint / windows10-64-shippable-qr",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 11,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+   "name": "google-search / largestContentfulPaint / windows10-64-shippable-qr",
+   "n_points": 1458,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 108,
+     "t_alarm": 111,
+     "effect": 0.0369246332827517,
+     "p_value": 0.00203515763169689,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 135,
+     "t_alarm": 138,
+     "effect": 0.0656438631790745,
+     "p_value": 0.03432638669386397,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 165,
+     "t_alarm": 168,
+     "effect": -0.08524590163934422,
+     "p_value": 0.02407280996763168,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 202,
+     "t_alarm": 205,
+     "effect": 0.11452902328814724,
+     "p_value": 0.0014305485487104582,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 235,
+     "t_alarm": 238,
+     "effect": -0.040453074433656956,
+     "p_value": 0.02472514798042364,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 289,
+     "t_alarm": 292,
+     "effect": 0.05172716114325798,
+     "p_value": 0.020714033505604437,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 850,
+     "t_alarm": 853,
+     "effect": 0.12431716603211387,
+     "p_value": 3.1781344350866045e-05,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 928,
+     "t_alarm": 931,
+     "effect": -0.15870939611946808,
+     "p_value": 0.0005851295502604823,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 1014,
+     "t_alarm": 1017,
+     "effect": 0.10230179028132992,
+     "p_value": 0.0027467260159412662,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 1161,
+     "t_alarm": 1164,
+     "effect": 0.07017096198009697,
+     "p_value": 0.0015365897481099157,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr",
+     "tau": 1218,
+     "t_alarm": 1221,
+     "effect": 0.04609010875194203,
+     "p_value": 0.04902937547147476,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

@@ -10,14 +10,18 @@
   <span class="badge">{{ 'більше — гірше' if s.higher_is_worse else 'менше — гірше' }}</span>
 </div>
 <div id="compare">
+{% if d %}
+  {% with chart = chart_cmp %}{% include "_series_compare.html.j2" %}{% endwith %}
+{% else %}
   <div class="panel">
     <div class="chart" data-chart='{{ chart }}'></div>
     <div class="row mt-sm">
-      <button class="btn btn-primary" hx-get="/series/{{ s.id | urlencode }}/detect" hx-target="#compare" hx-swap="innerHTML" hx-indicator="#ind">Запустити детектор</button>
+      <button class="btn btn-primary" hx-get="{{ series_href(s.id) }}/detect" hx-target="#compare" hx-swap="innerHTML" hx-indicator="#ind">Запустити детектор</button>
       <span id="ind" class="htmx-indicator muted small"><span class="spinner"></span> обчислюю…</span>
       <span class="muted small">Порівняння робастного CUSUM, порогового правила, t-тесту Perfherder і PELT на цьому ряді.</span>
     </div>
   </div>
+{% endif %}
 </div>
 {% endblock %}
 {% block scripts %}<script src="/static/charts.js"></script>{% endblock %}

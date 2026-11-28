@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>contended_update · ops_per_sec (linux-3-node-replSet) — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="">Прогони</a>
+    <a href="/series" class="active">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/series">Набори даних</a></p>
+<h1>contended_update · ops_per_sec (linux-3-node-replSet)</h1>
+<div class="row mb-lg">
+  <span class="badge">upload</span><span class="badge">73 точок</span>
+  
+  <span class="badge">менше — гірше</span>
+</div>
+<div id="compare">
+
+  <div class="panel">
+  <div class="chart" data-chart='{"values": [2359.3072856423246, 1998.477917458177, 2166.9150377645633, 2061.1891078956623, 2300.5952837796685, 2411.5310638761616, 2381.4091976193604, 2355.175917695076, 1676.140872806383, 1889.3195735873817, 2356.7511440131525, 2279.04113619351, 2064.661449955403, 2047.5191563942544, 2269.1210014279, 2371.376859474507, 2164.7403528406376, 1909.92218471594, 2030.9697207502215, 2377.3181111578824, 1990.9639408330731, 2502.1289546076628, 2373.502030426034, 2198.5584378765448, 2183.6075904453705, 2241.113680059422, 2174.3550207270023, 2401.398490513044, 2234.031647542232, 2455.5557620364, 2201.1947831683638, 2261.49838065188, 2320.5860163273387, 2252.8139399305014, 1923.8582799989179, 2417.174537185546, 2307.315969888106, 2435.0823078693356, 2344.3922556909156, 2354.2195961604793, 2303.5866452534397, 2325.4773568565265, 2356.855804796667, 2320.944692773136, 2454.2052633838416, 399.3401292943626, 372.1431784446074, 376.5080647485472, 393.6464046961704, 377.3949281340311, 388.3576336074859, 356.95703725659075, 398.8443507104702, 378.9920877126717, 2436.199715376812, 2348.4610851574876, 2456.540517126906, 2323.736065140263, 2397.842462449549, 2440.7232171111864, 2423.061079886529, 2291.017453055204, 2353.9602888780264, 2361.0972060349727, 2321.704971822037, 2371.0496344959033, 2361.653864170748, 2324.0217994789455, 2383.348339600657, 2245.6440916614415, 2358.084238988452, 2304.947925546867, 2402.8973167646627], "median": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2218.01802, 2218.01802, 2218.01802, 2269.121001, 2233.83972, 2198.558438, 2219.836059, 2198.558438, 2219.836059, 2234.031648, 2237.572664, 2234.031648, 2237.572664, 2241.11368, 2246.96381, 2246.96381, 2246.96381, 2252.81394, 2257.15616, 2261.498381, 2265.309691, 2265.309691, 2274.081069, 2289.81821, 2302.090965, 2305.451308, 2305.451308, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2306.361212, 2321.704972, 2322.720518, 2323.736065, 2323.878932, 2323.736065, 2323.878932, 2323.736065], "s": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.48744, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.340977, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.5, 11.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "h": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 12.293609, 12.293609, 12.452463, 9.869356, 11.726742, 12.672091, 12.250826, 12.534192, 12.250826, 11.404686, 11.306408, 11.404686, 11.148943, 10.894008, 10.248703, 10.248703, 10.623344, 10.242198, 10.057853, 9.762757, 9.409579, 9.409579, 9.193401, 8.658795, 7.981232, 8.42198, 8.42198, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 11.316477, 10.080237, 9.910226, 9.740363, 9.397428, 9.069742, 8.527575, 7.985966], "alerts": [{"tau": 45, "t_alarm": 48}], "marks": [{"x": [48], "name": "\u0420\u043e\u0431\u0430\u0441\u0442\u043d\u0438\u0439 CUSUM", "color": "#c2362b", "symbol": "diamond"}, {"x": [12, 34, 45], "name": "\u041f\u043e\u0440\u043e\u0433\u043e\u0432\u0435 \u043f\u0440\u0430\u0432\u0438\u043b\u043e", "color": "#8a3ffc", "symbol": "x"}, {"x": [45], "name": "PELT (\u043e\u0444\u043b\u0430\u0439\u043d)", "color": "#12857a", "symbol": "x"}]}'></div>
+  <p class="muted small mt-xs">Вертикальні лінії — τ̂ і t_alarm робастного CUSUM. Маркери — моменти сповіщень кожного методу. Трикутники — розмітка експертів, якщо вона є.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th class="num">Сповіщень</th><th>Моменти сповіщень (t_alarm)</th></tr></thead>
+    <tbody>
+    
+      <tr><td>Робастний CUSUM (запропонований)</td>
+        <td class="num">1</td>
+        <td class="mono small">48</td></tr>
+    
+      <tr><td>Порогове правило</td>
+        <td class="num">3</td>
+        <td class="mono small">12, 34, 45</td></tr>
+    
+      <tr><td>t-тест Perfherder</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+      <tr><td>PELT (офлайн)</td>
+        <td class="num">1</td>
+        <td class="mono small">45</td></tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+</div>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

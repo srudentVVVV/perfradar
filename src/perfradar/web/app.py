@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
@@ -10,6 +11,7 @@ import traceback
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from fastapi import APIRouter, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import (
@@ -140,7 +142,17 @@ def landing_numbers(summary: dict) -> list[dict[str, str]]:
     return out
 
 
-def create_app(db_path: str | None = None) -> FastAPI:
+STATIC_SERIES_PER_SOURCE = 12
+
+
+def series_slug(series_id: str) -> str:
+    """File-safe name of a series page in the static export (ids may hold '/', ':' and '{}')."""
+    return hashlib.sha1(series_id.encode("utf-8")).hexdigest()[:12]
+
+
+def create_app(db_path: str | None = None, static: bool = False) -> FastAPI:
+    """``static=True`` renders the pages for ``scripts/export_static.py``: no forms, no HTMX
+    calls, series pages addressed by slug with the method comparison precomputed."""
     app = FastAPI(
         title="PerfRadar API",
         version=__version__,
@@ -150,8 +162,15 @@ def create_app(db_path: str | None = None) -> FastAPI:
     templates.env.filters["fmt"] = _fmt
     templates.env.filters["pval"] = render._pval
     templates.env.globals.update(
-        htmx_cdn=HTMX_CDN, plotly_cdn=render.PLOTLY_CDN, version=__version__
+        htmx_cdn=HTMX_CDN, plotly_cdn=render.PLOTLY_CDN, version=__version__, static_site=static
     )
+
+    def series_href(series_id: str) -> str:
+        if static:
+            return f"/series/{series_slug(series_id)}/"
+        return "/series/" + quote(series_id, safe="/")
+
+    templates.env.globals["series_href"] = series_href
     app.mount("/static", StaticFiles(directory=str(HERE / "static")), name="static")
     jobs = Jobs()
     app.state.jobs = jobs
@@ -293,6 +312,12 @@ def create_app(db_path: str | None = None) -> FastAPI:
         c = conn()
         rows = repo.list_series(c, source or None, q or None, limit=50, offset=50 * page_no)
         sources = [r[0] for r in c.execute("SELECT source, COUNT(*) FROM series GROUP BY source")]
+        if static:
+            rows = [
+                r
+                for src in sources
+                for r in repo.list_series(c, src, limit=STATIC_SERIES_PER_SOURCE)
+            ]
         counts = dict(c.execute("SELECT source, COUNT(*) FROM series GROUP BY source").fetchall())
         ctx = dict(rows=rows, q=q, source=source, sources=sources, counts=counts, page_no=page_no)
         if request.headers.get("HX-Request"):
@@ -331,6 +356,10 @@ def create_app(db_path: str | None = None) -> FastAPI:
             "y_title": f"Значення{', ' + s.unit if s.unit else ''}",
             "marks": marks,
         }
+        ctx = {}
+        if static:
+            d = service.detect_series(series_id, conn=c)
+            ctx = {"d": d, "chart_cmp": _compare_chart(d)}
         return page(
             request,
             "series_view.html.j2",
@@ -339,6 +368,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
             n_ann=len(ann),
             chart=json.dumps(chart),
             active="series",
+            **ctx,
         )
 
     @app.get("/experiments", response_class=HTMLResponse, include_in_schema=False)

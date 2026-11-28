@@ -21,11 +21,12 @@
 <nav class="toc" aria-label="Зміст експериментів">
   <p class="toc-title">Зміст</p>
   <ol>
-    <li><a href="#rerun">Перезапуск</a></li>
+    {% if not static_site %}<li><a href="#rerun">Перезапуск</a></li>{% endif %}
     {% for key, anchor, label in toc %}{% if summary.get(key) %}<li><a href="#{{ anchor }}">{{ label }}</a></li>{% endif %}{% endfor %}
   </ol>
 </nav>
 <div>
+{% if not static_site %}
 <div class="card" id="rerun">
   <h2>Перезапуск</h2>
   <div class="row">
@@ -36,6 +37,7 @@
   </div>
   <div class="mt-sm" id="job">{% include "_job_status.html.j2" %}</div>
 </div>
+{% endif %}
 
 {% set e1 = summary.get('e1') %}
 {% if e1 %}

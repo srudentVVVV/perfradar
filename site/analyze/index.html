@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аналіз — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="active">Аналіз</a>
+    <a href="/runs" class="">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<div class="split-form">
+<div>
+  <h1>Аналіз вимірювань</h1>
+  <p class="lead muted">Завантажте результати бенчмарків. Якщо додати коміти, PerfRadar також ранжує підозрілі коміти для кожної виявленої регресії.</p>
+  
+</div>
+
+<div>
+
+<div class="panel">
+  <h2>Аналіз доступний у локальній версії</h2>
+  <p>Це статична копія сайту: вона показує збережені прогони, експерименти й набори даних, але не обробляє файли. Щоб проаналізувати свої вимірювання, встановіть PerfRadar і запустіть вебінтерфейс або CLI:</p>
+  <pre class="code">pip install -e .
+perfradar serve --port 8000
+perfradar analyze --measurements history.csv --repo . --report report.html</pre>
+  <p class="mt-md mb-0">Приклади вхідних файлів: <a href="/static/measurements.csv" download>measurements.csv</a>, <a href="/static/commits.json" download>commits.json</a>, <a href="/static/components.yaml" download>components.yaml</a>. Готовий результат на прикладі — <a href="/demo">демо-прогін</a>.</p>
+</div>
+
+</div>
+</div>
+
+</main>
+
+<script>
+  var form = document.getElementById("analyze-form");
+  if (form) form.addEventListener("submit", function () {
+    var b = document.getElementById("submit-btn");
+    setTimeout(function () { b.disabled = true; b.innerHTML = '<span class="spinner"></span> Аналізую…'; }, 0);
+  });
+</script>
+
+</body>
+</html>

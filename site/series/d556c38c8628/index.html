@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>render_page — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="">Прогони</a>
+    <a href="/series" class="active">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/series">Набори даних</a></p>
+<h1>render_page</h1>
+<div class="row mb-lg">
+  <span class="badge">upload</span><span class="badge">80 точок</span>
+  
+  <span class="badge">більше — гірше</span>
+</div>
+<div id="compare">
+
+  <div class="panel">
+  <div class="chart" data-chart='{"values": [45.225, 45.075, 44.758, 46.069, 44.995, 44.5, 43.365, 45.868, 45.602, 45.194, 44.817, 46.361, 44.947, 44.429, 45.456, 44.688, 44.94, 44.647, 44.801, 43.566, 44.231, 44.306, 43.764, 44.718, 45.172, 44.106, 46.814, 44.817, 45.287, 44.004, 44.185, 46.372, 45.498, 44.823, 43.782, 46.331, 44.152, 44.546, 44.815, 45.267, 44.964, 44.924, 46.684, 45.05, 45.349, 43.732, 45.636, 43.461, 44.389, 47.032, 44.299, 44.95, 43.964, 43.964, 45.956, 44.573, 44.881, 44.695, 43.701, 44.828, 45.902, 44.294, 45.353, 45.926, 43.908, 45.725, 43.291, 45.538, 44.655, 43.986, 44.842, 44.417, 43.496, 45.885, 45.965, 44.06, 44.587, 44.517, 44.726, 43.839], "median": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 44.9435, 44.94, 44.8785, 44.817, 44.809, 44.809, 44.809, 44.809, 44.809, 44.809, 44.809, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.817, 44.82, 44.817, 44.817, 44.817, 44.817, 44.808, 44.808, 44.808, 44.808, 44.808, 44.808, 44.7665, 44.816, 44.816, 44.82, 44.82, 44.82, 44.8255, 44.8255, 44.8255, 44.8255, 44.8255, 44.8255, 44.835, 44.8255, 44.819, 44.819, 44.819, 44.819, 44.8215, 44.8215, 44.777], "s": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, 0.0, 0.0, 0.140105, 0.0, 3.035566, 2.549673, 2.892566, 0.973049, 0.0, 2.070669, 2.696474, 2.206393, 0.0, 1.672721, 0.218389, 0.0, 0.0, 0.145789, 0.0, 0.0, 2.237553, 2.079197, 2.35926, 0.268342, 0.969229, 0.0, 0.0, 2.545866, 1.333559, 1.016449, 0.0, 0.0, 0.88518, 0.101628, 0.0, 0.0, 0.0, 0.0, 0.81037, 0.0, 0.117704, 0.899468, 0.0, 0.42415, 0.0, 0.232025, 0.0, 0.0, 0.0, 0.0, 0.0, 0.697347, 1.484552, 0.132032, 0.0, 0.0, 0.0, 0.0], "h": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 4.762685, 4.773301, 4.95804, 5.02684, 5.012465, 5.012465, 5.012465, 5.012465, 5.012465, 5.012465, 5.012465, 5.07977, 5.07977, 5.07977, 5.07977, 5.243853, 5.243853, 5.243853, 5.298106, 5.243853, 5.243853, 5.217388, 5.217388, 5.217388, 5.217388, 5.217388, 5.217388, 5.217388, 5.380055, 5.298106, 5.298106, 5.298106, 5.298106, 5.389689, 5.479688, 5.479688, 5.479688, 5.479688, 5.479688, 5.541998, 5.479424, 5.479424, 5.540157, 5.540157, 5.540157, 5.737095, 5.737095, 5.737095, 5.737095, 5.780754, 5.780754, 5.780377, 5.592888, 5.58915, 5.58915, 5.58915, 5.58915, 5.651248, 5.651248, 5.712488], "alerts": [], "marks": []}'></div>
+  <p class="muted small mt-xs">Вертикальні лінії — τ̂ і t_alarm робастного CUSUM. Маркери — моменти сповіщень кожного методу. Трикутники — розмітка експертів, якщо вона є.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th class="num">Сповіщень</th><th>Моменти сповіщень (t_alarm)</th></tr></thead>
+    <tbody>
+    
+      <tr><td>Робастний CUSUM (запропонований)</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+      <tr><td>Порогове правило</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+      <tr><td>t-тест Perfherder</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+      <tr><td>PELT (офлайн)</td>
+        <td class="num">0</td>
+        <td class="mono small"></td></tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+</div>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

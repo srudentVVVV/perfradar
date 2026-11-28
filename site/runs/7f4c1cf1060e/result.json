@@ -1,0 +1,241 @@
+{
+ "run_id": "7f4c1cf1060e",
+ "created_at": "2026-11-22T21:58:51.422166+00:00",
+ "input_name": "Mozilla: outlook / SpeedIndex / linux1804-64-shippable-qr",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 12,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+   "name": "outlook / SpeedIndex / linux1804-64-shippable-qr",
+   "n_points": 2671,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 79,
+     "t_alarm": 82,
+     "effect": 0.09535316501402659,
+     "p_value": 0.0005830156897492727,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 171,
+     "t_alarm": 174,
+     "effect": 0.15271341463414623,
+     "p_value": 0.001338256406645689,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 255,
+     "t_alarm": 258,
+     "effect": 0.03975162841663127,
+     "p_value": 0.0053925909778975295,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 694,
+     "t_alarm": 697,
+     "effect": -0.02398131792461301,
+     "p_value": 0.049752856332550034,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 947,
+     "t_alarm": 950,
+     "effect": -0.029282796732340223,
+     "p_value": 0.0022732350917375565,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 1104,
+     "t_alarm": 1107,
+     "effect": 0.033408868201861806,
+     "p_value": 0.0019987858098286116,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 1265,
+     "t_alarm": 1268,
+     "effect": 0.024773817475256515,
+     "p_value": 0.037598249736650186,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 1670,
+     "t_alarm": 1673,
+     "effect": 0.022788532222494374,
+     "p_value": 0.0011763713138275439,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 1788,
+     "t_alarm": 1791,
+     "effect": -0.02560177681733603,
+     "p_value": 0.002118781018627715,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 1818,
+     "t_alarm": 1821,
+     "effect": 0.0212693917754246,
+     "p_value": 0.008442613718389834,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 2502,
+     "t_alarm": 2505,
+     "effect": -0.034812349222829574,
+     "p_value": 0.0006753711789243983,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "7f4c1cf1060e/outlook / SpeedIndex / linux1804-64-shippable-qr",
+     "tau": 2665,
+     "t_alarm": 2668,
+     "effect": 0.02395553006573447,
+     "p_value": 0.027800900177530917,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

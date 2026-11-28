@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Експерименти — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="active">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<div class="page-head">
+  <div><h1>Експерименти</h1>
+  <p class="lead">Результати для розділу 3 роботи. Тут показано лише те, що збережено в <code>experiments/results/</code>. Параметри всіх методів підібрано лише на навчальній частині.</p></div>
+</div>
+
+
+<div class="with-toc">
+<nav class="toc" aria-label="Зміст експериментів">
+  <p class="toc-title">Зміст</p>
+  <ol>
+    
+    <li><a href="#e1">E1–E3. Виявлення</a></li><li><a href="#e2">E2. Чутливість</a></li><li><a href="#e4-mozilla">Ранжування: Mozilla</a></li><li><a href="#e4-demo">Ранжування: демо</a></li><li><a href="#improve-cv">Покращення: CV</a></li><li><a href="#improve-final">Покращення: тест</a></li><li><a href="#r1">R1. Ширше вікно</a></li><li><a href="#mongodb-transfer">MongoDB: перенесення</a></li><li><a href="#mongodb-within">MongoDB: підгонка</a></li>
+  </ol>
+</nav>
+<div>
+
+
+
+
+<div class="card" id="e1">
+  <h2>Таблиця 1. Виявлення (E1)</h2>
+  <p class="muted small">87 тестових рядів Mozilla з 174, 389 еталонних точок. Допуск M = 5, seed 42. Еталон — consensus of >= ceil(n/2) annotators within ±2 points; mean-level changes.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th>Режим</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Медіанна затримка</th><th class="num">FP / 1000</th><th class="num">F1 (TCPDBench)</th></tr></thead>
+    <tbody>
+      <tr class="top"><td>Робастний CUSUM (запропонований)</td><td>онлайн</td>
+        <td class="num">0.283</td><td class="num">0.506</td><td class="num"><strong>0.363</strong></td>
+        <td class="num">5.0</td><td class="num">3.47</td><td class="num">0.658</td></tr>
+    
+      <tr class=""><td>CUSUM з фіксованим порогом</td><td>онлайн</td>
+        <td class="num">0.325</td><td class="num">0.491</td><td class="num"><strong>0.391</strong></td>
+        <td class="num">5.0</td><td class="num">2.75</td><td class="num">0.642</td></tr>
+    
+      <tr class=""><td>Порогове правило</td><td>онлайн</td>
+        <td class="num">0.054</td><td class="num">0.144</td><td class="num"><strong>0.079</strong></td>
+        <td class="num">0.0</td><td class="num">6.77</td><td class="num">0.362</td></tr>
+    
+      <tr class=""><td>t-тест Perfherder</td><td>онлайн</td>
+        <td class="num">0.511</td><td class="num">0.560</td><td class="num"><strong>0.534</strong></td>
+        <td class="num">5.0</td><td class="num">1.45</td><td class="num">0.727</td></tr>
+    
+      <tr class=""><td>PELT (онлайн на префіксах)</td><td>онлайн</td>
+        <td class="num">0.113</td><td class="num">0.452</td><td class="num"><strong>0.181</strong></td>
+        <td class="num">4.0</td><td class="num">9.59</td><td class="num">0.640</td></tr>
+    
+      <tr class=""><td>PELT (офлайн)</td><td>офлайн</td>
+        <td class="num">0.449</td><td class="num">0.524</td><td class="num"><strong>0.484</strong></td>
+        <td class="num">0.0</td><td class="num">1.74</td><td class="num">0.702</td></tr>
+    
+      <tr class=""><td>E-Divisive (офлайн)</td><td>офлайн</td>
+        <td class="num">0.433</td><td class="num">0.638</td><td class="num"><strong>0.516</strong></td>
+        <td class="num">0.0</td><td class="num">2.26</td><td class="num">0.747</td></tr>
+    </tbody>
+  </table></div>
+  
+  
+  <h3 class="mt-md">E3. Адаптивний поріг проти фіксованого</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Варіант</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">FP / 1000</th></tr></thead>
+    <tbody><tr><td>Робастний CUSUM (запропонований)</td><td class="num">0.283</td><td class="num">0.506</td><td class="num">0.363</td><td class="num">3.47</td></tr><tr><td>CUSUM з фіксованим порогом</td><td class="num">0.325</td><td class="num">0.491</td><td class="num">0.391</td><td class="num">2.75</td></tr></tbody>
+  </table></div>
+  
+</div>
+
+
+
+<div class="card" id="e2">
+  <h2>E2. Чутливість до величини регресії та шуму</h2>
+  <img src="/results/e2_sensitivity.png" alt="F1 і затримка залежно від величини регресії" class="figure-img">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Шум σ</th><th>Зсув</th><th class="num">F1</th><th class="num">Recall</th><th class="num">Виявлено ≤ 50 точок</th><th class="num">Медіанна затримка</th></tr></thead>
+    <tbody><tr><td>1 %</td><td>1.0 %</td><td class="num">0.051</td><td class="num">0.040</td><td class="num">0.30</td><td class="num">24.0</td></tr><tr><td>1 %</td><td>2.0 %</td><td class="num">0.252</td><td class="num">0.260</td><td class="num">0.70</td><td class="num">8.0</td></tr><tr><td>1 %</td><td>3.0 %</td><td class="num">0.635</td><td class="num">0.660</td><td class="num">0.94</td><td class="num">4.0</td></tr><tr><td>1 %</td><td>5.0 %</td><td class="num">0.935</td><td class="num">1.000</td><td class="num">1.00</td><td class="num">3.0</td></tr><tr><td>1 %</td><td>7.5 %</td><td class="num">0.952</td><td class="num">1.000</td><td class="num">1.00</td><td class="num">3.0</td></tr><tr><td>1 %</td><td>10.0 %</td><td class="num">0.971</td><td class="num">1.000</td><td class="num">1.00</td><td class="num">3.0</td></tr><tr><td>3 %</td><td>1.0 %</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.08</td><td class="num">40.0</td></tr><tr><td>3 %</td><td>2.0 %</td><td class="num">0.029</td><td class="num">0.020</td><td class="num">0.06</td><td class="num">31.0</td></tr><tr><td>3 %</td><td>3.0 %</td><td class="num">0.080</td><td class="num">0.060</td><td class="num">0.16</td><td class="num">23.0</td></tr><tr><td>3 %</td><td>5.0 %</td><td class="num">0.156</td><td class="num">0.140</td><td class="num">0.46</td><td class="num">10.0</td></tr><tr><td>3 %</td><td>7.5 %</td><td class="num">0.218</td><td class="num">0.220</td><td class="num">0.74</td><td class="num">9.0</td></tr><tr><td>3 %</td><td>10.0 %</td><td class="num">0.750</td><td class="num">0.780</td><td class="num">0.96</td><td class="num">4.0</td></tr><tr><td>5 %</td><td>1.0 %</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.04</td><td class="num">29.5</td></tr><tr><td>5 %</td><td>2.0 %</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.10</td><td class="num">32.0</td></tr><tr><td>5 %</td><td>3.0 %</td><td class="num">0.031</td><td class="num">0.020</td><td class="num">0.06</td><td class="num">14.0</td></tr><tr><td>5 %</td><td>5.0 %</td><td class="num">0.100</td><td class="num">0.080</td><td class="num">0.28</td><td class="num">20.5</td></tr><tr><td>5 %</td><td>7.5 %</td><td class="num">0.048</td><td class="num">0.040</td><td class="num">0.42</td><td class="num">11.0</td></tr><tr><td>5 %</td><td>10.0 %</td><td class="num">0.176</td><td class="num">0.160</td><td class="num">0.70</td><td class="num">13.0</td></tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+
+<div class="card" id="e4-mozilla">
+  <h2>Таблиця 2. Ранжування комітів (Mozilla)</h2>
+  <p class="muted small">Хронологічне розбиття. Навчання: 92 сповіщень, тест: 93 сповіщень із відомим винним комітом у вікні кандидатів. Медіана кандидатів: 3, частка комітів винного бага серед кандидатів: 52 %.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">Top-5</th><th class="num">MRR</th><th class="num">Кандидатів</th></tr></thead>
+    <tbody><tr class=""><td>R(c), ваги за замовчуванням</td><td class="num">0.925</td><td class="num">0.968</td><td class="num">0.978</td><td class="num">0.950</td><td class="num">6.1</td></tr><tr class="top"><td>R(c), ваги навчено (LogReg)</td><td class="num">0.935</td><td class="num">0.968</td><td class="num">0.978</td><td class="num">0.954</td><td class="num">6.1</td></tr><tr class=""><td>Останній коміт у вікні</td><td class="num">0.806</td><td class="num">0.935</td><td class="num">0.978</td><td class="num">0.872</td><td class="num">6.1</td></tr><tr class=""><td>Лише T</td><td class="num">0.892</td><td class="num">0.968</td><td class="num">0.978</td><td class="num">0.928</td><td class="num">6.1</td></tr><tr class=""><td>Лише розмір змін</td><td class="num">0.634</td><td class="num">0.935</td><td class="num">0.968</td><td class="num">0.785</td><td class="num">6.1</td></tr><tr class=""><td>Випадковий порядок (100 перестановок)</td><td class="num">0.518</td><td class="num">0.911</td><td class="num">0.950</td><td class="num">0.717</td><td class="num">6.1</td></tr></tbody>
+  </table></div>
+  <h3 class="mt-md">Таблиця 3. Абляція</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Варіант</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">Top-5</th><th class="num">MRR</th><th>Ваги</th></tr></thead>
+    <tbody><tr><td>повна модель</td><td class="num">0.935</td><td class="num">0.968</td><td class="num">0.978</td><td class="num">0.954</td><td class="mono small">T=0.73 F=0.16 H=0.11 D=0.00 </td></tr><tr><td>без T</td><td class="num">0.763</td><td class="num">0.957</td><td class="num">0.978</td><td class="num">0.861</td><td class="mono small">T=0.00 F=0.64 H=0.36 D=0.00 </td></tr><tr><td>без F</td><td class="num">0.946</td><td class="num">0.978</td><td class="num">0.978</td><td class="num">0.961</td><td class="mono small">T=0.85 F=0.00 H=0.15 D=0.00 </td></tr><tr><td>без H</td><td class="num">0.892</td><td class="num">0.968</td><td class="num">0.989</td><td class="num">0.928</td><td class="mono small">T=0.82 F=0.18 H=0.00 D=0.00 </td></tr><tr><td>без D</td><td class="num">0.935</td><td class="num">0.968</td><td class="num">0.978</td><td class="num">0.954</td><td class="mono small">T=0.73 F=0.16 H=0.11 D=0.00 </td></tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+<div class="card" id="e4-demo">
+  <h2>Таблиця 2. Ранжування комітів (демо-репозиторій)</h2>
+  <p class="muted small">Без навчання (ваги за замовчуванням), 3 сповіщень — ілюстрація, а не статистична оцінка.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">Top-5</th><th class="num">MRR</th><th class="num">Кандидатів</th></tr></thead>
+    <tbody><tr class=""><td>R(c), ваги за замовчуванням</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">5.0</td></tr><tr class="top"><td>R(c), ваги навчено (LogReg)</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">5.0</td></tr><tr class=""><td>Останній коміт у вікні</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">1.000</td><td class="num">0.233</td><td class="num">5.0</td></tr><tr class=""><td>Лише T</td><td class="num">0.667</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">0.778</td><td class="num">5.0</td></tr><tr class=""><td>Лише розмір змін</td><td class="num">0.667</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">0.833</td><td class="num">5.0</td></tr><tr class=""><td>Випадковий порядок (100 перестановок)</td><td class="num">0.247</td><td class="num">0.677</td><td class="num">1.000</td><td class="num">0.493</td><td class="num">5.0</td></tr></tbody>
+  </table></div>
+  <h3 class="mt-md">Таблиця 3. Абляція</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Варіант</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">Top-5</th><th class="num">MRR</th><th>Ваги</th></tr></thead>
+    <tbody><tr><td>повна модель</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="mono small">T=0.40 F=0.25 H=0.15 D=0.20 </td></tr><tr><td>без T</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="mono small">T=0.00 F=0.25 H=0.15 D=0.20 </td></tr><tr><td>без F</td><td class="num">0.667</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">0.833</td><td class="mono small">T=0.40 F=0.00 H=0.15 D=0.20 </td></tr><tr><td>без H</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="mono small">T=0.40 F=0.25 H=0.00 D=0.20 </td></tr><tr><td>без D</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="mono small">T=0.40 F=0.25 H=0.15 D=0.00 </td></tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+
+<div class="card" id="improve-cv">
+  <h2>Покращення детектора: крос-валідація (лише навчальна половина)</h2>
+  <p class="muted small">87 рядів, 2 repeats x 2 folds over training series, seeds 101, 202. Параметри обираються на одній половині фолду й оцінюються на іншій. Тестову половину E1 тут не використано.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Варіант</th><th class="num">Конфігурацій</th><th class="num">CV F1</th><th class="num">± sd</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">FP / 1000</th><th class="num">Затримка</th></tr></thead>
+    <tbody><tr class=""><td>Робастний CUSUM (базовий режим, сітка E1)</td><td class="num">864</td><td class="num"><strong>0.335</strong></td><td class="num">0.028</td><td class="num">0.303</td><td class="num">0.382</td><td class="num">2.57</td><td class="num">5.0</td></tr><tr class=""><td>t-тест Perfherder</td><td class="num">243</td><td class="num"><strong>0.495</strong></td><td class="num">0.008</td><td class="num">0.618</td><td class="num">0.425</td><td class="num">0.84</td><td class="num">5.0</td></tr><tr class=""><td>V1: випадковий пошук параметрів</td><td class="num">400</td><td class="num"><strong>0.405</strong></td><td class="num">0.015</td><td class="num">0.360</td><td class="num">0.492</td><td class="num">2.66</td><td class="num">3.0</td></tr><tr class=""><td>V4: шум за MAD різниць</td><td class="num">400</td><td class="num"><strong>0.418</strong></td><td class="num">0.015</td><td class="num">0.339</td><td class="num">0.576</td><td class="num">3.40</td><td class="num">3.0</td></tr><tr class=""><td>V5: захист від каскаду</td><td class="num">400</td><td class="num"><strong>0.398</strong></td><td class="num">0.014</td><td class="num">0.331</td><td class="num">0.526</td><td class="num">3.18</td><td class="num">3.0</td></tr><tr class=""><td>V3: підтвердження залежить від шуму</td><td class="num">400</td><td class="num"><strong>0.409</strong></td><td class="num">0.014</td><td class="num">0.366</td><td class="num">0.494</td><td class="num">2.61</td><td class="num">3.5</td></tr><tr class=""><td>V4 + V5</td><td class="num">400</td><td class="num"><strong>0.410</strong></td><td class="num">0.019</td><td class="num">0.321</td><td class="num">0.569</td><td class="num">3.47</td><td class="num">2.8</td></tr><tr class=""><td>V3 + V4</td><td class="num">400</td><td class="num"><strong>0.412</strong></td><td class="num">0.021</td><td class="num">0.368</td><td class="num">0.490</td><td class="num">2.58</td><td class="num">3.5</td></tr><tr class=""><td>V3 + V4 + V5</td><td class="num">400</td><td class="num"><strong>0.418</strong></td><td class="num">0.006</td><td class="num">0.323</td><td class="num">0.595</td><td class="num">3.60</td><td class="num">2.0</td></tr><tr class=""><td>V8: голосування CUSUM + Perfherder (V4)</td><td class="num">450</td><td class="num"><strong>0.491</strong></td><td class="num">0.015</td><td class="num">0.617</td><td class="num">0.410</td><td class="num">0.74</td><td class="num">5.0</td></tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+<div class="card" id="improve-final">
+  <h2>Покращення детектора: фінальний тест</h2>
+  <p class="muted small">Один запуск на тестовій половині E1 (87 рядів). Найкращий варіант за CV — V4. У дужках — 95 % бутстреп-інтервали; якщо інтервал різниці містить 0, різниця не значуща.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">95 % CI</th><th class="num">FP / 1000</th><th class="num">Затримка</th><th class="num">Δ vs план</th><th class="num">Δ vs Perfherder</th></tr></thead>
+    <tbody><tr><td>Робастний CUSUM (базовий режим, сітка E1)</td><td class="num">0.283</td><td class="num">0.506</td><td class="num"><strong>0.363</strong></td><td class="num">[0.317, 0.410]</td><td class="num">3.47</td><td class="num">5.0</td>
+      <td class="num">—</td>
+      <td class="num">-0.171 [-0.217, -0.122]</td></tr><tr><td>V4: шум за MAD різниць</td><td class="num">0.325</td><td class="num">0.674</td><td class="num"><strong>0.439</strong></td><td class="num">[0.393, 0.486]</td><td class="num">3.77</td><td class="num">2.0</td>
+      <td class="num">+0.076 [+0.033, +0.116]</td>
+      <td class="num">-0.095 [-0.143, -0.050]</td></tr><tr><td>t-тест Perfherder</td><td class="num">0.511</td><td class="num">0.560</td><td class="num"><strong>0.534</strong></td><td class="num">[0.488, 0.583]</td><td class="num">1.45</td><td class="num">5.0</td>
+      <td class="num">+0.171 [+0.122, +0.217]</td>
+      <td class="num">—</td></tr><tr><td>V8: голосування CUSUM + Perfherder</td><td class="num">0.661</td><td class="num">0.465</td><td class="num"><strong>0.546</strong></td><td class="num">[0.487, 0.605]</td><td class="num">0.65</td><td class="num">5.0</td>
+      <td class="num">+0.183 [+0.121, +0.240]</td>
+      <td class="num">+0.012 [-0.028, +0.049]</td></tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+<div class="card" id="r1">
+  <h2>R1. Ранжування при ширшому вікні кандидатів</h2>
+  <p class="muted small">Ті самі 185 сповіщень Mozilla (винний коміт у вікні delta_before = 2); хронологічне розбиття 50/50; ширше вікно додає лише кандидатів.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Вікно (delta_before)</th><th>Метод</th><th class="num">Кандидатів (медіана)</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">MRR</th></tr></thead>
+    <tbody><tr class=""><td class="num">2</td><td>R(c), ваги за замовчуванням</td><td class="num">3</td><td class="num">0.903</td><td class="num">0.968</td><td class="num">0.939</td></tr><tr class="top"><td class="num">2</td><td>R(c), ваги навчено (LogReg)</td><td class="num">3</td><td class="num">0.935</td><td class="num">0.968</td><td class="num">0.954</td></tr><tr class=""><td class="num">2</td><td>Останній коміт у вікні</td><td class="num">3</td><td class="num">0.806</td><td class="num">0.935</td><td class="num">0.872</td></tr><tr class=""><td class="num">2</td><td>Лише T</td><td class="num">3</td><td class="num">0.892</td><td class="num">0.968</td><td class="num">0.928</td></tr><tr class=""><td class="num">2</td><td>Лише розмір змін</td><td class="num">3</td><td class="num">0.634</td><td class="num">0.935</td><td class="num">0.785</td></tr><tr class=""><td class="num">2</td><td>Випадковий порядок (100 перестановок)</td><td class="num">3</td><td class="num">0.518</td><td class="num">0.911</td><td class="num">0.717</td></tr><tr class=""><td class="num">5</td><td>R(c), ваги за замовчуванням</td><td class="num">8</td><td class="num">0.849</td><td class="num">0.968</td><td class="num">0.908</td></tr><tr class="top"><td class="num">5</td><td>R(c), ваги навчено (LogReg)</td><td class="num">8</td><td class="num">0.935</td><td class="num">0.957</td><td class="num">0.951</td></tr><tr class=""><td class="num">5</td><td>Останній коміт у вікні</td><td class="num">8</td><td class="num">0.742</td><td class="num">0.892</td><td class="num">0.826</td></tr><tr class=""><td class="num">5</td><td>Лише T</td><td class="num">8</td><td class="num">0.892</td><td class="num">0.968</td><td class="num">0.928</td></tr><tr class=""><td class="num">5</td><td>Лише розмір змін</td><td class="num">8</td><td class="num">0.344</td><td class="num">0.699</td><td class="num">0.538</td></tr><tr class=""><td class="num">5</td><td>Випадковий порядок (100 перестановок)</td><td class="num">8</td><td class="num">0.263</td><td class="num">0.572</td><td class="num">0.464</td></tr><tr class=""><td class="num">10</td><td>R(c), ваги за замовчуванням</td><td class="num">17</td><td class="num">0.871</td><td class="num">0.968</td><td class="num">0.921</td></tr><tr class="top"><td class="num">10</td><td>R(c), ваги навчено (LogReg)</td><td class="num">17</td><td class="num">0.925</td><td class="num">0.957</td><td class="num">0.946</td></tr><tr class=""><td class="num">10</td><td>Останній коміт у вікні</td><td class="num">17</td><td class="num">0.699</td><td class="num">0.849</td><td class="num">0.790</td></tr><tr class=""><td class="num">10</td><td>Лише T</td><td class="num">17</td><td class="num">0.892</td><td class="num">0.968</td><td class="num">0.928</td></tr><tr class=""><td class="num">10</td><td>Лише розмір змін</td><td class="num">17</td><td class="num">0.269</td><td class="num">0.430</td><td class="num">0.403</td></tr><tr class=""><td class="num">10</td><td>Випадковий порядок (100 перестановок)</td><td class="num">17</td><td class="num">0.138</td><td class="num">0.335</td><td class="num">0.300</td></tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+
+<div class="card" id="mongodb-transfer">
+  <h2>MongoDB: перенесення параметрів з Mozilla без підгонки</h2>
+  <p class="muted small">Зовнішня валідація на наборі MongoDB (Zenodo 5138516). Еталон — точки зміни, які інженери MongoDB розмітили як справжні. Сповіщення біля нерозмічених точок не рахуються. M = 5.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">95 % CI</th><th class="num">FP / 1000</th><th class="num">Затримка</th></tr></thead>
+    <tbody><tr><td>Робастний CUSUM (базовий режим)</td><td class="num">0.201</td><td class="num">0.583</td><td class="num"><strong>0.299</strong></td><td class="num">[0.288, 0.310]</td><td class="num">6.58</td><td class="num">5.0</td></tr><tr><td>Покращений режим V4</td><td class="num">0.102</td><td class="num">0.751</td><td class="num"><strong>0.180</strong></td><td class="num">[0.171, 0.189]</td><td class="num">18.81</td><td class="num">2.0</td></tr><tr><td>CUSUM з фіксованим порогом</td><td class="num">0.255</td><td class="num">0.613</td><td class="num"><strong>0.360</strong></td><td class="num">[0.348, 0.372]</td><td class="num">5.11</td><td class="num">5.0</td></tr><tr><td>Порогове правило</td><td class="num">0.223</td><td class="num">0.285</td><td class="num"><strong>0.250</strong></td><td class="num">[0.237, 0.264]</td><td class="num">2.82</td><td class="num">0.0</td></tr><tr><td>t-тест Perfherder</td><td class="num">0.208</td><td class="num">0.875</td><td class="num"><strong>0.336</strong></td><td class="num">[0.322, 0.349]</td><td class="num">9.51</td><td class="num">5.0</td></tr><tr><td>PELT (офлайн)</td><td class="num">0.375</td><td class="num">0.883</td><td class="num"><strong>0.526</strong></td><td class="num">[0.509, 0.543]</td><td class="num">4.20</td><td class="num">0.0</td></tr><tr><td>E-Divisive (офлайн; генерує кандидатів для еталону)</td><td class="num">0.439</td><td class="num">0.885</td><td class="num"><strong>0.587</strong></td><td class="num">[0.542, 0.631]</td><td class="num">3.37</td><td class="num">0.0</td></tr><tr><td>V8: голосування V4 + Perfherder</td><td class="num">0.228</td><td class="num">0.622</td><td class="num"><strong>0.334</strong></td><td class="num">[0.320, 0.348]</td><td class="num">5.99</td><td class="num">5.0</td></tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+<div class="card" id="mongodb-within">
+  <h2>MongoDB: підгонка на MongoDB проти перенесення</h2>
+  <p class="muted small">Зовнішня валідація на наборі MongoDB (Zenodo 5138516). Еталон — точки зміни, які інженери MongoDB розмітили як справжні. Сповіщення біля нерозмічених точок не рахуються. M = 5.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Метод</th><th>Параметри</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">95 % CI</th><th class="num">FP / 1000</th><th class="num">Затримка</th></tr></thead>
+    <tbody><tr><td>Робастний CUSUM (базовий режим)</td><td>підібрано на MongoDB</td><td class="num">0.413</td><td class="num">0.618</td><td class="num"><strong>0.495</strong></td><td class="num">[0.454, 0.533]</td><td class="num">2.37</td><td class="num">5.0</td></tr><tr><td>Робастний CUSUM (базовий режим)</td><td>з Mozilla</td><td class="num">0.196</td><td class="num">0.588</td><td class="num"><strong>0.294</strong></td><td class="num">[0.261, 0.325]</td><td class="num">6.51</td><td class="num">5.0</td></tr><tr><td>Покращений режим V4</td><td>підібрано на MongoDB</td><td class="num">0.262</td><td class="num">0.468</td><td class="num"><strong>0.336</strong></td><td class="num">[0.299, 0.372]</td><td class="num">3.56</td><td class="num">2.0</td></tr><tr><td>Покращений режим V4</td><td>з Mozilla</td><td class="num">0.103</td><td class="num">0.765</td><td class="num"><strong>0.182</strong></td><td class="num">[0.154, 0.213]</td><td class="num">17.96</td><td class="num">2.0</td></tr><tr><td>t-тест Perfherder</td><td>підібрано на MongoDB</td><td class="num">0.486</td><td class="num">0.725</td><td class="num"><strong>0.582</strong></td><td class="num">[0.535, 0.624]</td><td class="num">2.07</td><td class="num">5.0</td></tr><tr><td>t-тест Perfherder</td><td>з Mozilla</td><td class="num">0.206</td><td class="num">0.875</td><td class="num"><strong>0.333</strong></td><td class="num">[0.296, 0.373]</td><td class="num">9.10</td><td class="num">5.0</td></tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+</div>
+</div>
+
+</main>
+
+</body>
+</html>

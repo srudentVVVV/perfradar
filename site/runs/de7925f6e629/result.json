@@ -1,0 +1,517 @@
+{
+ "run_id": "de7925f6e629",
+ "created_at": "2026-11-21T20:04:22.638046+00:00",
+ "input_name": "CI textkit (метод плану)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": false,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 46,
+  "components": {
+   "test_tokenize": [
+    "textkit/tokenize.py"
+   ],
+   "test_dedupe": [
+    "textkit/dedupe.py"
+   ],
+   "test_sort_records": [
+    "textkit/records.py"
+   ],
+   "test_top_words": [
+    "textkit/stats.py"
+   ]
+  },
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 4,
+ "n_alerts": 3,
+ "has_commits": true,
+ "warnings": [],
+ "series": [
+  {
+   "id": "de7925f6e629/test_dedupe",
+   "name": "test_dedupe",
+   "n_points": 46,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "de7925f6e629/test_dedupe",
+     "tau": 32,
+     "t_alarm": 35,
+     "effect": 75.17032270142512,
+     "p_value": 1.697648756472286e-05,
+     "method": "robust_cusum",
+     "revision_tau": "125f54fd2dbafee63bb02ee6d4494ab8894570ca",
+     "revision_alarm": "eee9e17413615b8c2631db2898325af96e12e6a9",
+     "n_candidates": 5,
+     "ranking": [
+      {
+       "rank": 1,
+       "score": 0.698938326288682,
+       "components": {
+        "T": 1.0,
+        "F": 1.0,
+        "H": 0.2,
+        "D": 0.09469163144340978
+       },
+       "commit": {
+        "hash": "125f54fd2dbafee63bb02ee6d4494ab8894570ca",
+        "timestamp": "2026-10-09T09:00:00+00:00",
+        "revision": "125f54fd2dbafee63bb02ee6d4494ab8894570ca",
+        "author": "Olena Koval",
+        "message": "dedupe: simplify implementation, drop helper set",
+        "files": [
+         "textkit/dedupe.py"
+        ],
+        "lines_added": 1,
+        "lines_deleted": 3,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 2,
+       "score": 0.27655059017373534,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 0.0,
+        "H": 0.1,
+        "D": 0.09469163144340978
+       },
+       "commit": {
+        "hash": "1ab08fc9d8a94f7184d1761ab3e3d82355599d4f",
+        "timestamp": "2026-10-09T15:00:00+00:00",
+        "revision": "1ab08fc9d8a94f7184d1761ab3e3d82355599d4f",
+        "author": "Taras Melnyk",
+        "message": "docs: usage section 8",
+        "files": [
+         "docs/usage.md"
+        ],
+        "lines_added": 4,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 3,
+       "score": 0.270657203950587,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 0.0,
+        "H": 0.125,
+        "D": 0.046474700327668074
+       },
+       "commit": {
+        "hash": "afa2cc0c8b80ca918d502dfdac3534b77233c39d",
+        "timestamp": "2026-10-09T03:00:00+00:00",
+        "revision": "afa2cc0c8b80ca918d502dfdac3534b77233c39d",
+        "author": "Petro Hnatyk",
+        "message": "changelog update",
+        "files": [
+         "CHANGELOG.md"
+        ],
+        "lines_added": 1,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 4,
+       "score": 0.18300892298298965,
+       "components": {
+        "T": 0.36787944117144233,
+        "F": 0.0,
+        "H": 0.1,
+        "D": 0.10428573257206364
+       },
+       "commit": {
+        "hash": "1faf1f7cafbda343659c44be1d9c6f05121292ab",
+        "timestamp": "2026-10-09T21:00:00+00:00",
+        "revision": "1faf1f7cafbda343659c44be1d9c6f05121292ab",
+        "author": "Iryna Bondar",
+        "message": "tests: case 7",
+        "files": [
+         "tests/test_basic.py"
+        ],
+        "lines_added": 5,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 5,
+       "score": 0.11729700412490554,
+       "components": {
+        "T": 0.22313016014842982,
+        "F": 0.0,
+        "H": 0.125,
+        "D": 0.046474700327668074
+       },
+       "commit": {
+        "hash": "eee9e17413615b8c2631db2898325af96e12e6a9",
+        "timestamp": "2026-10-10T03:00:00+00:00",
+        "revision": "eee9e17413615b8c2631db2898325af96e12e6a9",
+        "author": "Petro Hnatyk",
+        "message": "changelog update",
+        "files": [
+         "CHANGELOG.md"
+        ],
+        "lines_added": 1,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de7925f6e629/test_sort_records",
+   "name": "test_sort_records",
+   "n_points": 46,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "de7925f6e629/test_sort_records",
+     "tau": 40,
+     "t_alarm": 43,
+     "effect": 0.6147390453381368,
+     "p_value": 0.0007180112443270338,
+     "method": "robust_cusum",
+     "revision_tau": "1421f61edbac5a65704e1d69010ee3705725b39c",
+     "revision_alarm": "f62e1da780613adb6a54b72a80137f25cb4256bf",
+     "n_candidates": 5,
+     "ranking": [
+      {
+       "rank": 1,
+       "score": 0.5880917497841444,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 1.0,
+        "H": 0.16666666666666666,
+        "D": 0.35239742949545505
+       },
+       "commit": {
+        "hash": "bef5a6bf3e30d618c6309c35bb3252537d647f1d",
+        "timestamp": "2026-10-11T03:00:00+00:00",
+        "revision": "bef5a6bf3e30d618c6309c35bb3252537d647f1d",
+        "author": "Petro Hnatyk",
+        "message": "records: defensive copy of input records",
+        "files": [
+         "textkit/records.py"
+        ],
+        "lines_added": 5,
+        "lines_deleted": 1,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 2,
+       "score": 0.431438326288682,
+       "components": {
+        "T": 1.0,
+        "F": 0.0,
+        "H": 0.08333333333333333,
+        "D": 0.09469163144340978
+       },
+       "commit": {
+        "hash": "1421f61edbac5a65704e1d69010ee3705725b39c",
+        "timestamp": "2026-10-11T09:00:00+00:00",
+        "revision": "1421f61edbac5a65704e1d69010ee3705725b39c",
+        "author": "Olena Koval",
+        "message": "docs: usage section 10",
+        "files": [
+         "docs/usage.md"
+        ],
+        "lines_added": 4,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 3,
+       "score": 0.2759694103994661,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 0.0,
+        "H": 0.08333333333333333,
+        "D": 0.10428573257206364
+       },
+       "commit": {
+        "hash": "2f397725cb0ed0d0b49a195f73cd39e1513d0a21",
+        "timestamp": "2026-10-11T15:00:00+00:00",
+        "revision": "2f397725cb0ed0d0b49a195f73cd39e1513d0a21",
+        "author": "Taras Melnyk",
+        "message": "tests: case 9",
+        "files": [
+         "tests/test_basic.py"
+        ],
+        "lines_added": 5,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 4,
+       "score": 0.1700830801704742,
+       "components": {
+        "T": 0.36787944117144233,
+        "F": 0.0,
+        "H": 0.09090909090909091,
+        "D": 0.046474700327668074
+       },
+       "commit": {
+        "hash": "0f4a14cb09c71eb20f2fe5cabfa6145af4b5b394",
+        "timestamp": "2026-10-11T21:00:00+00:00",
+        "revision": "0f4a14cb09c71eb20f2fe5cabfa6145af4b5b394",
+        "author": "Iryna Bondar",
+        "message": "changelog update",
+        "files": [
+         "CHANGELOG.md"
+        ],
+        "lines_added": 1,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 5,
+       "score": 0.12069039034805389,
+       "components": {
+        "T": 0.22313016014842982,
+        "F": 0.0,
+        "H": 0.08333333333333333,
+        "D": 0.09469163144340978
+       },
+       "commit": {
+        "hash": "f62e1da780613adb6a54b72a80137f25cb4256bf",
+        "timestamp": "2026-10-12T03:00:00+00:00",
+        "revision": "f62e1da780613adb6a54b72a80137f25cb4256bf",
+        "author": "Petro Hnatyk",
+        "message": "docs: usage section 11",
+        "files": [
+         "docs/usage.md"
+        ],
+        "lines_added": 4,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de7925f6e629/test_tokenize",
+   "name": "test_tokenize",
+   "n_points": 46,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "de7925f6e629/test_tokenize",
+     "tau": 24,
+     "t_alarm": 27,
+     "effect": 2.138871198254895,
+     "p_value": 0.0009074696337939596,
+     "method": "robust_cusum",
+     "revision_tau": "fc03b92d7446cd25a8d51909cfa82c7e9a5a7131",
+     "revision_alarm": "661d391cfa5d2f9b5ceabc304197f6c18b3b4484",
+     "n_candidates": 5,
+     "ranking": [
+      {
+       "rank": 1,
+       "score": 0.7518848201966009,
+       "components": {
+        "T": 1.0,
+        "F": 1.0,
+        "H": 0.2,
+        "D": 0.3594241009830042
+       },
+       "commit": {
+        "hash": "fc03b92d7446cd25a8d51909cfa82c7e9a5a7131",
+        "timestamp": "2026-10-07T09:00:00+00:00",
+        "revision": "fc03b92d7446cd25a8d51909cfa82c7e9a5a7131",
+        "author": "Olena Koval",
+        "message": "tokenize: validate tokens against the allowed alphabet",
+        "files": [
+         "textkit/tokenize.py"
+        ],
+        "lines_added": 6,
+        "lines_deleted": 1,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 2,
+       "score": 0.5361744703339325,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 1.0,
+        "H": 0.2,
+        "D": 0.06781103224439555
+       },
+       "commit": {
+        "hash": "b94a3ef2f12b68d694db3d50eb62bf7b1476d7c2",
+        "timestamp": "2026-10-07T03:00:00+00:00",
+        "revision": "b94a3ef2f12b68d694db3d50eb62bf7b1476d7c2",
+        "author": "Petro Hnatyk",
+        "message": "tokenize: clarify docstring",
+        "files": [
+         "textkit/tokenize.py"
+        ],
+        "lines_added": 1,
+        "lines_deleted": 1,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 3,
+       "score": 0.2803005901737353,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 0.0,
+        "H": 0.125,
+        "D": 0.09469163144340978
+       },
+       "commit": {
+        "hash": "ac5808746cd5290227144e1d7513ad9c40cedd26",
+        "timestamp": "2026-10-07T15:00:00+00:00",
+        "revision": "ac5808746cd5290227144e1d7513ad9c40cedd26",
+        "author": "Taras Melnyk",
+        "message": "docs: usage section 6",
+        "files": [
+         "docs/usage.md"
+        ],
+        "lines_added": 4,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 4,
+       "score": 0.17787528796268198,
+       "components": {
+        "T": 0.36787944117144233,
+        "F": 0.0,
+        "H": 0.14285714285714285,
+        "D": 0.046474700327668074
+       },
+       "commit": {
+        "hash": "e84d09a9d556b387408be6731ee81c2afda521e5",
+        "timestamp": "2026-10-07T21:00:00+00:00",
+        "revision": "e84d09a9d556b387408be6731ee81c2afda521e5",
+        "author": "Iryna Bondar",
+        "message": "changelog update",
+        "files": [
+         "CHANGELOG.md"
+        ],
+        "lines_added": 1,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      },
+      {
+       "rank": 5,
+       "score": 0.13153778200235608,
+       "components": {
+        "T": 0.22313016014842982,
+        "F": 0.0,
+        "H": 0.14285714285714285,
+        "D": 0.10428573257206364
+       },
+       "commit": {
+        "hash": "661d391cfa5d2f9b5ceabc304197f6c18b3b4484",
+        "timestamp": "2026-10-08T03:00:00+00:00",
+        "revision": "661d391cfa5d2f9b5ceabc304197f6c18b3b4484",
+        "author": "Petro Hnatyk",
+        "message": "tests: case 5",
+        "files": [
+         "tests/test_basic.py"
+        ],
+        "lines_added": 5,
+        "lines_deleted": 0,
+        "repo": "perfradar-demo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de7925f6e629/test_top_words",
+   "name": "test_top_words",
+   "n_points": 46,
+   "higher_is_worse": true,
+   "alerts": []
+  }
+ ]
+}

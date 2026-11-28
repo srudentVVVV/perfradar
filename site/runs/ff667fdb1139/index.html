@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогін ff667fdb1139 — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="active">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<p class="crumb"><a href="/runs">Прогони</a></p>
+<div class="page-head">
+  <div class="row"><h1 class="m-0">Результат аналізу</h1><span class="badge mono">ff667fdb1139</span></div>
+  <div class="actions">
+    <a class="btn" href="/runs/ff667fdb1139/report.html">Завантажити HTML-звіт</a>
+    <a class="btn" href="/runs/ff667fdb1139/result.json">JSON</a>
+  </div>
+</div>
+
+
+
+<div class="grid grid-4">
+  <div class="stat"><div class="label">Рядів</div><div class="value">1</div><div class="hint">91 вимірювань</div></div>
+  <div class="stat"><div class="label">Сповіщень</div><div class="value danger">1</div><div class="hint">виявлено регресії</div></div>
+  <div class="stat"><div class="label">Ранжування комітів</div><div class="value text">ні</div><div class="hint">лише виявлення</div></div>
+  <div class="stat"><div class="label">Вхідний файл</div><div class="value text">MongoDB: Queries.Text.FindThreeWordsCaseSensitive · ops_per_sec (linux-wt-standalone)</div><div class="hint">2026-11-21 19:57 UTC</div></div>
+</div>
+
+
+
+<div class="card">
+  <h2>Сповіщення</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ряд</th><th class="num">τ̂</th><th class="num">t_alarm</th><th class="num">Затримка</th><th class="num">Ефект</th><th class="num">p-value</th><th>Ревізія τ̂</th><th>Найімовірніший коміт</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><a href="#s-0-Queries.Text.FindThreeWordsCaseSensitive_·_ops_per_sec_(linux-wt-standalone)">Queries.Text.FindThreeWordsCaseSensitive · ops_per_sec (linux-wt-standalone)</a></td>
+        <td class="num">47</td><td class="num">50</td><td class="num">3</td>
+        <td class="num"><span class="badge ok">-4.1 %</span></td>
+        <td class="num">6.69e-05</td>
+        <td class="mono">1ebaae342dee</td>
+        <td><span class="muted">—</span></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+
+
+<section class="card" id="s-0-Queries.Text.FindThreeWordsCaseSensitive_·_ops_per_sec_(linux-wt-standalone)">
+  <div class="row">
+    <h2 class="m-0">Queries.Text.FindThreeWordsCaseSensitive · ops_per_sec (linux-wt-standalone)</h2>
+    <span class="badge danger">1 сповіщ.</span>
+    <span class="badge">91 точок</span>
+    <span class="badge">менше — гірше</span>
+  </div>
+  <div class="chart" data-chart='{"values":[11165.256816,11305.84675,11135.191374,11229.794498,11216.153252,11191.208783,11207.451727,11228.435848,10877.106353,11135.53978,11136.409105,11211.701426,11219.068364,11203.600848,11241.273294,11183.031276,11195.640364,10882.186119,11225.24604,11145.595845,11067.758609,11192.204821,11075.597895,11181.431813,11183.274047,10899.916975,11293.035022,11287.549245,11270.256449,11262.46931,11291.432698,11189.424875,11319.554221,11155.209191,11173.643613,11176.436124,11161.226686,11088.759897,11177.625961,11036.225446,11085.841612,11094.845463,11258.016045,11137.615,11233.619665,11208.056355,11536.268344,11644.944687,11693.427671,11653.261613,11614.327225,13331.881802,13552.126809,13728.171489,13589.652203,13650.202361,13267.566544,13586.783075,13846.857638,13748.531964,13710.07048,13764.320592,13692.671656,13696.241224,13822.066059,13755.085672,13734.164803,13749.997887,13726.818691,13910.354307,13871.62861,13334.08148,13622.104463,13732.770728,13796.747277,13783.313857,13792.719606,13786.35981,13713.237749,13755.415616,13845.625335,13765.18317,13856.293739,13843.874705,13935.880668,13831.625645,13846.272103,13836.082918,13873.808616,13855.567873,13900.150572],"revisions":["108c4781f39e","e44dd9b6b1cd","0f6540f8c28c","047e62422aeb","f9947fe6a9f8","ba7766f8184a","0605e9dc4ade","7ee86a500942","6c85aab8dc61","a946a263a0c4","dfdd989a86d8","815663f1eb50","4da58947c643","ef166d9329b7","06168e4b8cb7","29cb0880aee0","6caccbf93126","f70891486236","24f30176f35d","727e068ad4a1","4b0c7c070bce","2e57bc23c53e","2ededeeda27c","904be8c4ee02","6eec0c8a584b","ac9c0dd54d45","a7916f97f707","325a3fe525db","0458ac1aa878","1a260dc0ebb4","d0c6ab09ee3c","96a17d945039","8d3214ecca3b","691840873290","e7f91b95941b","609b2e9fc846","d224dab71f7d","64e16e323f65","5268977d520f","bd99c0e253f6","25d62fe72cf0","b065ffbb33bb","ee1cea12a810","91e0a56ce3eb","93b146a03ef6","c95cdceb5d14","10bbd8dd5a08","1ebaae342dee","d4b437d39772","7a59105d2b76","5a67dc658789","79815286e32e","41cf21296e98","f4d0b1e92019","750aad5c3c0c","8d2014e09790","374bb76c029b","0b39a23e1f9a","a82b5eed3bea","8cc222b80cad","c855011857e0","c4e024785e82","b26580dfde7d","24a6f7e76edb","33ad68c0dc4b","aa7d6c35d3c9","41720c10856d","37dde93316bb","1f68be554559","28dc05f8201f","3e91153cf78d","6b14a422616c","9a313631ab20","bd0e3fdded1b","ff5ac33fbb9e","28d56a3e4cd3","bd09da168ea7","a6648f5a8a90","275643f8603a","3b919918b268","927d7919f253","b70aa804059d","bf7c6c8d96ae","b6a243b478a6","751eb739c00c","24e800de037c","5bed5eb87281","6d9e84f13091","8c11a9d7c59a","5ecdb834013b","1184f004a996"],"median":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11199.620606,11199.620606,11199.620606,11199.620606,11195.640364,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,11193.424574,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009,13671.437009],"s":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.51546,2.185047,4.521236,0.0,0.0,5.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.359352,0.304167,0.186188,0.410224,2.263825,2.11909,5.154036,1.919225,3.63598,1.683507,2.438501,1.034631,0.205605,0.0,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,2.063325,1.938168,0.972137,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"h":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.312358,4.312358,4.312358,4.312358,4.321887,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,4.31783,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123,4.770123],"alerts":[{"tau":47,"t_alarm":50}],"y_title":"Значення"}'></div>
+
+  
+  <div class="mt-md">
+    <h3>Сповіщення 1: -4.1 % від точки 47 <span class="muted small">(підтверджено на 50, затримка 3, p = 6.69e-05)</span></h3>
+    
+  </div>
+  
+</section>
+
+
+<details class="card params">
+  <summary>Параметри прогону</summary>
+  <div class="grid grid-2">
+    <div><h3>Детектор</h3><div class="table-wrap"><table><tr><td class="mono">window</td><td class="num">40</td></tr><tr><td class="mono">min_history</td><td class="num">20</td></tr><tr><td class="mono">k</td><td class="num">0.5</td></tr><tr><td class="mono">h0</td><td class="num">4.0</td></tr><tr><td class="mono">lam</td><td class="num">20.0</td></tr><tr><td class="mono">z_clip</td><td class="num">6.0</td></tr><tr><td class="mono">n_confirm</td><td class="num">4</td></tr><tr><td class="mono">alpha</td><td class="num">0.05</td></tr><tr><td class="mono">delta_min</td><td class="num">0.02</td></tr><tr><td class="mono">delta_noise_mult</td><td class="num">3.0</td></tr><tr><td class="mono">two_sided</td><td class="num">True</td></tr><tr><td class="mono">adaptive</td><td class="num">True</td></tr><tr><td class="mono">variant</td><td class="num">plan</td></tr><tr><td class="mono">noise_est</td><td class="num">mad</td></tr><tr><td class="mono">rearm_min</td><td class="num">0</td></tr><tr><td class="mono">noise_carry</td><td class="num">False</td></tr><tr><td class="mono">confirm_noise_mult</td><td class="num">0.0</td></tr><tr><td class="mono">n_confirm_max</td><td class="num">12</td></tr></table></div></div>
+    <div><h3>Ранжувальник</h3><div class="table-wrap"><table>
+      <tr><td class="mono">weights</td><td class="num">T=0.40 F=0.25 H=0.15 D=0.20 </td></tr>
+      <tr><td class="mono">delta_before</td><td class="num">2</td></tr>
+      <tr><td class="mono">theta</td><td class="num">2.0</td></tr>
+    </table></div>
+    <p class="muted small">PerfRadar 0.1.0 · прогін <span class="mono">ff667fdb1139</span></p></div>
+  </div>
+</details>
+
+</main>
+<script src="/static/charts.js"></script>
+</body>
+</html>

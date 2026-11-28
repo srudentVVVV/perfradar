@@ -1,0 +1,169 @@
+{
+ "run_id": "210ba4071557",
+ "created_at": "2026-11-21T19:13:08.319623+00:00",
+ "input_name": "MongoDB: Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 6,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "210ba4071557/Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+   "name": "Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+   "n_points": 377,
+   "higher_is_worse": false,
+   "alerts": [
+    {
+     "series_id": "210ba4071557/Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+     "tau": 46,
+     "t_alarm": 49,
+     "effect": 0.10304556259540343,
+     "p_value": 0.0005005561735261402,
+     "method": "robust_cusum",
+     "revision_tau": "2af92ac262fc478255daa7b699da867914710df5",
+     "revision_alarm": "9457ca34a5e157698602e620042c6c8037023375",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "210ba4071557/Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+     "tau": 114,
+     "t_alarm": 117,
+     "effect": 0.10326554381243372,
+     "p_value": 0.0001988935624783611,
+     "method": "robust_cusum",
+     "revision_tau": "8e30a28df2f10b53ee83f034f26b805c5e980914",
+     "revision_alarm": "97984a88f4b4582527c150a779772484bbc51693",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "210ba4071557/Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+     "tau": 186,
+     "t_alarm": 189,
+     "effect": 0.12964527503518872,
+     "p_value": 7.366428239939301e-06,
+     "method": "robust_cusum",
+     "revision_tau": "439b3223337e76c0e340b0c77fe280c5a75c1d0c",
+     "revision_alarm": "f696fa0f8836290a56b5a3ceaf754a41036627ae",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "210ba4071557/Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+     "tau": 206,
+     "t_alarm": 209,
+     "effect": 0.3098862332447718,
+     "p_value": 9.410878976096367e-05,
+     "method": "robust_cusum",
+     "revision_tau": "620ada835f0d4233e560c863d1e7abdf2f894b5f",
+     "revision_alarm": "02ddff877e99c13a377a9a34ca0ec1eff4f0b74d",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "210ba4071557/Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+     "tau": 228,
+     "t_alarm": 231,
+     "effect": -0.08448750918832103,
+     "p_value": 6.688963210702341e-05,
+     "method": "robust_cusum",
+     "revision_tau": "cd4f55bc0bc90046b35c71eeb9e4fb18dad9b379",
+     "revision_alarm": "d431ce954b4f6153842316d8d05afc5ee73876d7",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "210ba4071557/Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)",
+     "tau": 278,
+     "t_alarm": 281,
+     "effect": -0.19732688933545964,
+     "p_value": 0.018048128342245992,
+     "method": "robust_cusum",
+     "revision_tau": "a6bd767d38ca772b626afd7f90301a9701dda85f",
+     "revision_alarm": "5d71a73a7b232faa1c9c982e90f105df38486985",
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогони — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="active">Прогони</a>
+    <a href="/series" class="">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<div class="page-head">
+  <div><h1>Прогони</h1></div>
+  <div class="actions"><a class="btn btn-primary" href="/analyze">Новий аналіз</a></div>
+</div>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Дата</th><th>Вхідний файл</th><th class="num">Рядів</th><th class="num">Точок</th><th class="num">Сповіщень</th><th>Коміти</th><th>ID</th></tr></thead>
+  <tbody>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/f617949859a7">2026-11-28 20:03</a></td>
+      <td>markdown-it-py — правило «лише нові регресії» <span class="badge accent" title="Запуск GitHub Actions на форку markdown-it-py (self-hosted runner), DOCS.md §5.11">CI/CD</span></td>
+      <td class="num">1</td>
+      <td class="num">206</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>так</td>
+      <td class="mono">f617949859a7</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/929c800b9de0">2026-11-28 19:52</a></td>
+      <td>markdown-it-py — revert регресії <span class="badge accent" title="Запуск GitHub Actions на форку markdown-it-py (self-hosted runner), DOCS.md §5.11">CI/CD</span></td>
+      <td class="num">1</td>
+      <td class="num">205</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>так</td>
+      <td class="mono">929c800b9de0</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/725b248b35b2">2026-11-28 19:39</a></td>
+      <td>markdown-it-py — навмисна регресія <span class="badge accent" title="Запуск GitHub Actions на форку markdown-it-py (self-hosted runner), DOCS.md §5.11">CI/CD</span></td>
+      <td class="num">1</td>
+      <td class="num">204</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>так</td>
+      <td class="mono">725b248b35b2</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/0271f997342e">2026-11-28 19:00</a></td>
+      <td>markdown-it-py — backfill 200 комітів <span class="badge accent" title="Запуск GitHub Actions на форку markdown-it-py (self-hosted runner), DOCS.md §5.11">CI/CD</span></td>
+      <td class="num">1</td>
+      <td class="num">200</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>так</td>
+      <td class="mono">0271f997342e</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/cb55d91df12d">2026-11-28 18:34</a></td>
+      <td>markdown-it-py — backfill 50 комітів <span class="badge accent" title="Запуск GitHub Actions на форку markdown-it-py (self-hosted runner), DOCS.md §5.11">CI/CD</span></td>
+      <td class="num">1</td>
+      <td class="num">50</td>
+      <td class="num"><span class="badge ok">0</span></td>
+      <td>так</td>
+      <td class="mono">cb55d91df12d</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/75bb78286240">2026-11-28 15:08</a></td>
+      <td>measurements.csv (приклад) <span class="badge accent">демо</span></td>
+      <td class="num">3</td>
+      <td class="num">240</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>так</td>
+      <td class="mono">75bb78286240</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/27de46e2a43b">2026-11-28 13:52</a></td>
+      <td>measurements.csv (приклад) <span class="badge accent">демо</span></td>
+      <td class="num">3</td>
+      <td class="num">240</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>так</td>
+      <td class="mono">27de46e2a43b</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/9e1980ff35e8">2026-11-28 12:14</a></td>
+      <td>MongoDB: Aggregation.UnindexedLargeInNonMatching · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">165</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>—</td>
+      <td class="mono">9e1980ff35e8</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/7278649954d2">2026-11-25 21:45</a></td>
+      <td>синтетика: syn-42-0134 <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">304</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">7278649954d2</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/f007cae4b364">2026-11-23 21:30</a></td>
+      <td>MongoDB: Aggregation.GraphLookupNeighbors · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">377</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">f007cae4b364</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/f5ad294bb71d">2026-11-23 21:13</a></td>
+      <td>MongoDB: MixedWrites.Crud · Latency50thPercentile (linux-3-node-replSet-ssl) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">67</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">f5ad294bb71d</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/83360392cbc2">2026-11-23 20:16</a></td>
+      <td>MongoDB: SnapshotScannerAll.Scan.2.2 · Latency50thPercentile (linux-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">136</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>—</td>
+      <td class="mono">83360392cbc2</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/08b30906808a">2026-11-22 23:23</a></td>
+      <td>MongoDB: contended_update · ops_per_sec (linux-3-node-replSet) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">73</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">08b30906808a</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/7bc309b7bb50">2026-11-22 23:20</a></td>
+      <td>приклад без комітів <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">3</td>
+      <td class="num">240</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">7bc309b7bb50</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/9e9e42cd2d5b">2026-11-22 23:13</a></td>
+      <td>приклад з комітами <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">3</td>
+      <td class="num">240</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>так</td>
+      <td class="mono">9e9e42cd2d5b</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/da6cbeb8d175">2026-11-22 23:08</a></td>
+      <td>синтетика: syn-42-0145 <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">472</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">da6cbeb8d175</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/d50290431922">2026-11-22 22:41</a></td>
+      <td>Mozilla: speedometer3 / macosx1400-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">501</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">d50290431922</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/61be65d9c336">2026-11-22 22:11</a></td>
+      <td>Mozilla: paypal / fcp / macosx1015-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">2387</td>
+      <td class="num"><span class="badge danger">5</span></td>
+      <td>—</td>
+      <td class="mono">61be65d9c336</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/7f4c1cf1060e">2026-11-22 21:58</a></td>
+      <td>Mozilla: outlook / SpeedIndex / linux1804-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">2671</td>
+      <td class="num"><span class="badge danger">12</span></td>
+      <td>—</td>
+      <td class="mono">7f4c1cf1060e</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/144db2b6e6fc">2026-11-22 21:41</a></td>
+      <td>MongoDB: Queries.WildcardIndex.PointQueryAgainstCollectionWith100MultikeyPaths · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">526</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>—</td>
+      <td class="mono">144db2b6e6fc</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/33ce6c7d8c42">2026-11-22 21:32</a></td>
+      <td>Mozilla: google-search / largestContentfulPaint / windows10-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">1458</td>
+      <td class="num"><span class="badge danger">11</span></td>
+      <td>—</td>
+      <td class="mono">33ce6c7d8c42</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/5a21d00c8e59">2026-11-22 21:31</a></td>
+      <td>Mozilla: bing-search / largestContentfulPaint / linux1804-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">1176</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">5a21d00c8e59</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/fbbeb40fad84">2026-11-22 20:48</a></td>
+      <td>синтетика: syn-42-0073 <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">235</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">fbbeb40fad84</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/3cea78eafb53">2026-11-22 20:20</a></td>
+      <td>history.csv</td>
+      <td class="num">4</td>
+      <td class="num">184</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>так</td>
+      <td class="mono">3cea78eafb53</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/b61266c78bc5">2026-11-22 19:46</a></td>
+      <td>measurements.csv (приклад) <span class="badge accent">демо</span></td>
+      <td class="num">3</td>
+      <td class="num">240</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>так</td>
+      <td class="mono">b61266c78bc5</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/3c5c3c634b2b">2026-11-22 19:27</a></td>
+      <td>Mozilla: twitter / fcp / macosx1015-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">748</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">3c5c3c634b2b</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/97a841a430a3">2026-11-22 19:17</a></td>
+      <td>MongoDB: Aggregation.TwoInts · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">165</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">97a841a430a3</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/8d469fb066d1">2026-11-21 23:55</a></td>
+      <td>синтетика: syn-42-0182 <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">329</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">8d469fb066d1</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/44e3d6529147">2026-11-21 23:34</a></td>
+      <td>Mozilla: youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">2111</td>
+      <td class="num"><span class="badge danger">12</span></td>
+      <td>—</td>
+      <td class="mono">44e3d6529147</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/ae558e51dc57">2026-11-21 22:26</a></td>
+      <td>CI textkit, 24 коміти до регресії <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">4</td>
+      <td class="num">96</td>
+      <td class="num"><span class="badge ok">0</span></td>
+      <td>так</td>
+      <td class="mono">ae558e51dc57</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/f747b4b86256">2026-11-21 22:08</a></td>
+      <td>MongoDB: Insert.DocValidation.OneFiftyInt · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">588</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>—</td>
+      <td class="mono">f747b4b86256</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/429904f38495">2026-11-21 22:03</a></td>
+      <td>MongoDB: Mixed.FindOneUpdateIntId-50-50 · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">63</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">429904f38495</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/8bec3e28c71f">2026-11-21 21:33</a></td>
+      <td>синтетика: syn-42-0148 <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">427</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">8bec3e28c71f</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/b447d8be950c">2026-11-21 21:33</a></td>
+      <td>MongoDB: LongLivedWriter.Update.1 · Latency50thPercentile (linux-3-node-replSet) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">103</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>—</td>
+      <td class="mono">b447d8be950c</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/1919e99140ba">2026-11-21 21:28</a></td>
+      <td>MongoDB: LongLivedWriter.Update.1 · Latency95thPercentile (linux-1-node-replSet) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">84</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">1919e99140ba</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/39ecebc494e5">2026-11-21 21:19</a></td>
+      <td>MongoDB: mixed_total · ops_per_sec (linux-3-node-replSet) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">71</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">39ecebc494e5</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/f7c3ba5d6b35">2026-11-21 20:50</a></td>
+      <td>MongoDB: Insert_128.insertOne · Latency95thPercentile (linux-3-node-1dayhistory-15gbwtcache) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">64</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">f7c3ba5d6b35</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/3eb4b1ac095c">2026-11-21 20:14</a></td>
+      <td>MongoDB: Find_1.Crud · LatencyMax (linux-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">162</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">3eb4b1ac095c</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/de7925f6e629">2026-11-21 20:04</a></td>
+      <td>CI textkit (метод плану) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">4</td>
+      <td class="num">184</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>так</td>
+      <td class="mono">de7925f6e629</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/11e34b05f67e">2026-11-21 19:59</a></td>
+      <td>MongoDB: Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">608</td>
+      <td class="num"><span class="badge danger">4</span></td>
+      <td>—</td>
+      <td class="mono">11e34b05f67e</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/ff667fdb1139">2026-11-21 19:57</a></td>
+      <td>MongoDB: Queries.Text.FindThreeWordsCaseSensitive · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">91</td>
+      <td class="num"><span class="badge danger">1</span></td>
+      <td>—</td>
+      <td class="mono">ff667fdb1139</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/ca9956f5ad1a">2026-11-21 19:47</a></td>
+      <td>Mozilla: instagram / LastVisualChange / linux1804-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">683</td>
+      <td class="num"><span class="badge danger">5</span></td>
+      <td>—</td>
+      <td class="mono">ca9956f5ad1a</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/210ba4071557">2026-11-21 19:13</a></td>
+      <td>MongoDB: Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">377</td>
+      <td class="num"><span class="badge danger">6</span></td>
+      <td>—</td>
+      <td class="mono">210ba4071557</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/ffe1862710a8">2026-11-21 19:10</a></td>
+      <td>Mozilla: imdb / FirstVisualChange / linux1804-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">743</td>
+      <td class="num"><span class="badge danger">5</span></td>
+      <td>—</td>
+      <td class="mono">ffe1862710a8</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/758bdab83a55">2026-11-21 19:03</a></td>
+      <td>MongoDB: Commands.FindAndModifySortedDeleteIndexed · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">506</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">758bdab83a55</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/036b7dffc27e">2026-11-21 19:01</a></td>
+      <td>Mozilla: bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">2675</td>
+      <td class="num"><span class="badge danger">22</span></td>
+      <td>—</td>
+      <td class="mono">036b7dffc27e</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/e69bc908d99c">2026-11-20 21:19</a></td>
+      <td>MongoDB: Aggregation.UnindexedVeryLargeInSortedMatching · ops_per_sec (linux-wt-standalone) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">165</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>—</td>
+      <td class="mono">e69bc908d99c</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/0c9953e41e48">2026-11-20 20:30</a></td>
+      <td>CI textkit (покращений режим) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">4</td>
+      <td class="num">184</td>
+      <td class="num"><span class="badge danger">3</span></td>
+      <td>так</td>
+      <td class="mono">0c9953e41e48</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space:nowrap"><a href="/runs/4086806ce88d">2026-11-20 20:23</a></td>
+      <td>MongoDB: MixedWrites.W2InsertOne.0 · Latency90thPercentile (linux-3-node-1dayhistory-15gbwtcache) <span class="badge" title="Справжній аналіз реальних даних; дату створення задано штучно">тестування</span></td>
+      <td class="num">1</td>
+      <td class="num">118</td>
+      <td class="num"><span class="badge danger">2</span></td>
+      <td>—</td>
+      <td class="mono">4086806ce88d</td>
+    </tr>
+  
+  </tbody>
+</table></div>
+
+
+</main>
+
+</body>
+</html>

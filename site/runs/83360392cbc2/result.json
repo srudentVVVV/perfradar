@@ -1,0 +1,133 @@
+{
+ "run_id": "83360392cbc2",
+ "created_at": "2026-11-23T20:16:12.360403+00:00",
+ "input_name": "MongoDB: SnapshotScannerAll.Scan.2.2 · Latency50thPercentile (linux-standalone)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 3,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "83360392cbc2/SnapshotScannerAll.Scan.2.2 · Latency50thPercentile (linux-standalone)",
+   "name": "SnapshotScannerAll.Scan.2.2 · Latency50thPercentile (linux-standalone)",
+   "n_points": 136,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "83360392cbc2/SnapshotScannerAll.Scan.2.2 · Latency50thPercentile (linux-standalone)",
+     "tau": 20,
+     "t_alarm": 23,
+     "effect": -0.09710029610966953,
+     "p_value": 0.02776209297948428,
+     "method": "robust_cusum",
+     "revision_tau": "6eb64770517b467ac903d39560c95fb470a77ad0",
+     "revision_alarm": "328c35e4b883540675fb4b626c53a08f74e43cf0",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "83360392cbc2/SnapshotScannerAll.Scan.2.2 · Latency50thPercentile (linux-standalone)",
+     "tau": 40,
+     "t_alarm": 44,
+     "effect": -0.4146078458485502,
+     "p_value": 0.01756070016939582,
+     "method": "robust_cusum",
+     "revision_tau": "cf4ac31b51ab7619294bc6576301703777cb5efb",
+     "revision_alarm": "def02ddab1c5b547126dbcfb719bf3159c9b7c98",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "83360392cbc2/SnapshotScannerAll.Scan.2.2 · Latency50thPercentile (linux-standalone)",
+     "tau": 124,
+     "t_alarm": 127,
+     "effect": -1.0,
+     "p_value": 0.0005837197479950019,
+     "method": "robust_cusum",
+     "revision_tau": "73267a2a82d164a3457805c80e2173a5a4f1db60",
+     "revision_alarm": "00685daec7cbd9ff2f1ebf1e168e2621f681d4c9",
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

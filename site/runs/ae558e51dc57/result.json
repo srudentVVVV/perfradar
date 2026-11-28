@@ -1,0 +1,130 @@
+{
+ "run_id": "ae558e51dc57",
+ "created_at": "2026-11-21T22:26:55.056249+00:00",
+ "input_name": "CI textkit, 24 коміти до регресії",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": false,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 24,
+  "components": {
+   "test_tokenize": [
+    "textkit/tokenize.py"
+   ],
+   "test_dedupe": [
+    "textkit/dedupe.py"
+   ],
+   "test_sort_records": [
+    "textkit/records.py"
+   ],
+   "test_top_words": [
+    "textkit/stats.py"
+   ]
+  },
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 4,
+ "n_alerts": 0,
+ "has_commits": true,
+ "warnings": [],
+ "series": [
+  {
+   "id": "ae558e51dc57/test_dedupe",
+   "name": "test_dedupe",
+   "n_points": 24,
+   "higher_is_worse": true,
+   "alerts": []
+  },
+  {
+   "id": "ae558e51dc57/test_sort_records",
+   "name": "test_sort_records",
+   "n_points": 24,
+   "higher_is_worse": true,
+   "alerts": []
+  },
+  {
+   "id": "ae558e51dc57/test_tokenize",
+   "name": "test_tokenize",
+   "n_points": 24,
+   "higher_is_worse": true,
+   "alerts": []
+  },
+  {
+   "id": "ae558e51dc57/test_top_words",
+   "name": "test_top_words",
+   "n_points": 24,
+   "higher_is_worse": true,
+   "alerts": []
+  }
+ ]
+}

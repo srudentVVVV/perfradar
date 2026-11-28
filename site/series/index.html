@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Набори даних — PerfRadar</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+
+</head>
+<body class="app">
+<header class="site-header"><div class="container">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26"> PerfRadar</a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a href="/analyze" class="">Аналіз</a>
+    <a href="/runs" class="">Прогони</a>
+    <a href="/series" class="active">Набори даних</a>
+    <a href="/experiments" class="">Експерименти</a>
+    <a href="/#method">Про метод</a>
+  </nav>
+</div></header>
+<main class="container">
+
+<div class="page-head">
+  <div><h1>Набори даних</h1>
+  <p class="lead">Ряди в базі: розмічені ряди Mozilla і MongoDB, синтетичні ряди та завантажені користувачем. Відкрийте ряд, щоб запустити детектор і порівняти його з базовими методами.</p></div>
+</div>
+<div class="grid grid-4">
+  <div class="stat"><div class="label">CI</div><div class="value">21</div></div><div class="stat"><div class="label">MongoDB</div><div class="value">4050</div></div><div class="stat"><div class="label">Mozilla</div><div class="value">174</div></div><div class="stat"><div class="label">Синтетичні</div><div class="value">200</div></div><div class="stat"><div class="label">Завантажені</div><div class="value">50</div></div>
+  
+</div>
+
+<p class="muted small">Статична копія: показано до 12 рядів з кожного джерела. Пошук і всі ряди доступні в локальній версії (<code>perfradar serve</code>).</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Ряд</th><th>Джерело</th><th class="num">Точок</th><th class="num">Розмітка</th><th>Одиниці</th></tr></thead>
+  <tbody id="series-rows">
+<tr>
+  <td><a href="/series/83c7fcd4ac4f/">test_spec</a><div class="files mono">0271f997342e/test_spec</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">200</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/0a3bdeb849f0/">test_dedupe</a><div class="files mono">0c9953e41e48/test_dedupe</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">46</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/b6ab099225ef/">test_sort_records</a><div class="files mono">0c9953e41e48/test_sort_records</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">46</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/cf3c11226a2e/">test_tokenize</a><div class="files mono">0c9953e41e48/test_tokenize</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">46</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/583d4b82eaa4/">test_top_words</a><div class="files mono">0c9953e41e48/test_top_words</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">46</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/c2ec032e1a66/">test_dedupe</a><div class="files mono">3cea78eafb53/test_dedupe</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">46</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/b4a94cd2198b/">test_sort_records</a><div class="files mono">3cea78eafb53/test_sort_records</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">46</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/b54c3ad6e54d/">test_tokenize</a><div class="files mono">3cea78eafb53/test_tokenize</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">46</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/53642c424bb4/">test_top_words</a><div class="files mono">3cea78eafb53/test_top_words</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">46</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/f4b9bb7bfa51/">test_spec</a><div class="files mono">725b248b35b2/test_spec</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">204</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/a4950299d66a/">test_spec</a><div class="files mono">929c800b9de0/test_spec</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">205</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/485710f4f79f/">test_dedupe</a><div class="files mono">ae558e51dc57/test_dedupe</div></td>
+  <td><span class="badge">ci</span></td>
+  <td class="num">24</td>
+  <td class="num">—</td>
+  <td>us</td>
+</tr>
+
+<tr>
+  <td><a href="/series/daf03841e732/">Commands.DistinctWithoutIndex · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.DistinctWithoutIndex/ops_per_sec/{"thread_level": 1}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">3</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/4eba77e12258/">Commands.DistinctWithoutIndex · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.DistinctWithoutIndex/ops_per_sec/{"thread_level": 2}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">3</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/9e019387bf49/">Commands.DistinctWithoutIndex · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.DistinctWithoutIndex/ops_per_sec/{"thread_level": 4}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">3</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/ac2c8e67cc03/">Commands.DistinctWithoutIndex · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.DistinctWithoutIndex/ops_per_sec/{"thread_level": 8}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">3</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/b0090cd07227/">Commands.DistinctWithoutIndexAndQuery · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.DistinctWithoutIndexAndQuery/ops_per_sec/{"thread_level": 1}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">4</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/727e83148f3e/">Commands.DistinctWithoutIndexAndQuery · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.DistinctWithoutIndexAndQuery/ops_per_sec/{"thread_level": 2}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">4</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/cec0e46c290d/">Commands.DistinctWithoutIndexAndQuery · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.DistinctWithoutIndexAndQuery/ops_per_sec/{"thread_level": 4}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">4</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/77afb60d49f0/">Commands.DistinctWithoutIndexAndQuery · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.DistinctWithoutIndexAndQuery/ops_per_sec/{"thread_level": 8}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">5</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/45e13e96efc6/">Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.FindAndModifySortedDelete/ops_per_sec/{"thread_level": 1}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">9</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/2e26018aede9/">Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.FindAndModifySortedDelete/ops_per_sec/{"thread_level": 2}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">10</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/cc332b859fc9/">Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.FindAndModifySortedDelete/ops_per_sec/{"thread_level": 4}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">6</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/2ba011b52f58/">Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-repl)</a><div class="files mono">mongo:performance-4.4/linux-wt-repl/misc/Commands.FindAndModifySortedDelete/ops_per_sec/{"thread_level": 8}</div></td>
+  <td><span class="badge">mongodb</span></td>
+  <td class="num">126</td>
+  <td class="num">9</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/444224cff6c8/">youtube / LastVisualChange / windows10-64-shippable-qr</a><div class="files mono">moz-3599323</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2796</td>
+  <td class="num">27</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/bdb15b61fe39/">google-search / loadtime / linux1804-64-shippable-qr</a><div class="files mono">moz-3776819</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2586</td>
+  <td class="num">13</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/f43c0d79997a/">nytimes / fcp / linux1804-64-shippable-qr</a><div class="files mono">moz-3776861</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2499</td>
+  <td class="num">47</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/5739d927ee9d/">espn / fcp / linux1804-64-shippable-qr</a><div class="files mono">moz-3776901</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">3419</td>
+  <td class="num">66</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/472cd4548b58/">imdb / SpeedIndex / linux1804-64-shippable-qr</a><div class="files mono">moz-3776942</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2754</td>
+  <td class="num">56</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/4a33ed8fac11/">imdb / ContentfulSpeedIndex / linux1804-64-shippable-qr</a><div class="files mono">moz-3776945</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2754</td>
+  <td class="num">25</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/e5ad74017c47/">google-search / LastVisualChange / linux1804-64-shippable-qr</a><div class="files mono">moz-3776972</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2586</td>
+  <td class="num">27</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/ff3f6a475e78/">nytimes / ContentfulSpeedIndex / linux1804-64-shippable-qr</a><div class="files mono">moz-3777011</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2499</td>
+  <td class="num">30</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/7b8801508c17/">netflix / ContentfulSpeedIndex / linux1804-64-shippable-qr</a><div class="files mono">moz-3777037</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2482</td>
+  <td class="num">21</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/3782226454c4/">office / FirstVisualChange / linux1804-64-shippable-qr</a><div class="files mono">moz-3777055</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2470</td>
+  <td class="num">22</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/d7a917273914/">youtube / FirstVisualChange / linux1804-64-shippable-qr</a><div class="files mono">moz-3777081</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2673</td>
+  <td class="num">53</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/8f7e58fb832b/">outlook / SpeedIndex / linux1804-64-shippable-qr</a><div class="files mono">moz-3777092</div></td>
+  <td><span class="badge">mozilla</span></td>
+  <td class="num">2671</td>
+  <td class="num">103</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/4a3d7e5f9e7c/">syn-42-0000</a><div class="files mono">syn-42-0000</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">226</td>
+  <td class="num">2</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/6986e26c5522/">syn-42-0001</a><div class="files mono">syn-42-0001</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">228</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/2173f13b54fb/">syn-42-0002</a><div class="files mono">syn-42-0002</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">483</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/e716257d4f17/">syn-42-0003</a><div class="files mono">syn-42-0003</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">335</td>
+  <td class="num">1</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/6d24f82a2493/">syn-42-0004</a><div class="files mono">syn-42-0004</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">498</td>
+  <td class="num">3</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/558f2e34bbde/">syn-42-0005</a><div class="files mono">syn-42-0005</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">488</td>
+  <td class="num">1</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/e91e3ba8aebd/">syn-42-0006</a><div class="files mono">syn-42-0006</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">205</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/507e85c92959/">syn-42-0007</a><div class="files mono">syn-42-0007</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">259</td>
+  <td class="num">1</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/6280e1c385bf/">syn-42-0008</a><div class="files mono">syn-42-0008</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">369</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/e804831bf360/">syn-42-0009</a><div class="files mono">syn-42-0009</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">340</td>
+  <td class="num">2</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/e972ae96690b/">syn-42-0010</a><div class="files mono">syn-42-0010</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">343</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/73ac7c7b8305/">syn-42-0011</a><div class="files mono">syn-42-0011</div></td>
+  <td><span class="badge">synthetic</span></td>
+  <td class="num">218</td>
+  <td class="num">1</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/41a66f52708a/">bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr</a><div class="files mono">036b7dffc27e/bing-search / ContentfulSpeedIndex / windows10-64-shippable-qr</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">2675</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/ff19b5fa1e55/">contended_update · ops_per_sec (linux-3-node-replSet)</a><div class="files mono">08b30906808a/contended_update · ops_per_sec (linux-3-node-replSet)</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">73</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/1a25a7d0fd18/">Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)</a><div class="files mono">11e34b05f67e/Commands.FindAndModifySortedDelete · ops_per_sec (linux-wt-standalone)</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">608</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/c55a104400d6/">Queries.WildcardIndex.PointQueryAgainstCollectionWith100MultikeyPaths · ops_per_sec (linux-wt-standalone)</a><div class="files mono">144db2b6e6fc/Queries.WildcardIndex.PointQueryAgainstCollectionWith100MultikeyPaths · ops_per_sec (linux-wt-standalone)</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">526</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/eb98d88bbeac/">LongLivedWriter.Update.1 · Latency95thPercentile (linux-1-node-replSet)</a><div class="files mono">1919e99140ba/LongLivedWriter.Update.1 · Latency95thPercentile (linux-1-node-replSet)</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">84</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/aa6986597d09/">Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)</a><div class="files mono">210ba4071557/Aggregation.SortWithLimit · ops_per_sec (linux-wt-standalone)</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">377</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/dd8b3f4882b5/">parse_json</a><div class="files mono">27de46e2a43b/parse_json</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">80</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/d556c38c8628/">render_page</a><div class="files mono">27de46e2a43b/render_page</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">80</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/3851a7b5250b/">sort_items</a><div class="files mono">27de46e2a43b/sort_items</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">80</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/e76332a372df/">google-search / largestContentfulPaint / windows10-64-shippable-qr</a><div class="files mono">33ce6c7d8c42/google-search / largestContentfulPaint / windows10-64-shippable-qr</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">1458</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+
+<tr>
+  <td><a href="/series/38efa23d4691/">mixed_total · ops_per_sec (linux-3-node-replSet)</a><div class="files mono">39ecebc494e5/mixed_total · ops_per_sec (linux-3-node-replSet)</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">71</td>
+  <td class="num">—</td>
+  <td>—</td>
+</tr>
+
+<tr>
+  <td><a href="/series/0f1e068f39ad/">twitter / fcp / macosx1015-64-shippable-qr</a><div class="files mono">3c5c3c634b2b/twitter / fcp / macosx1015-64-shippable-qr</div></td>
+  <td><span class="badge">upload</span></td>
+  <td class="num">748</td>
+  <td class="num">—</td>
+  <td>ms</td>
+</tr>
+</tbody>
+</table></div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "robust_cusum": {
+  "window": 40,
+  "min_history": 20,
+  "h0": 8.0,
+  "lam": 5.0,
+  "delta_noise_mult": 2.0,
+  "k": 1.0,
+  "n_confirm": 6,
+  "adaptive": true,
+  "two_sided": true
+ },
+ "cusum_fixed": {
+  "window": 40,
+  "min_history": 20,
+  "h0": 4.0,
+  "lam": 0.0,
+  "delta_noise_mult": 3.0,
+  "k": 1.0,
+  "n_confirm": 6,
+  "adaptive": false,
+  "two_sided": true
+ },
+ "threshold": {
+  "window": 20,
+  "rel_threshold": 0.2
+ },
+ "perfherder": {
+  "min_back_window": 12,
+  "max_back_window": 24,
+  "fore_window": 6,
+  "t_threshold": 5,
+  "alert_threshold": 2
+ },
+ "pelt": {
+  "model": "l2",
+  "pen_factor": 8
+ },
+ "pelt_offline": {
+  "model": "l2",
+  "pen_factor": 32
+ },
+ "edivisive": {
+  "pvalue": 0.01,
+  "permutations": 100
+ }
+}

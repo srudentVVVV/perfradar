@@ -1,0 +1,241 @@
+{
+ "run_id": "44e3d6529147",
+ "created_at": "2026-11-21T23:34:13.989851+00:00",
+ "input_name": "Mozilla: youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 12,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+   "name": "youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+   "n_points": 2111,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 68,
+     "t_alarm": 71,
+     "effect": 0.04672897196261682,
+     "p_value": 0.0030893696724299197,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 153,
+     "t_alarm": 156,
+     "effect": -0.3183537263626252,
+     "p_value": 0.0027483802286213843,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 229,
+     "t_alarm": 232,
+     "effect": 0.042567125081859856,
+     "p_value": 0.0052024268175135235,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 312,
+     "t_alarm": 315,
+     "effect": -0.04086157744694358,
+     "p_value": 0.004391829682912116,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 669,
+     "t_alarm": 672,
+     "effect": 0.06071545782737099,
+     "p_value": 0.003971822106298813,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 950,
+     "t_alarm": 953,
+     "effect": 0.1503957783641162,
+     "p_value": 0.0006745764284366544,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 1101,
+     "t_alarm": 1104,
+     "effect": -0.14928807708902642,
+     "p_value": 0.0005855999840147288,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 1280,
+     "t_alarm": 1283,
+     "effect": 0.06982208794897621,
+     "p_value": 0.021589761782832836,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 1549,
+     "t_alarm": 1552,
+     "effect": -0.09462999345121145,
+     "p_value": 0.0007747143871682847,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 1693,
+     "t_alarm": 1696,
+     "effect": 0.05073767542281405,
+     "p_value": 0.003736807767673182,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 1773,
+     "t_alarm": 1776,
+     "effect": -0.06458593424885552,
+     "p_value": 0.0017553410781573394,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "44e3d6529147/youtube / FirstVisualChange / android-hw-a51-11-0-aarch64-shippable-qr",
+     "tau": 2012,
+     "t_alarm": 2015,
+     "effect": 0.04958972529432763,
+     "p_value": 0.004221123838663913,
+     "method": "robust_cusum",
+     "revision_tau": null,
+     "revision_alarm": null,
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

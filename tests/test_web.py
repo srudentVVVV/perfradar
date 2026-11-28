@@ -88,3 +88,15 @@ def test_series_pages(tmp_path):
     r = c.get("/series/syn-1-0000/detect")
     assert r.status_code == 200 and "Робастний CUSUM" in r.text
     assert c.get("/series/nope").status_code == 404
+
+
+def test_static_mode(tmp_path):
+    from perfradar.web.app import series_slug
+
+    c = TestClient(create_app(str(tmp_path / "static.db"), static=True))
+    analyze = c.get("/analyze").text
+    assert 'id="analyze-form"' not in analyze and "локальній версії" in analyze
+    exp = c.get("/experiments").text
+    assert 'hx-post="/experiments/' not in exp
+    assert "hx-get" not in c.get("/series").text
+    assert len(series_slug("mongo:sys-perf/a/{}")) == 12

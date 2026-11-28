@@ -1,0 +1,182 @@
+{
+ "meta": {
+  "experiment": "improvement final test (X5)",
+  "created_at": "2026-11-25T21:13:13.637775+00:00",
+  "n_test_series": 87,
+  "truth_points": 389,
+  "best_variant_by_cv": "V4",
+  "bootstrap": "2000 resamples of test series, 95 % percentile CI"
+ },
+ "rows": [
+  {
+   "variant": "plan",
+   "label": "\u0420\u043e\u0431\u0430\u0441\u0442\u043d\u0438\u0439 CUSUM (\u0431\u0430\u0437\u043e\u0432\u0438\u0439 \u0440\u0435\u0436\u0438\u043c, \u0441\u0456\u0442\u043a\u0430 E1)",
+   "tp": 197,
+   "fp": 499,
+   "fn": 192,
+   "precision": 0.28304597701149425,
+   "recall": 0.506426735218509,
+   "f1": 0.3631336405529954,
+   "delay_median": 5.0,
+   "delay_mean": 4.563451776649746,
+   "fp_per_1000": 3.466505498475154,
+   "f1_lo": 0.31695964184607284,
+   "f1_hi": 0.41044121203165096,
+   "f1_M3": 0.04423963133640553,
+   "f1_M10": 0.471889400921659,
+   "tcpd_f1": 0.6581106538729986,
+   "vs_plan": null,
+   "vs_perfherder": {
+    "diff": -0.17118008493720066,
+    "lo": -0.2169233935675977,
+    "hi": -0.12210936101381176,
+    "p_le_0": 1.0
+   },
+   "params": {
+    "window": 40,
+    "min_history": 20,
+    "h0": 8.0,
+    "lam": 5.0,
+    "delta_noise_mult": 2.0,
+    "k": 1.0,
+    "n_confirm": 6,
+    "adaptive": true,
+    "two_sided": true
+   }
+  },
+  {
+   "variant": "V4",
+   "label": "V4: \u0448\u0443\u043c \u0437\u0430 MAD \u0440\u0456\u0437\u043d\u0438\u0446\u044c",
+   "tp": 262,
+   "fp": 543,
+   "fn": 127,
+   "precision": 0.32546583850931676,
+   "recall": 0.6735218508997429,
+   "f1": 0.4388609715242881,
+   "delay_median": 2.0,
+   "delay_mean": 2.5839694656488548,
+   "fp_per_1000": 3.7721693099639455,
+   "f1_lo": 0.3928500378931413,
+   "f1_hi": 0.48573257314974166,
+   "f1_M3": 0.35510887772194305,
+   "f1_M10": 0.4991624790619765,
+   "tcpd_f1": 0.6979358842836644,
+   "vs_plan": {
+    "diff": 0.0757273309712927,
+    "lo": 0.03277163600292557,
+    "hi": 0.11620523659091815,
+    "p_le_0": 0.0015
+   },
+   "vs_perfherder": {
+    "diff": -0.09545275396590797,
+    "lo": -0.14313154959679145,
+    "hi": -0.050498551563733715,
+    "p_le_0": 1.0
+   },
+   "params": {
+    "window": 20,
+    "k": 1.5,
+    "h0": 4.0,
+    "lam": 2.5,
+    "z_clip": 3.0,
+    "n_confirm": 3,
+    "alpha": 0.1,
+    "delta_min": 0.03,
+    "delta_noise_mult": 1.0,
+    "min_history": 10,
+    "adaptive": true,
+    "two_sided": true,
+    "noise_est": "mad_diff",
+    "variant": "V4"
+   }
+  },
+  {
+   "variant": "perfherder",
+   "label": "t-\u0442\u0435\u0441\u0442 Perfherder",
+   "tp": 218,
+   "fp": 209,
+   "fn": 171,
+   "precision": 0.5105386416861827,
+   "recall": 0.5604113110539846,
+   "f1": 0.5343137254901961,
+   "delay_median": 5.0,
+   "delay_mean": 4.931192660550459,
+   "fp_per_1000": 1.451903104571758,
+   "f1_lo": 0.48828479727279317,
+   "f1_hi": 0.5832227523653881,
+   "f1_M3": 0.012254901960784315,
+   "f1_M10": 0.5808823529411764,
+   "tcpd_f1": 0.7273441277606905,
+   "vs_plan": {
+    "diff": 0.17118008493720066,
+    "lo": 0.12210936101381173,
+    "hi": 0.2169233935675977,
+    "p_le_0": 0.0
+   },
+   "vs_perfherder": null,
+   "params": {
+    "min_back_window": 12,
+    "max_back_window": 24,
+    "fore_window": 6,
+    "t_threshold": 5,
+    "alert_threshold": 2
+   }
+  },
+  {
+   "variant": "V8",
+   "label": "V8: \u0433\u043e\u043b\u043e\u0441\u0443\u0432\u0430\u043d\u043d\u044f CUSUM + Perfherder",
+   "tp": 181,
+   "fp": 93,
+   "fn": 208,
+   "precision": 0.6605839416058394,
+   "recall": 0.4652956298200514,
+   "f1": 0.5460030165912518,
+   "delay_median": 5.0,
+   "delay_mean": 4.939226519337017,
+   "fp_per_1000": 0.6460621470103995,
+   "f1_lo": 0.4868961297924409,
+   "f1_hi": 0.6049964344505389,
+   "f1_M3": 0.012066365007541477,
+   "f1_M10": 0.5972850678733032,
+   "tcpd_f1": 0.7188297506703062,
+   "vs_plan": {
+    "diff": 0.18286937603825643,
+    "lo": 0.1214278020587546,
+    "hi": 0.23952418313767268,
+    "p_le_0": 0.0
+   },
+   "vs_perfherder": {
+    "diff": 0.011689291101055765,
+    "lo": -0.028136056352777637,
+    "hi": 0.04869005485705745,
+    "p_le_0": 0.2735
+   },
+   "params": {
+    "cusum": {
+     "window": 20,
+     "k": 1.5,
+     "h0": 4.0,
+     "lam": 2.5,
+     "z_clip": 3.0,
+     "n_confirm": 3,
+     "alpha": 0.1,
+     "delta_min": 0.03,
+     "delta_noise_mult": 1.0,
+     "min_history": 10,
+     "adaptive": true,
+     "two_sided": true,
+     "noise_est": "mad_diff",
+     "variant": "V4"
+    },
+    "perfherder": {
+     "min_back_window": 12,
+     "max_back_window": 24,
+     "fore_window": 6,
+     "t_threshold": 5,
+     "alert_threshold": 2
+    },
+    "tol": 3
+   }
+  }
+ ]
+}

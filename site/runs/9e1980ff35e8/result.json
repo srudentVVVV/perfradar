@@ -1,0 +1,133 @@
+{
+ "run_id": "9e1980ff35e8",
+ "created_at": "2026-11-28T12:14:37+00:00",
+ "input_name": "MongoDB: Aggregation.UnindexedLargeInNonMatching · ops_per_sec (linux-wt-standalone)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": true,
+    "adaptive": true,
+    "variant": "plan",
+    "noise_est": "mad",
+    "rearm_min": 0,
+    "noise_carry": false,
+    "confirm_noise_mult": 0.0,
+    "n_confirm_max": 12
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 0,
+  "components": {},
+  "series_filter": null,
+  "showcase": true
+ },
+ "n_series": 1,
+ "n_alerts": 3,
+ "has_commits": false,
+ "warnings": [],
+ "series": [
+  {
+   "id": "9e1980ff35e8/Aggregation.UnindexedLargeInNonMatching · ops_per_sec (linux-wt-standalone)",
+   "name": "Aggregation.UnindexedLargeInNonMatching · ops_per_sec (linux-wt-standalone)",
+   "n_points": 165,
+   "higher_is_worse": false,
+   "alerts": [
+    {
+     "series_id": "9e1980ff35e8/Aggregation.UnindexedLargeInNonMatching · ops_per_sec (linux-wt-standalone)",
+     "tau": 59,
+     "t_alarm": 62,
+     "effect": 0.023115219023454318,
+     "p_value": 0.0004682274247491639,
+     "method": "robust_cusum",
+     "revision_tau": "367ae48a5e1f6f1b50abccf71dde0a8c48e570c8",
+     "revision_alarm": "0e8ca35a280a1eb89696b8ecafdf13c4f6246967",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "9e1980ff35e8/Aggregation.UnindexedLargeInNonMatching · ops_per_sec (linux-wt-standalone)",
+     "tau": 79,
+     "t_alarm": 82,
+     "effect": -0.0317638623347757,
+     "p_value": 0.014586862412949368,
+     "method": "robust_cusum",
+     "revision_tau": "ba7766f8184a756c8339ce973d19ee6dc8ceef72",
+     "revision_alarm": "6c85aab8dc616b421f6a719d126d3d5de2d1544e",
+     "n_candidates": 0,
+     "ranking": []
+    },
+    {
+     "series_id": "9e1980ff35e8/Aggregation.UnindexedLargeInNonMatching · ops_per_sec (linux-wt-standalone)",
+     "tau": 125,
+     "t_alarm": 128,
+     "effect": -0.3608295825019678,
+     "p_value": 7.366428239939301e-06,
+     "method": "robust_cusum",
+     "revision_tau": "79815286e32e2fa88d0e08759cc9bfded8cad8fc",
+     "revision_alarm": "750aad5c3c0c287fed7fbda7b704ac2162614bf7",
+     "n_candidates": 0,
+     "ranking": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Static copy of the PerfRadar web UI (DOCS.md §7).
+# site/ is rendered locally from the project database and committed:
+#   python scripts/export_static.py
+# Netlify only publishes it; there is nothing to build on the Netlify side.
+[build]
+  publish = "site"
+  command = ""
+
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

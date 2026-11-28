@@ -1,0 +1,244 @@
+{
+ "run_id": "b61266c78bc5",
+ "created_at": "2026-11-22T19:46:11.031794+00:00",
+ "input_name": "measurements.csv (приклад)",
+ "params": {
+  "config": {
+   "detector": {
+    "window": 40,
+    "min_history": 20,
+    "k": 0.5,
+    "h0": 4.0,
+    "lam": 20.0,
+    "z_clip": 6.0,
+    "n_confirm": 4,
+    "alpha": 0.05,
+    "delta_min": 0.02,
+    "delta_noise_mult": 3.0,
+    "two_sided": false,
+    "adaptive": true
+   },
+   "ranker": {
+    "weights": {
+     "T": 0.4,
+     "F": 0.25,
+     "H": 0.15,
+     "D": 0.2
+    },
+    "delta_before": 2,
+    "theta": 2.0,
+    "neutral_f": 0.5,
+    "risky_patterns": {
+     "loops": [
+      "\\bfor\\b",
+      "\\bwhile\\b",
+      "\\.forEach\\b",
+      "\\bmap\\("
+     ],
+     "alloc": [
+      "\\bnew\\s",
+      "\\bmalloc\\b",
+      "\\bcopy\\b",
+      "\\bclone\\b",
+      "\\bappend\\b",
+      "\\bpush_back\\b",
+      "\\bconcat\\b"
+     ],
+     "sync": [
+      "\\block\\b",
+      "\\bmutex\\b",
+      "\\bsynchronized\\b",
+      "\\bawait\\b",
+      "\\bsleep\\b"
+     ],
+     "io": [
+      "\\bopen\\(",
+      "\\bread\\b",
+      "\\bwrite\\b",
+      "\\bfetch\\b",
+      "\\bquery\\b"
+     ],
+     "regex_sort": [
+      "re\\.compile",
+      "\\bsort"
+     ]
+    }
+   },
+   "metrics": {
+    "margin": 5
+   }
+  },
+  "version": "0.1.0",
+  "n_commits": 80,
+  "components": {
+   "parse_json": [
+    "src/parser/"
+   ],
+   "render_page": [
+    "src/render/"
+   ],
+   "sort_items": [
+    "src/util/sort.py"
+   ]
+  },
+  "series_filter": null,
+  "demo": true
+ },
+ "n_series": 3,
+ "n_alerts": 1,
+ "has_commits": true,
+ "warnings": [],
+ "series": [
+  {
+   "id": "b61266c78bc5/parse_json",
+   "name": "parse_json",
+   "n_points": 80,
+   "higher_is_worse": true,
+   "alerts": [
+    {
+     "series_id": "b61266c78bc5/parse_json",
+     "tau": 52,
+     "t_alarm": 55,
+     "effect": 0.1229548336870128,
+     "p_value": 7.366428239939301e-06,
+     "method": "robust_cusum",
+     "revision_tau": "008159a028aa",
+     "revision_alarm": "1b83754e15df",
+     "n_candidates": 5,
+     "ranking": [
+      {
+       "rank": 1,
+       "score": 0.8070830207716684,
+       "components": {
+        "T": 1.0,
+        "F": 1.0,
+        "H": 0.3333333333333333,
+        "D": 0.535415103858342
+       },
+       "commit": {
+        "hash": "008159a028aa230b6c285072acfb13fa5f6137b4",
+        "timestamp": "2026-11-05T16:00:00+00:00",
+        "revision": null,
+        "author": "dev0",
+        "message": "parser: validate nested keys while tokenizing",
+        "files": [
+         "src/parser/json.py",
+         "src/parser/tokens.py"
+        ],
+        "lines_added": 34,
+        "lines_deleted": 6,
+        "repo": null
+       }
+      },
+      {
+       "rank": 2,
+       "score": 0.5444340421023507,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 1.0,
+        "H": 0.07692307692307693,
+        "D": 0.20141658339417903
+       },
+       "commit": {
+        "hash": "7d4c98d080a7f95bf3497554ee9beff8c52d08d3",
+        "timestamp": "2026-11-05T18:00:00+00:00",
+        "revision": null,
+        "author": "dev1",
+        "message": "parse: small change #53",
+        "files": [
+         "src/parser/json.py"
+        ],
+        "lines_added": 34,
+        "lines_deleted": 3,
+        "repo": null
+       }
+      },
+      {
+       "rank": 3,
+       "score": 0.30962932467476983,
+       "components": {
+        "T": 0.6065306597126334,
+        "F": 0.0,
+        "H": 0.07692307692307693,
+        "D": 0.2773929962562746
+       },
+       "commit": {
+        "hash": "21d012fcd350cc747bb0121a371a90e2e0d16ada",
+        "timestamp": "2026-11-05T14:00:00+00:00",
+        "revision": null,
+        "author": "dev3",
+        "message": "docs: rewrite guide",
+        "files": [
+         "docs/guide.md"
+        ],
+        "lines_added": 120,
+        "lines_deleted": 40,
+        "repo": null
+       }
+      },
+      {
+       "rank": 4,
+       "score": 0.20587855297356888,
+       "components": {
+        "T": 0.36787944117144233,
+        "F": 0.0,
+        "H": 0.09090909090909091,
+        "D": 0.22545206434314147
+       },
+       "commit": {
+        "hash": "6608de4dad53111f1ffac82b29e00b3a554ed4d3",
+        "timestamp": "2026-11-05T20:00:00+00:00",
+        "revision": null,
+        "author": "dev2",
+        "message": "cli: small change #54",
+        "files": [
+         "src/cli/main.py"
+        ],
+        "lines_added": 55,
+        "lines_deleted": 4,
+        "repo": null
+       }
+      },
+      {
+       "rank": 5,
+       "score": 0.12467534579443432,
+       "components": {
+        "T": 0.22313016014842982,
+        "F": 0.0,
+        "H": 0.07692307692307693,
+        "D": 0.11942410098300421
+       },
+       "commit": {
+        "hash": "1b83754e15df3ae13542dc097244ec88b2256a74",
+        "timestamp": "2026-11-05T22:00:00+00:00",
+        "revision": null,
+        "author": "dev3",
+        "message": "docs: small change #55",
+        "files": [
+         "docs/guide.md"
+        ],
+        "lines_added": 4,
+        "lines_deleted": 3,
+        "repo": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b61266c78bc5/render_page",
+   "name": "render_page",
+   "n_points": 80,
+   "higher_is_worse": true,
+   "alerts": []
+  },
+  {
+   "id": "b61266c78bc5/sort_items",
+   "name": "sort_items",
+   "n_points": 80,
+   "higher_is_worse": true,
+   "alerts": []
+  }
+ ]
+}
