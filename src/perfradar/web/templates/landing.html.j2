@@ -72,18 +72,21 @@
 <div class="card">
   <h3>Джерела даних</h3>
   <ul>
-    <li><a href="https://zenodo.org/records/15465568" target="_blank" rel="noopener">Mozilla performance time series dataset</a> (Zenodo 15465568, CC BY 4.0). Стаття: <a href="https://arxiv.org/abs/2503.16332" target="_blank" rel="noopener">arXiv:2503.16332</a>.</li>
-    <li><a href="https://zenodo.org/records/20382322" target="_blank" rel="noopener">174 ряди, розмічені інженерами Mozilla</a> (Zenodo 20382322).</li>
-    <li><a href="https://github.com/mozilla/REALISE-Performance" target="_blank" rel="noopener">mozilla/REALISE-Performance</a> (MIT): відтворення методу Perfherder і TCPDBench.</li>
-    <li><a href="https://zenodo.org/records/5138516" target="_blank" rel="noopener">MongoDB Performance Test Result Dataset</a> (Zenodo 5138516, CC BY 4.0): ряди CI MongoDB з розміткою інженерів — зовнішня валідація.</li>
-    <li>Treeherder REST API і Bugzilla REST: коміти push і поле <code>regressed_by</code>.</li>
+    <li><a href="https://zenodo.org/records/15465568" target="_blank" rel="noopener">Mozilla Performance Dataset</a> (Zenodo 15465568, CC BY 4.0; стаття <a href="https://arxiv.org/abs/2503.16332" target="_blank" rel="noopener">arXiv:2503.16332</a>): часові ряди й сповіщення Perfherder — ранжування комітів (E4–E5).</li>
+    <li><a href="https://zenodo.org/records/20382322" target="_blank" rel="noopener">174 ряди Mozilla, розмічені інженерами</a> (Zenodo 20382322): основна оцінка виявлення (E1–E3) і покращення детектора.</li>
+    <li><a href="https://github.com/mozilla/REALISE-Performance" target="_blank" rel="noopener">mozilla/REALISE-Performance</a> (MIT): відтворення методу Perfherder і метрики TCPDBench.</li>
+    <li>Treeherder REST API, hg.mozilla.org і Bugzilla REST: коміти push, змінені файли й поле <code>regressed_by</code> (еталон винного коміту).</li>
+    <li><a href="https://zenodo.org/records/5138516" target="_blank" rel="noopener">MongoDB Performance Test Result Dataset</a> (Zenodo 5138516, CC BY 4.0): 4 050 рядів CI MongoDB з розміткою інженерів — зовнішня валідація.</li>
+    <li><a href="https://github.com/executablebooks/markdown-it-py" target="_blank" rel="noopener">executablebooks/markdown-it-py</a> (MIT): форк із workflow PerfRadar на self-hosted runner — проби CI/CD на реальній історії з 206 комітів (у «Прогонах» з позначкою CI/CD).</li>
+    <li>Синтетичні ряди з відомими точками зміни: калібрування детектора й чутливість (E2).</li>
+    <li>Демо-репозиторій <code>textkit</code> із трьома навмисними регресіями: перевірка в CI (E6).</li>
   </ul>
 </div>
 </section>
 
 <section style="margin-top:12px">
   <h2>Інтеграція в CI</h2>
-  <p class="muted">Крок для GitHub Actions: запустити бенчмарки, додати результат до історії й перевірити її. Якщо є регресія, збірка падає, а звіт зберігається як артефакт.</p>
+  <p class="muted">Крок для GitHub Actions: запустити бенчмарки, додати результат до історії й перевірити її. Якщо є регресія, збірка падає, а звіт зберігається як артефакт. Повний шаблон для self-hosted runner — <code>ci/github-actions/perfradar.yml</code>: він накопичує історію в гілці <code>perf-history</code> і робить запуск червоним лише через нові регресії, а відомі показує окремо в Summary.</p>
   <div class="code-wrap">
     <button class="btn btn-sm copy" type="button" data-copy="ci-yaml">Копіювати</button>
 <pre class="code" id="ci-yaml">- name: Benchmarks

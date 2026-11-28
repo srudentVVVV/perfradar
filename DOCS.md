@@ -568,4 +568,4 @@ python experiments/ci_trials.py --artifacts DIR [--tag-db]   # проби CI/CD 
 python experiments/screenshots.py --base http://127.0.0.1:8765
 ```
 
-Точні версії залежностей зафіксовано в `requirements.lock`. Джерела даних: [Mozilla, Zenodo 15465568](https://zenodo.org/records/15465568); [розмічені ряди, Zenodo 20382322](https://zenodo.org/records/20382322); [MongoDB, Zenodo 5138516](https://zenodo.org/records/5138516); [mozilla/REALISE-Performance](https://github.com/mozilla/REALISE-Performance). Ліцензія коду — MIT, даних — CC BY 4.0.
+Точні версії залежностей зафіксовано в `requirements.lock`. Джерела даних: [Mozilla, Zenodo 15465568](https://zenodo.org/records/15465568); [розмічені ряди, Zenodo 20382322](https://zenodo.org/records/20382322); [MongoDB, Zenodo 5138516](https://zenodo.org/records/5138516); [mozilla/REALISE-Performance](https://github.com/mozilla/REALISE-Performance); Treeherder, hg.mozilla.org і Bugzilla REST (коміти й `regressed_by`); [executablebooks/markdown-it-py](https://github.com/executablebooks/markdown-it-py) (проби CI/CD, §5.11). Ліцензія коду — MIT; набори Mozilla і MongoDB — CC BY 4.0; REALISE-Performance і markdown-it-py — MIT.

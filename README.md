@@ -136,5 +136,9 @@ ruff check . && ruff format .
 - Mozilla Performance Dataset: [Zenodo 15465568](https://zenodo.org/records/15465568), CC BY 4.0. Стаття: [arXiv:2503.16332](https://arxiv.org/abs/2503.16332).
 - Ряди, розмічені інженерами Mozilla: [Zenodo 20382322](https://zenodo.org/records/20382322).
 - Метод Perfherder відтворено за кодом [mozilla/REALISE-Performance](https://github.com/mozilla/REALISE-Performance) (MIT).
+- Коміти й еталон винного коміту для Mozilla: Treeherder REST API, hg.mozilla.org, Bugzilla REST.
+- MongoDB Performance Test Result Dataset: [Zenodo 5138516](https://zenodo.org/records/5138516), CC BY 4.0 — зовнішня валідація.
+- Проби CI/CD: форк [executablebooks/markdown-it-py](https://github.com/executablebooks/markdown-it-py) (MIT) з workflow `ci/github-actions/perfradar.yml` (`DOCS.md` §5.11).
+- Синтетичні ряди та демо-репозиторій `textkit` генеруються кодом проєкту.
 
 Завантажені дані та база `data/perfradar.db` до репозиторію не додаються. Код поширюється за ліцензією MIT (див. `LICENSE`).
